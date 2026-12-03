@@ -1,6 +1,6 @@
 # DIES IUDICI
 
-Godot 4.7.2 game jam project (48h).
+Godot 4.7.2 game jam project (48h). 2D pixel art, builds for Windows (.exe) and Web (itch.io).
 
 ## Folder layout
 
@@ -11,10 +11,9 @@ Godot 4.7.2 game jam project (48h).
 | `scenes/actors/` | player, enemies, NPCs, props with logic |
 | `scenes/ui/` | menus, HUD, dialogs |
 | `scripts/` | `.gd` scripts not tied to one scene (scene scripts sit next to their `.tscn`) |
-| `scripts/autoload/` | singletons (Game, Audio, Events…) |
-| `scripts/components/` | reusable pieces (health, hitbox…) |
+| `scripts/autoload/` | singletons (Game, Audio, EventsвЂ¦) |
+| `scripts/components/` | reusable pieces (health, hitboxвЂ¦) |
 | `assets/sprites/` | 2D art |
-| `assets/models/` | 3D models (`.glb`, `.blend`) |
 | `assets/textures/` | textures, materials |
 | `assets/audio/music/`, `assets/audio/sfx/` | music and sound effects |
 | `assets/fonts/` | fonts |
@@ -36,3 +35,11 @@ File names: `snake_case` (`player.tscn`, `player.gd`).
 
 Keys are bound by physical position, so WASD also works on AZERTY.
 In code: `Input.get_vector("move_left", "move_right", "move_up", "move_down")`.
+## Resolution
+
+- Base (game) resolution: **640×360** (16:9). Draw all art and lay out UI for this size.
+- Window opens at 1280×720 (×2). Fullscreen 1920×1080 = ×3, 4K = ×6.
+- Stretch: `viewport` + `integer` scale + `keep` aspect: pixels stay sharp, black bars on non-16:9 screens.
+- Texture filter: Nearest (no blur), 2D transforms snap to pixels.
+- Renderer: Compatibility (works in browser and on Windows).
+- Tile size suggestion: 16×16 (40×22.5 tiles on screen).
