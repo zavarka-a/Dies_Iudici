@@ -4,8 +4,12 @@ extends Node
 
 const WORLD_SIZE := Vector2i(640, 360)
 
+signal player_spawned(player: Node2D)
+
 ## Уровень, который загружается при старте.
 @export var start_level: PackedScene
+## Сцена героя (scenes/player/player.tscn).
+@export var player_scene: PackedScene
 ## true — не грузить start_level (уровень вставят снаружи, см. gothic_sandbox.gd).
 var skip_start_level := false
 
@@ -57,6 +61,26 @@ func add_level(level: Node) -> Node:
 			cam.view_moved.connect(_on_view_moved)
 		break
 	return level
+
+
+## Создаёт героя в PlayerContainer (Y-sort общий с уровнем) и отдаёт его камере уровня.
+func spawn_player(pos: Vector2) -> Node2D:
+	for c in player_container.get_children():
+		c.queue_free()
+	var player: Node2D = player_scene.instantiate()
+	player.position = pos
+	player_container.add_child(player)
+	var cam := world_viewport.get_camera_2d()
+	if cam is GameCamera:
+		cam.follow(player)
+	if hud.has_method(&"bind_player"):
+		hud.bind_player(player)
+	player_spawned.emit(player)
+	return player
+
+
+func get_player() -> Node2D:
+	return player_container.get_child(0) if player_container.get_child_count() > 0 else null
 
 
 func get_post_material() -> ShaderMaterial:

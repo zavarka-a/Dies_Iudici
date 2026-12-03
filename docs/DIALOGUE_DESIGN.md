@@ -55,7 +55,26 @@ Main
 
 Решение принимает Systems Programmer в начале этапа «Диалоги». Не тяните сторонний плагин без необходимости.
 
-Персонажи описываются в `resources/characters/`: имя, цвет имени, набор портретов по эмоциям.
+Персонажи описываются в `resources/characters/` ресурсом **`CharacterData`** (этап 02,
+`scripts/dialogues/character_data.gd`):
+
+| Поле / метод | Назначение |
+|---|---|
+| `character_id` | ключ персонажа в репликах (`protagonist`) |
+| `display_name` | имя в окне; пусто → `get_display_name()` вернёт «???» (имя героя пока скрыто) |
+| `name_color` | цвет имени |
+| `portrait_neutral / sad / angry / surprised / determined / tired` | портреты по эмоциям |
+| `get_portrait(emotion)` | нужный портрет; нет такого — нейтральный (или `null`) |
+
+Готов `resources/characters/protagonist.tres`: имя скрыто, портретов **нет** (см.
+`assets/portraits/protagonist/README.md`).
+
+### Блокировка героя во время диалога
+
+`GameState.change_state(DIALOGUE)` (или `CUTSCENE`) переводит героя в состояние `DIALOGUE`:
+движение, атака, уклонение и взаимодействие не читаются, скорость гасится. Возврат в `GAMEPLAY`
+даёт `IDLE`. Для сцен без диалога есть `player.set_control_enabled(false)` → `DISABLED`.
+Проверено тестом `tests/player_test.gd`.
 
 ## Оформление
 

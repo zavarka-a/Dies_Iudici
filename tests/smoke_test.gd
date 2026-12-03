@@ -45,8 +45,11 @@ func _initialize() -> void:
 
 func _run() -> void:
 	change_scene_to_file("res://scenes/main.tscn")
-	await frames(30)
+	await frames(10)
 	var main := current_scene
+	# с этапа 02 main стартует с player_sandbox; этот тест проверяет сцену этапа 01
+	main.load_level(load("res://scenes/sandbox/gothic_sandbox.tscn"))
+	await frames(20)
 	var gs = root.get_node("GameState")
 	check("main scene loaded", main != null and main.name == "Main")
 	var sandbox = main.current_level

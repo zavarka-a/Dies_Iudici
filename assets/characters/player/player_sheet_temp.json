@@ -1,0 +1,270 @@
+{
+ "frame": [
+  64,
+  64
+ ],
+ "cols": 8,
+ "feet": [
+  32,
+  60
+ ],
+ "temporary": true,
+ "rows": [
+  {
+   "row": 0,
+   "anim": "idle",
+   "dir": "down",
+   "frames": 4,
+   "fps": 6,
+   "loop": true
+  },
+  {
+   "row": 1,
+   "anim": "idle",
+   "dir": "up",
+   "frames": 4,
+   "fps": 6,
+   "loop": true
+  },
+  {
+   "row": 2,
+   "anim": "idle",
+   "dir": "left",
+   "frames": 4,
+   "fps": 6,
+   "loop": true
+  },
+  {
+   "row": 3,
+   "anim": "idle",
+   "dir": "right",
+   "frames": 4,
+   "fps": 6,
+   "loop": true
+  },
+  {
+   "row": 4,
+   "anim": "walk",
+   "dir": "down",
+   "frames": 8,
+   "fps": 10,
+   "loop": true
+  },
+  {
+   "row": 5,
+   "anim": "walk",
+   "dir": "up",
+   "frames": 8,
+   "fps": 10,
+   "loop": true
+  },
+  {
+   "row": 6,
+   "anim": "walk",
+   "dir": "left",
+   "frames": 8,
+   "fps": 10,
+   "loop": true
+  },
+  {
+   "row": 7,
+   "anim": "walk",
+   "dir": "right",
+   "frames": 8,
+   "fps": 10,
+   "loop": true
+  },
+  {
+   "row": 8,
+   "anim": "attack",
+   "dir": "down",
+   "frames": 6,
+   "fps": 14,
+   "loop": false
+  },
+  {
+   "row": 9,
+   "anim": "attack",
+   "dir": "up",
+   "frames": 6,
+   "fps": 14,
+   "loop": false
+  },
+  {
+   "row": 10,
+   "anim": "attack",
+   "dir": "left",
+   "frames": 6,
+   "fps": 14,
+   "loop": false
+  },
+  {
+   "row": 11,
+   "anim": "attack",
+   "dir": "right",
+   "frames": 6,
+   "fps": 14,
+   "loop": false
+  },
+  {
+   "row": 12,
+   "anim": "dodge",
+   "dir": "down",
+   "frames": 6,
+   "fps": 16,
+   "loop": false
+  },
+  {
+   "row": 13,
+   "anim": "dodge",
+   "dir": "up",
+   "frames": 6,
+   "fps": 16,
+   "loop": false
+  },
+  {
+   "row": 14,
+   "anim": "dodge",
+   "dir": "left",
+   "frames": 6,
+   "fps": 16,
+   "loop": false
+  },
+  {
+   "row": 15,
+   "anim": "dodge",
+   "dir": "right",
+   "frames": 6,
+   "fps": 16,
+   "loop": false
+  },
+  {
+   "row": 16,
+   "anim": "hurt",
+   "dir": "down",
+   "frames": 3,
+   "fps": 10,
+   "loop": false
+  },
+  {
+   "row": 17,
+   "anim": "hurt",
+   "dir": "up",
+   "frames": 3,
+   "fps": 10,
+   "loop": false
+  },
+  {
+   "row": 18,
+   "anim": "hurt",
+   "dir": "left",
+   "frames": 3,
+   "fps": 10,
+   "loop": false
+  },
+  {
+   "row": 19,
+   "anim": "hurt",
+   "dir": "right",
+   "frames": 3,
+   "fps": 10,
+   "loop": false
+  },
+  {
+   "row": 20,
+   "anim": "cast",
+   "dir": "down",
+   "frames": 6,
+   "fps": 10,
+   "loop": false
+  },
+  {
+   "row": 21,
+   "anim": "cast",
+   "dir": "up",
+   "frames": 6,
+   "fps": 10,
+   "loop": false
+  },
+  {
+   "row": 22,
+   "anim": "cast",
+   "dir": "left",
+   "frames": 6,
+   "fps": 10,
+   "loop": false
+  },
+  {
+   "row": 23,
+   "anim": "cast",
+   "dir": "right",
+   "frames": 6,
+   "fps": 10,
+   "loop": false
+  },
+  {
+   "row": 24,
+   "anim": "interact",
+   "dir": "down",
+   "frames": 4,
+   "fps": 8,
+   "loop": false
+  },
+  {
+   "row": 25,
+   "anim": "interact",
+   "dir": "up",
+   "frames": 4,
+   "fps": 8,
+   "loop": false
+  },
+  {
+   "row": 26,
+   "anim": "interact",
+   "dir": "left",
+   "frames": 4,
+   "fps": 8,
+   "loop": false
+  },
+  {
+   "row": 27,
+   "anim": "interact",
+   "dir": "right",
+   "frames": 4,
+   "fps": 8,
+   "loop": false
+  },
+  {
+   "row": 28,
+   "anim": "defeat",
+   "dir": "down",
+   "frames": 6,
+   "fps": 8,
+   "loop": false
+  },
+  {
+   "row": 29,
+   "anim": "defeat",
+   "dir": "up",
+   "frames": 6,
+   "fps": 8,
+   "loop": false
+  },
+  {
+   "row": 30,
+   "anim": "defeat",
+   "dir": "left",
+   "frames": 6,
+   "fps": 8,
+   "loop": false
+  },
+  {
+   "row": 31,
+   "anim": "defeat",
+   "dir": "right",
+   "frames": 6,
+   "fps": 8,
+   "loop": false
+  }
+ ]
+}

@@ -11,14 +11,16 @@ Godot **4.7.2**, GDScript, Windows PC (плюс веб-сборка для itch.
 
 1. Установите Godot 4.7.2 (стандартная сборка, не .NET).
 2. Откройте `project.godot` в Godot (Import → выбрать папку проекта).
-3. Нажмите **F5**: запускается `scenes/main.tscn`, внутри грузится тестовая сцена
-   `scenes/sandbox/gothic_sandbox.tscn`.
+3. Нажмите **F5**: запускается `scenes/main.tscn`, внутри грузится полигон героя
+   `scenes/sandbox/player_sandbox.tscn` (этап 02). Старая сцена этапа 01 —
+   `scenes/sandbox/gothic_sandbox.tscn` (открыть и F6).
 
 Из командной строки:
 
 ```powershell
 godot --path .                                     # запуск игры
-godot --path . --script res://tests/smoke_test.gd  # смоук-тест со скриншотами (нужно окно)
+godot --path . --script res://tests/smoke_test.gd  # смоук-тест этапа 01 (нужно окно)
+godot --path . --script res://tests/player_test.gd # тест героя этапа 02, 41 проверка (нужно окно)
 ```
 
 ## Где что лежит
@@ -30,7 +32,7 @@ godot --path . --script res://tests/smoke_test.gd  # смоук-тест со с
 | `scripts/` | скрипты `.gd` по системам: `core/`, `player/`, `combat/`, `alchemy/`, `dialogues/`… |
 | `shaders/` | `dithering/`, `lighting/`, `post_processing/` |
 | `resources/` | данные `.tres`: минералы, заклинания, формулы, персонажи, диалоги |
-| `autoload/` | синглтоны (`GameState`) |
+| `autoload/` | синглтоны (`GameState`, `GameEvents`) |
 | `docs/` | документация (на русском) |
 | `tests/` | смоук-тесты |
 | `tools/` | служебные скрипты генерации настроек и сцен |
@@ -43,7 +45,12 @@ godot --path . --script res://tests/smoke_test.gd  # смоук-тест со с
 [управление](docs/CONTROLS.md) ·
 [диалоги](docs/DIALOGUE_DESIGN.md) ·
 [роли команды](docs/TEAM_ROLES.md) ·
-[этапы разработки](docs/DEVELOPMENT_PHASES.md)
+[этапы разработки](docs/DEVELOPMENT_PHASES.md) ·
+[герой: дизайн](docs/PLAYER_DESIGN.md) ·
+[контроллер](docs/PLAYER_CONTROLLER.md) ·
+[анимации](docs/PLAYER_ANIMATION.md) ·
+[гид по локациям](docs/LOCATION_ART_GUIDE.md) ·
+[отчёт этапа 02](docs/PHASE_02_REPORT.md)
 
 ## Правила команды
 

@@ -42,6 +42,15 @@ func _init() -> void:
 		"rendering/renderer/rendering_method": "gl_compatibility",
 		"rendering/renderer/rendering_method.mobile": "gl_compatibility",
 		"autoload/GameState": "*res://autoload/game_state.gd",
+		"autoload/GameEvents": "*res://autoload/game_events.gd",
+		# Слои коллизий (этап 02)
+		"layer_names/2d_physics/layer_1": "World",
+		"layer_names/2d_physics/layer_2": "Player",
+		"layer_names/2d_physics/layer_3": "Interactable",
+		"layer_names/2d_physics/layer_4": "Enemy",
+		"layer_names/2d_physics/layer_5": "PlayerHitbox",
+		"layer_names/2d_physics/layer_6": "EnemyHitbox",
+		"layer_names/2d_render/layer_1": "World",
 	}
 	for k in s:
 		ProjectSettings.set_setting(k, s[k])

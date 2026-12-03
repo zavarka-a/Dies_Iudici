@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3]
+
+[ext_resource type="Script" uid="uid://0sgjnepvr8ia" path="res://scripts/dialogues/character_data.gd" id="1_cd"]
+
+[resource]
+script = ExtResource("1_cd")
+character_id = &"protagonist"
+display_name = ""
+name_color = Color(0.729, 0.647, 0.549, 1)

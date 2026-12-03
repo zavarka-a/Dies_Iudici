@@ -1,12 +1,18 @@
 GIMP Palette
-Name: Dies Iudici
-Columns: 8
+Name: Dies Iudici (phase 02)
+Columns: 7
 #
- 16  16  20	Deep Dark (#101014)
- 34  35  43	Half Shadow (#22232B)
- 65  65  75	Cold Stone (#41414B)
-119 116 111	Lit Stone (#77746F)
-209 198 174	Parchment (#D1C6AE)
-116  51  62	Crimson (#74333E)
-173 146  94	Aged Gold (#AD925E)
+ 13  21  27	Abyss Black (#0D151B)
+ 22  38  46	Night Blue (#16262E)
+ 41  61  69	Cold Stone (#293D45)
+ 64  86  96	Slate (#405660)
+ 89 119 123	Mist Blue (#59777B)
+179 200 188	Moonlight (#B3C8BC)
+ 51  44  39	Ancient Wood (#332C27)
+102  80  61	Worn Leather (#66503D)
+ 68  74  50	Moss (#444A32)
+ 73  42  50	Burgundy (#492A32)
+133  74  58	Crimson Cloth (#854A3A)
+190 133  68	Candlelight (#BE8544)
+186 165 140	Parchment (#BAA58C)
 104 191 180	Aether (#68BFB4)

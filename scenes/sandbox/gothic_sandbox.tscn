@@ -120,187 +120,205 @@ light_mode = 1
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_vjsgr"]
 light_mode = 1
 
-[sub_resource type="Gradient" id="Gradient_06dh3"]
-colors = PackedColorArray(0.0627451, 0.0627451, 0.078431375, 1, 0.81960785, 0.7764706, 0.68235296, 1)
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_06dh3"]
+light_mode = 1
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_2rij4"]
-gradient = SubResource("Gradient_06dh3")
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2rij4"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_s2uen"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_qquvi"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_b7iod"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rix5v"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_kc5kj"]
+colors = PackedColorArray(0.0627451, 0.0627451, 0.078431375, 1, 0.7294118, 0.64705884, 0.54901963, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wvvli"]
+gradient = SubResource("Gradient_kc5kj")
 width = 224
 height = 12
 
-[sub_resource type="Gradient" id="Gradient_s2uen"]
+[sub_resource type="Gradient" id="Gradient_rj7bp"]
 colors = PackedColorArray(0.13333334, 0.13725491, 0.16862746, 1, 0.40784314, 0.7490196, 0.7058824, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_qquvi"]
-gradient = SubResource("Gradient_s2uen")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7ivkd"]
+gradient = SubResource("Gradient_rj7bp")
 width = 224
 height = 12
 
-[node name="GothicSandbox" type="Node2D" unique_id=1801564867]
+[node name="GothicSandbox" type="Node2D" unique_id=2097040368]
 process_mode = 3
 script = ExtResource("1_3vwwb")
 
-[node name="Darkness" type="CanvasModulate" parent="." unique_id=1716297208]
+[node name="Darkness" type="CanvasModulate" parent="." unique_id=1456781760]
 color = Color(0.3, 0.3, 0.36, 1)
 
-[node name="Floor" type="Node2D" parent="." unique_id=727046226]
+[node name="Floor" type="Node2D" parent="." unique_id=933696874]
 script = ExtResource("2_426au")
 
-[node name="Walls" type="Node2D" parent="." unique_id=1090586259]
+[node name="Walls" type="Node2D" parent="." unique_id=1796023664]
 
-[node name="Top" type="Node2D" parent="Walls" unique_id=1991855478]
+[node name="Top" type="Node2D" parent="Walls" unique_id=1601123094]
 
-[node name="Body" type="Polygon2D" parent="Walls/Top" unique_id=1786100641]
-color = Color(0.25490198, 0.25490198, 0.29411766, 1)
+[node name="Body" type="Polygon2D" parent="Walls/Top" unique_id=659603232]
+color = Color(0.16078432, 0.23921569, 0.27058825, 1)
 polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 64, 0, 64)
 
-[node name="LitEdge" type="Polygon2D" parent="Walls/Top" unique_id=733642625]
+[node name="LitEdge" type="Polygon2D" parent="Walls/Top" unique_id=411305854]
 material = SubResource("CanvasItemMaterial_vbg2b")
 color = Color(0.46666667, 0.45490196, 0.43529412, 1)
 polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 2, 0, 2)
 
-[node name="Occluder" type="LightOccluder2D" parent="Walls/Top" unique_id=238133888]
+[node name="Occluder" type="LightOccluder2D" parent="Walls/Top" unique_id=2121862182]
 occluder = SubResource("OccluderPolygon2D_e4d61")
 
-[node name="Bottom" type="Node2D" parent="Walls" unique_id=49245614]
+[node name="Bottom" type="Node2D" parent="Walls" unique_id=741569368]
 
-[node name="Body" type="Polygon2D" parent="Walls/Bottom" unique_id=2103398764]
-color = Color(0.25490198, 0.25490198, 0.29411766, 1)
+[node name="Body" type="Polygon2D" parent="Walls/Bottom" unique_id=1682107381]
+color = Color(0.16078432, 0.23921569, 0.27058825, 1)
 polygon = PackedVector2Array(0, 672, 1280, 672, 1280, 704, 0, 704)
 
-[node name="LitEdge" type="Polygon2D" parent="Walls/Bottom" unique_id=1243893064]
+[node name="LitEdge" type="Polygon2D" parent="Walls/Bottom" unique_id=1188365839]
 material = SubResource("CanvasItemMaterial_bsfl7")
 color = Color(0.46666667, 0.45490196, 0.43529412, 1)
 polygon = PackedVector2Array(0, 672, 1280, 672, 1280, 674, 0, 674)
 
-[node name="Occluder" type="LightOccluder2D" parent="Walls/Bottom" unique_id=1929531920]
+[node name="Occluder" type="LightOccluder2D" parent="Walls/Bottom" unique_id=741386540]
 occluder = SubResource("OccluderPolygon2D_e5sbl")
 
-[node name="Left" type="Node2D" parent="Walls" unique_id=1151350753]
+[node name="Left" type="Node2D" parent="Walls" unique_id=2078899475]
 
-[node name="Body" type="Polygon2D" parent="Walls/Left" unique_id=1993137762]
-color = Color(0.25490198, 0.25490198, 0.29411766, 1)
+[node name="Body" type="Polygon2D" parent="Walls/Left" unique_id=560384798]
+color = Color(0.16078432, 0.23921569, 0.27058825, 1)
 polygon = PackedVector2Array(0, 64, 32, 64, 32, 672, 0, 672)
 
-[node name="LitEdge" type="Polygon2D" parent="Walls/Left" unique_id=282926447]
+[node name="LitEdge" type="Polygon2D" parent="Walls/Left" unique_id=1109126926]
 material = SubResource("CanvasItemMaterial_hr315")
 color = Color(0.46666667, 0.45490196, 0.43529412, 1)
 polygon = PackedVector2Array(0, 64, 32, 64, 32, 66, 0, 66)
 
-[node name="Occluder" type="LightOccluder2D" parent="Walls/Left" unique_id=2048118706]
+[node name="Occluder" type="LightOccluder2D" parent="Walls/Left" unique_id=1711185892]
 occluder = SubResource("OccluderPolygon2D_tc1ie")
 
-[node name="Right" type="Node2D" parent="Walls" unique_id=524730689]
+[node name="Right" type="Node2D" parent="Walls" unique_id=1777789291]
 
-[node name="Body" type="Polygon2D" parent="Walls/Right" unique_id=297743080]
-color = Color(0.25490198, 0.25490198, 0.29411766, 1)
+[node name="Body" type="Polygon2D" parent="Walls/Right" unique_id=70474032]
+color = Color(0.16078432, 0.23921569, 0.27058825, 1)
 polygon = PackedVector2Array(1248, 64, 1280, 64, 1280, 672, 1248, 672)
 
-[node name="LitEdge" type="Polygon2D" parent="Walls/Right" unique_id=1334353063]
+[node name="LitEdge" type="Polygon2D" parent="Walls/Right" unique_id=307865744]
 material = SubResource("CanvasItemMaterial_qbwvc")
 color = Color(0.46666667, 0.45490196, 0.43529412, 1)
 polygon = PackedVector2Array(1248, 64, 1280, 64, 1280, 66, 1248, 66)
 
-[node name="Occluder" type="LightOccluder2D" parent="Walls/Right" unique_id=142202313]
+[node name="Occluder" type="LightOccluder2D" parent="Walls/Right" unique_id=1911800387]
 occluder = SubResource("OccluderPolygon2D_xy4kf")
 
-[node name="InnerA" type="Node2D" parent="Walls" unique_id=1682202443]
+[node name="InnerA" type="Node2D" parent="Walls" unique_id=273435263]
 
-[node name="Body" type="Polygon2D" parent="Walls/InnerA" unique_id=517130959]
-color = Color(0.25490198, 0.25490198, 0.29411766, 1)
+[node name="Body" type="Polygon2D" parent="Walls/InnerA" unique_id=1539749526]
+color = Color(0.16078432, 0.23921569, 0.27058825, 1)
 polygon = PackedVector2Array(416, 240, 448, 240, 448, 368, 416, 368)
 
-[node name="LitEdge" type="Polygon2D" parent="Walls/InnerA" unique_id=1990369813]
+[node name="LitEdge" type="Polygon2D" parent="Walls/InnerA" unique_id=1432570233]
 material = SubResource("CanvasItemMaterial_4egut")
 color = Color(0.46666667, 0.45490196, 0.43529412, 1)
 polygon = PackedVector2Array(416, 240, 448, 240, 448, 242, 416, 242)
 
-[node name="Occluder" type="LightOccluder2D" parent="Walls/InnerA" unique_id=472652564]
+[node name="Occluder" type="LightOccluder2D" parent="Walls/InnerA" unique_id=853329939]
 occluder = SubResource("OccluderPolygon2D_g3ovl")
 
-[node name="InnerB" type="Node2D" parent="Walls" unique_id=455096410]
+[node name="InnerB" type="Node2D" parent="Walls" unique_id=631278001]
 
-[node name="Body" type="Polygon2D" parent="Walls/InnerB" unique_id=1758346790]
-color = Color(0.25490198, 0.25490198, 0.29411766, 1)
+[node name="Body" type="Polygon2D" parent="Walls/InnerB" unique_id=1616744113]
+color = Color(0.16078432, 0.23921569, 0.27058825, 1)
 polygon = PackedVector2Array(736, 256, 864, 256, 864, 288, 736, 288)
 
-[node name="LitEdge" type="Polygon2D" parent="Walls/InnerB" unique_id=1113932186]
+[node name="LitEdge" type="Polygon2D" parent="Walls/InnerB" unique_id=744185237]
 material = SubResource("CanvasItemMaterial_emhcw")
 color = Color(0.46666667, 0.45490196, 0.43529412, 1)
 polygon = PackedVector2Array(736, 256, 864, 256, 864, 258, 736, 258)
 
-[node name="Occluder" type="LightOccluder2D" parent="Walls/InnerB" unique_id=821161080]
+[node name="Occluder" type="LightOccluder2D" parent="Walls/InnerB" unique_id=1322803646]
 occluder = SubResource("OccluderPolygon2D_138qj")
 
-[node name="Architecture" type="Node2D" parent="." unique_id=1507899268]
+[node name="Architecture" type="Node2D" parent="." unique_id=409665076]
 
-[node name="Pillar1" type="Node2D" parent="Architecture" unique_id=699654044]
+[node name="Pillar1" type="Node2D" parent="Architecture" unique_id=1771412130]
 position = Vector2(480, 480)
 
-[node name="Shaft" type="Polygon2D" parent="Architecture/Pillar1" unique_id=246980963]
-color = Color(0.25490198, 0.25490198, 0.29411766, 1)
+[node name="Shaft" type="Polygon2D" parent="Architecture/Pillar1" unique_id=683632504]
+color = Color(0.16078432, 0.23921569, 0.27058825, 1)
 polygon = PackedVector2Array(-12, -40, 12, -40, 12, 0, -12, 0)
 
-[node name="Capital" type="Polygon2D" parent="Architecture/Pillar1" unique_id=981768223]
+[node name="Capital" type="Polygon2D" parent="Architecture/Pillar1" unique_id=1526676852]
 color = Color(0.46666667, 0.45490196, 0.43529412, 1)
 polygon = PackedVector2Array(-16, -44, 16, -44, 16, -38, -16, -38)
 
-[node name="Base" type="Polygon2D" parent="Architecture/Pillar1" unique_id=1670080202]
+[node name="Base" type="Polygon2D" parent="Architecture/Pillar1" unique_id=1504440997]
 color = Color(0.13333334, 0.13725491, 0.16862746, 1)
 polygon = PackedVector2Array(-16, -4, 16, -4, 16, 2, -16, 2)
 
-[node name="Occluder" type="LightOccluder2D" parent="Architecture/Pillar1" unique_id=1978274533]
+[node name="Occluder" type="LightOccluder2D" parent="Architecture/Pillar1" unique_id=95582031]
 occluder = SubResource("OccluderPolygon2D_japxp")
 
-[node name="Pillar2" type="Node2D" parent="Architecture" unique_id=463228191]
+[node name="Pillar2" type="Node2D" parent="Architecture" unique_id=629180529]
 position = Vector2(800, 480)
 
-[node name="Shaft" type="Polygon2D" parent="Architecture/Pillar2" unique_id=274191532]
-color = Color(0.25490198, 0.25490198, 0.29411766, 1)
+[node name="Shaft" type="Polygon2D" parent="Architecture/Pillar2" unique_id=1662612076]
+color = Color(0.16078432, 0.23921569, 0.27058825, 1)
 polygon = PackedVector2Array(-12, -40, 12, -40, 12, 0, -12, 0)
 
-[node name="Capital" type="Polygon2D" parent="Architecture/Pillar2" unique_id=1957822567]
+[node name="Capital" type="Polygon2D" parent="Architecture/Pillar2" unique_id=1069529387]
 color = Color(0.46666667, 0.45490196, 0.43529412, 1)
 polygon = PackedVector2Array(-16, -44, 16, -44, 16, -38, -16, -38)
 
-[node name="Base" type="Polygon2D" parent="Architecture/Pillar2" unique_id=1202867054]
+[node name="Base" type="Polygon2D" parent="Architecture/Pillar2" unique_id=1988748247]
 color = Color(0.13333334, 0.13725491, 0.16862746, 1)
 polygon = PackedVector2Array(-16, -4, 16, -4, 16, 2, -16, 2)
 
-[node name="Occluder" type="LightOccluder2D" parent="Architecture/Pillar2" unique_id=619387640]
+[node name="Occluder" type="LightOccluder2D" parent="Architecture/Pillar2" unique_id=1333961897]
 occluder = SubResource("OccluderPolygon2D_5tevg")
 
-[node name="Pillar3" type="Node2D" parent="Architecture" unique_id=1839868804]
+[node name="Pillar3" type="Node2D" parent="Architecture" unique_id=1786903300]
 position = Vector2(1040, 320)
 
-[node name="Shaft" type="Polygon2D" parent="Architecture/Pillar3" unique_id=1159705824]
-color = Color(0.25490198, 0.25490198, 0.29411766, 1)
+[node name="Shaft" type="Polygon2D" parent="Architecture/Pillar3" unique_id=17110948]
+color = Color(0.16078432, 0.23921569, 0.27058825, 1)
 polygon = PackedVector2Array(-12, -40, 12, -40, 12, 0, -12, 0)
 
-[node name="Capital" type="Polygon2D" parent="Architecture/Pillar3" unique_id=396600964]
+[node name="Capital" type="Polygon2D" parent="Architecture/Pillar3" unique_id=1243409066]
 color = Color(0.46666667, 0.45490196, 0.43529412, 1)
 polygon = PackedVector2Array(-16, -44, 16, -44, 16, -38, -16, -38)
 
-[node name="Base" type="Polygon2D" parent="Architecture/Pillar3" unique_id=1111744402]
+[node name="Base" type="Polygon2D" parent="Architecture/Pillar3" unique_id=576211774]
 color = Color(0.13333334, 0.13725491, 0.16862746, 1)
 polygon = PackedVector2Array(-16, -4, 16, -4, 16, 2, -16, 2)
 
-[node name="Occluder" type="LightOccluder2D" parent="Architecture/Pillar3" unique_id=872617854]
+[node name="Occluder" type="LightOccluder2D" parent="Architecture/Pillar3" unique_id=526110524]
 occluder = SubResource("OccluderPolygon2D_ynmud")
 
-[node name="GothicArch" type="Node2D" parent="Architecture" unique_id=565230309]
+[node name="GothicArch" type="Node2D" parent="Architecture" unique_id=205973143]
 position = Vector2(640, 336)
 
-[node name="Frame" type="Polygon2D" parent="Architecture/GothicArch" unique_id=1262870963]
+[node name="Frame" type="Polygon2D" parent="Architecture/GothicArch" unique_id=236762891]
 color = Color(0.46666667, 0.45490196, 0.43529412, 1)
 polygon = PackedVector2Array(-48, 0, -48, -48, -47, -60, -45, -72, -41, -83, -36, -92, -29, -100, -21, -106, -11, -109, 0, -110, 11, -109, 21, -106, 29, -100, 36, -92, 41, -83, 45, -72, 47, -60, 48, -48, 48, 0, 36, 0, 36, -48, 35, -57, 34, -66, 31, -74, 27, -81, 22, -87, 16, -91, 8, -94, 0, -95, -8, -94, -16, -91, -22, -87, -27, -81, -31, -74, -34, -66, -35, -57, -36, -48, -36, 0)
 
-[node name="Occluder" type="LightOccluder2D" parent="Architecture/GothicArch" unique_id=1643061852]
+[node name="Occluder" type="LightOccluder2D" parent="Architecture/GothicArch" unique_id=247122125]
 occluder = SubResource("OccluderPolygon2D_7mda7")
 
-[node name="Lighting" type="Node2D" parent="." unique_id=321316423]
+[node name="Lighting" type="Node2D" parent="." unique_id=1615188465]
 
-[node name="WarmLight" type="PointLight2D" parent="Lighting" unique_id=1981639962]
+[node name="WarmLight" type="PointLight2D" parent="Lighting" unique_id=875275609]
 position = Vector2(360, 300)
 color = Color(1, 0.72, 0.42, 1)
 energy = 1.4
@@ -308,27 +326,27 @@ shadow_enabled = true
 texture = SubResource("GradientTexture2D_8ti61")
 texture_scale = 1.6
 
-[node name="ColdLight" type="PointLight2D" parent="Lighting" unique_id=1420472901]
+[node name="ColdLight" type="PointLight2D" parent="Lighting" unique_id=1719057939]
 position = Vector2(920, 380)
 color = Color(0.55, 0.66, 0.95, 1)
 shadow_enabled = true
 texture = SubResource("GradientTexture2D_x05ak")
 texture_scale = 1.3
 
-[node name="Mineral" type="Node2D" parent="." unique_id=456810738]
+[node name="Mineral" type="Node2D" parent="." unique_id=1958958180]
 position = Vector2(600, 450)
 
-[node name="Crystal" type="Polygon2D" parent="Mineral" unique_id=732057718]
+[node name="Crystal" type="Polygon2D" parent="Mineral" unique_id=1827655771]
 material = SubResource("CanvasItemMaterial_cogiq")
 color = Color(0.40784314, 0.7490196, 0.7058824, 1)
 polygon = PackedVector2Array(0, -14, 6, -4, 4, 6, -3, 7, -7, -2)
 
-[node name="Facet" type="Polygon2D" parent="Mineral" unique_id=1890227857]
+[node name="Facet" type="Polygon2D" parent="Mineral" unique_id=250215108]
 material = SubResource("CanvasItemMaterial_0hrms")
-color = Color(0.81960785, 0.7764706, 0.68235296, 1)
+color = Color(0.7294118, 0.64705884, 0.54901963, 1)
 polygon = PackedVector2Array(0, -14, 6, -4, 1, -2)
 
-[node name="Glow" type="PointLight2D" parent="Mineral" unique_id=992582563]
+[node name="Glow" type="PointLight2D" parent="Mineral" unique_id=296057009]
 process_mode = 1
 color = Color(0.40784314, 0.7490196, 0.7058824, 1)
 energy = 1.1
@@ -336,74 +354,104 @@ texture = SubResource("GradientTexture2D_1kfua")
 texture_scale = 0.7
 script = ExtResource("3_02qjc")
 
-[node name="DeepShadow" type="Polygon2D" parent="." unique_id=193113507]
+[node name="DeepShadow" type="Polygon2D" parent="." unique_id=1746794401]
 color = Color(0.0627451, 0.0627451, 0.078431375, 0.75)
 polygon = PackedVector2Array(336, 504, 480, 504, 480, 576, 336, 576)
 
-[node name="PaletteSwatches" type="Node2D" parent="." unique_id=1350195923]
+[node name="PaletteSwatches" type="Node2D" parent="." unique_id=965029011]
 position = Vector2(712, 512)
 
-[node name="Swatch1" type="Polygon2D" parent="PaletteSwatches" unique_id=692798993]
+[node name="Swatch1" type="Polygon2D" parent="PaletteSwatches" unique_id=2055159663]
 material = SubResource("CanvasItemMaterial_tv2ub")
-color = Color(0.0627451, 0.0627451, 0.078431375, 1)
+color = Color(0.050980393, 0.08235294, 0.105882354, 1)
 polygon = PackedVector2Array(0, 0, 24, 0, 24, 24, 0, 24)
 
-[node name="Swatch2" type="Polygon2D" parent="PaletteSwatches" unique_id=1453674430]
+[node name="Swatch2" type="Polygon2D" parent="PaletteSwatches" unique_id=1009028099]
 material = SubResource("CanvasItemMaterial_kpxuk")
-color = Color(0.13333334, 0.13725491, 0.16862746, 1)
+color = Color(0.08627451, 0.14901961, 0.18039216, 1)
 polygon = PackedVector2Array(28, 0, 52, 0, 52, 24, 28, 24)
 
-[node name="Swatch3" type="Polygon2D" parent="PaletteSwatches" unique_id=841527213]
+[node name="Swatch3" type="Polygon2D" parent="PaletteSwatches" unique_id=628116551]
 material = SubResource("CanvasItemMaterial_vxo1c")
-color = Color(0.25490198, 0.25490198, 0.29411766, 1)
+color = Color(0.16078432, 0.23921569, 0.27058825, 1)
 polygon = PackedVector2Array(56, 0, 80, 0, 80, 24, 56, 24)
 
-[node name="Swatch4" type="Polygon2D" parent="PaletteSwatches" unique_id=637449074]
+[node name="Swatch4" type="Polygon2D" parent="PaletteSwatches" unique_id=1777954801]
 material = SubResource("CanvasItemMaterial_xwgur")
-color = Color(0.46666667, 0.45490196, 0.43529412, 1)
+color = Color(0.2509804, 0.3372549, 0.3764706, 1)
 polygon = PackedVector2Array(84, 0, 108, 0, 108, 24, 84, 24)
 
-[node name="Swatch5" type="Polygon2D" parent="PaletteSwatches" unique_id=1526976914]
+[node name="Swatch5" type="Polygon2D" parent="PaletteSwatches" unique_id=918362809]
 material = SubResource("CanvasItemMaterial_acmv4")
-color = Color(0.81960785, 0.7764706, 0.68235296, 1)
+color = Color(0.34901962, 0.46666667, 0.48235294, 1)
 polygon = PackedVector2Array(112, 0, 136, 0, 136, 24, 112, 24)
 
-[node name="Swatch6" type="Polygon2D" parent="PaletteSwatches" unique_id=182026088]
+[node name="Swatch6" type="Polygon2D" parent="PaletteSwatches" unique_id=1810248892]
 material = SubResource("CanvasItemMaterial_5808x")
-color = Color(0.45490196, 0.2, 0.24313726, 1)
+color = Color(0.7019608, 0.78431374, 0.7372549, 1)
 polygon = PackedVector2Array(140, 0, 164, 0, 164, 24, 140, 24)
 
-[node name="Swatch7" type="Polygon2D" parent="PaletteSwatches" unique_id=1213434979]
+[node name="Swatch7" type="Polygon2D" parent="PaletteSwatches" unique_id=620112713]
 material = SubResource("CanvasItemMaterial_vnny5")
-color = Color(0.6784314, 0.57254905, 0.36862746, 1)
+color = Color(0.2, 0.17254902, 0.15294118, 1)
 polygon = PackedVector2Array(168, 0, 192, 0, 192, 24, 168, 24)
 
-[node name="Swatch8" type="Polygon2D" parent="PaletteSwatches" unique_id=1462709819]
+[node name="Swatch8" type="Polygon2D" parent="PaletteSwatches" unique_id=1719293959]
 material = SubResource("CanvasItemMaterial_flxai")
-color = Color(0.40784314, 0.7490196, 0.7058824, 1)
+color = Color(0.4, 0.3137255, 0.23921569, 1)
 polygon = PackedVector2Array(196, 0, 220, 0, 220, 24, 196, 24)
 
-[node name="HalftoneStrip" type="Sprite2D" parent="PaletteSwatches" unique_id=111315184]
+[node name="Swatch9" type="Polygon2D" parent="PaletteSwatches" unique_id=1686964714]
 material = SubResource("CanvasItemMaterial_vjsgr")
+color = Color(0.26666668, 0.2901961, 0.19607843, 1)
+polygon = PackedVector2Array(224, 0, 248, 0, 248, 24, 224, 24)
+
+[node name="Swatch10" type="Polygon2D" parent="PaletteSwatches" unique_id=1678593133]
+material = SubResource("CanvasItemMaterial_06dh3")
+color = Color(0.28627452, 0.16470589, 0.19607843, 1)
+polygon = PackedVector2Array(252, 0, 276, 0, 276, 24, 252, 24)
+
+[node name="Swatch11" type="Polygon2D" parent="PaletteSwatches" unique_id=818192578]
+material = SubResource("CanvasItemMaterial_2rij4")
+color = Color(0.52156866, 0.2901961, 0.22745098, 1)
+polygon = PackedVector2Array(280, 0, 304, 0, 304, 24, 280, 24)
+
+[node name="Swatch12" type="Polygon2D" parent="PaletteSwatches" unique_id=2087897802]
+material = SubResource("CanvasItemMaterial_s2uen")
+color = Color(0.74509805, 0.52156866, 0.26666668, 1)
+polygon = PackedVector2Array(308, 0, 332, 0, 332, 24, 308, 24)
+
+[node name="Swatch13" type="Polygon2D" parent="PaletteSwatches" unique_id=1846363385]
+material = SubResource("CanvasItemMaterial_qquvi")
+color = Color(0.7294118, 0.64705884, 0.54901963, 1)
+polygon = PackedVector2Array(336, 0, 360, 0, 360, 24, 336, 24)
+
+[node name="Swatch14" type="Polygon2D" parent="PaletteSwatches" unique_id=1694440925]
+material = SubResource("CanvasItemMaterial_b7iod")
+color = Color(0.40784314, 0.7490196, 0.7058824, 1)
+polygon = PackedVector2Array(364, 0, 388, 0, 388, 24, 364, 24)
+
+[node name="HalftoneStrip" type="Sprite2D" parent="PaletteSwatches" unique_id=90018742]
+material = SubResource("CanvasItemMaterial_rix5v")
 position = Vector2(0, 30)
-texture = SubResource("GradientTexture2D_2rij4")
+texture = SubResource("GradientTexture2D_wvvli")
 centered = false
 
-[node name="AetherStrip" type="Sprite2D" parent="PaletteSwatches" unique_id=539008284]
-material = SubResource("CanvasItemMaterial_vjsgr")
+[node name="AetherStrip" type="Sprite2D" parent="PaletteSwatches" unique_id=380324239]
+material = SubResource("CanvasItemMaterial_rix5v")
 position = Vector2(0, 46)
-texture = SubResource("GradientTexture2D_qquvi")
+texture = SubResource("GradientTexture2D_7ivkd")
 centered = false
 
-[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1978303149]
+[node name="PlayerSpawn" type="Marker2D" parent="." unique_id=857795614]
 position = Vector2(640, 400)
 
-[node name="CameraProbe" type="Node2D" parent="." unique_id=1858402492]
+[node name="CameraProbe" type="Node2D" parent="." unique_id=2100562123]
 process_mode = 1
 position = Vector2(640, 400)
 script = ExtResource("4_514e3")
 
-[node name="GameCamera" type="Camera2D" parent="." unique_id=1696153274 node_paths=PackedStringArray("target")]
+[node name="GameCamera" type="Camera2D" parent="." unique_id=1336644318 node_paths=PackedStringArray("target")]
 process_mode = 1
 position = Vector2(640, 400)
 script = ExtResource("5_d7a50")

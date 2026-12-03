@@ -24,6 +24,13 @@ signal view_moved(top_left_px: Vector2)
 ## Скорость затухания trauma в секунду.
 @export var shake_decay := 1.6
 
+## FOLLOW_PLAYER — следует за target; FIXED_ROOM — следует, но заперта в комнате;
+## CUTSCENE — камерой управляет сюжет (take_control).
+enum Mode { FOLLOW_PLAYER, FIXED_ROOM, CUTSCENE }
+signal mode_changed(mode: Mode)
+
+var mode: Mode = Mode.FOLLOW_PLAYER
+var _level_bounds := Rect2(-10000000, -10000000, 20000000, 20000000)
 var trauma := 0.0
 var _focus := Vector2.ZERO
 var _scripted := false
@@ -42,6 +49,46 @@ func _ready() -> void:
 
 ## Ограничить камеру прямоугольником локации (в координатах мира).
 func set_bounds(rect: Rect2) -> void:
+	_level_bounds = rect
+	_apply_limits(rect)
+
+
+## Следовать за целью (обычно за героем).
+func follow(new_target: Node2D) -> void:
+	target = new_target
+	_scripted = false
+	_apply_limits(_level_bounds)
+	_set_mode(Mode.FOLLOW_PLAYER)
+
+
+## Запереть камеру в комнате (если комната меньше экрана — камера встанет в её центр).
+func enter_room(room: Rect2) -> void:
+	_scripted = false
+	_apply_limits(room)
+	_set_mode(Mode.FIXED_ROOM)
+
+
+func leave_room() -> void:
+	_apply_limits(_level_bounds)
+	_set_mode(Mode.FOLLOW_PLAYER)
+
+
+## Отключить слежение (камера стоит на месте), без сюжетного режима.
+func set_following(enabled: bool) -> void:
+	if enabled:
+		follow(target)
+	else:
+		take_control(global_position)
+		_set_mode(Mode.CUTSCENE)
+
+
+func _set_mode(m: Mode) -> void:
+	if m != mode:
+		mode = m
+		mode_changed.emit(m)
+
+
+func _apply_limits(rect: Rect2) -> void:
 	limit_left = int(rect.position.x)
 	limit_top = int(rect.position.y)
 	limit_right = int(rect.end.x)
@@ -67,11 +114,13 @@ func take_control(point: Vector2, speed := 0.0) -> void:
 	_scripted_speed = speed
 	if speed <= 0.0:
 		_focus = point
+	_set_mode(Mode.CUTSCENE)
 
 
 ## Вернуть камеру игроку.
 func release_control() -> void:
 	_scripted = false
+	_set_mode(Mode.FOLLOW_PLAYER)
 
 
 func is_scripted() -> bool:
