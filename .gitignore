@@ -20,4 +20,7 @@ desktop.ini
 .DS_Store
 # Секреты экспорта (если появятся)
 .env
-export_credentials.cfg
+export_credentials.cfg# Этап 02: оригинальные архивы ассетов храним в репозитории (исключение из *.zip),
+# распакованные копии — нет (tools/art/unpack_packs.ps1 восстанавливает их из архивов)
+!assets/external/original_packs/*.zip
+assets/external/unpacked/

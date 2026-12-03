@@ -47,15 +47,15 @@ func _run() -> void:
 	change_scene_to_file("res://scenes/main.tscn")
 	await frames(10)
 	var main := current_scene
-	# с этапа 02 main стартует с player_sandbox; этот тест проверяет сцену этапа 01
+	# с этапа 02 main стартует с комнаты 01; этот тест проверяет сцену этапа 01
 	main.load_level(load("res://scenes/sandbox/gothic_sandbox.tscn"))
 	await frames(20)
 	var gs = root.get_node("GameState")
 	check("main scene loaded", main != null and main.name == "Main")
 	var sandbox = main.current_level
 	check("sandbox loaded into LevelContainer", sandbox != null and sandbox.get_parent() == main.level_container)
-	check("world viewport 640x360", main.world_viewport.size == Vector2i(640, 360), str(main.world_viewport.size))
-	check("window 1280x720 -> world x2", main.world_scale == 2, "x%d" % main.world_scale)
+	check("world viewport 426x240", main.world_viewport.size == Vector2i(426, 240), str(main.world_viewport.size))
+	check("window 1280x720 -> world x3", main.world_scale == 3, "x%d" % main.world_scale)
 	var cam: Camera2D = main.world_viewport.get_camera_2d()
 	check("GameCamera is current in world viewport", cam is GameCamera)
 	check("state GAMEPLAY", gs.state_name() == "GAMEPLAY")
@@ -72,7 +72,7 @@ func _run() -> void:
 	await frames(40)
 	check("camera position is whole pixels", cam.global_position == cam.global_position.round(), str(cam.global_position))
 	var off: Vector2 = main.get_post_material().get_shader_parameter("pattern_offset")
-	check("dither pattern_offset follows camera", off == (cam.global_position * cam.zoom - Vector2(320, 180)).round(), str(off))
+	check("dither pattern_offset follows camera", off == (cam.global_position * cam.zoom - Vector2(213, 120)).round(), str(off))
 
 	# контекст диалога: F9 -> DIALOGUE, движение заблокировано, Space листает реплику
 	await tap(KEY_F9)
@@ -126,14 +126,14 @@ func _run() -> void:
 	check("camera scripted control", cam.is_scripted())
 	cam.release_control()
 
-	# масштаб окна 1920x1080 -> мир x3
+	# масштаб окна (мир 426x240): 1920x1080 -> x4, 1366x768 -> x3 с полями
 	root.size = Vector2i(1920, 1080)
 	await frames(10)
-	check("1920x1080 -> world x3", main.world_scale == 3, "x%d" % main.world_scale)
+	check("1920x1080 -> world x4", main.world_scale == 4, "x%d" % main.world_scale)
 	await shot("06_1080p")
 	root.size = Vector2i(1366, 768)
 	await frames(10)
-	check("1366x768 -> world x2 (letterboxed)", main.world_scale == 2, "x%d" % main.world_scale)
+	check("1366x768 -> world x3 (letterboxed)", main.world_scale == 3, "x%d" % main.world_scale)
 
 	print("FPS ", Engine.get_frames_per_second())
 	print("SMOKE ", "OK" if fails == 0 else "FAILED (%d)" % fails)

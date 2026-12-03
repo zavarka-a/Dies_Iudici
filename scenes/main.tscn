@@ -1,13 +1,14 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/core/main.gd" id="1_tbgi4"]
-[ext_resource type="PackedScene" path="res://scenes/sandbox/player_sandbox.tscn" id="2_tefeu"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_o6xl0"]
-[ext_resource type="Shader" path="res://shaders/dithering/ordered_dithering.gdshader" id="4_tipki"]
-[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="5_85g3d"]
+[ext_resource type="Script" path="res://scripts/core/main.gd" id="1_tefeu"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_01/room_01_moonlit_shore.tscn" id="2_o6xl0"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_tipki"]
+[ext_resource type="Shader" path="res://shaders/dithering/ordered_dithering.gdshader" id="4_85g3d"]
+[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="5_choun"]
+[ext_resource type="Script" path="res://scripts/core/room_manager.gd" id="6_ya4ey"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_choun"]
-shader = ExtResource("4_tipki")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eb6dy"]
+shader = ExtResource("4_85g3d")
 shader_parameter/dither_enabled = true
 shader_parameter/dither_strength = 1.0
 shader_parameter/matrix_size = 4
@@ -16,109 +17,107 @@ shader_parameter/pixel_size = 1.0
 shader_parameter/luma_range = null
 shader_parameter/pattern_offset = null
 
-[node name="Main" type="Node" unique_id=1813326327]
-script = ExtResource("1_tbgi4")
-start_level = ExtResource("2_tefeu")
-player_scene = ExtResource("3_o6xl0")
+[node name="Main" type="Node" unique_id=1947735920]
+script = ExtResource("1_tefeu")
+start_level = ExtResource("2_o6xl0")
+player_scene = ExtResource("3_tipki")
 
-[node name="WorldViewportContainer" type="SubViewportContainer" parent="." unique_id=972177173]
+[node name="WorldViewportContainer" type="SubViewportContainer" parent="." unique_id=1583732216]
 process_mode = 1
 texture_filter = 1
-offset_right = 640.0
-offset_bottom = 360.0
+offset_right = 426.0
+offset_bottom = 240.0
 
-[node name="WorldViewport" type="SubViewport" parent="WorldViewportContainer" unique_id=356006359]
+[node name="WorldViewport" type="SubViewport" parent="WorldViewportContainer" unique_id=1294125742]
 snap_2d_transforms_to_pixel = true
 snap_2d_vertices_to_pixel = true
 canvas_item_default_texture_filter = 0
-size = Vector2i(640, 360)
+size = Vector2i(426, 240)
 render_target_update_mode = 4
 
-[node name="World" type="Node2D" parent="WorldViewportContainer/WorldViewport" unique_id=1697286498]
-y_sort_enabled = true
+[node name="World" type="Node2D" parent="WorldViewportContainer/WorldViewport" unique_id=909638767]
 
-[node name="LevelContainer" type="Node2D" parent="WorldViewportContainer/WorldViewport/World" unique_id=1079962968]
-y_sort_enabled = true
+[node name="LevelContainer" type="Node2D" parent="WorldViewportContainer/WorldViewport/World" unique_id=790029298]
 
-[node name="PlayerContainer" type="Node2D" parent="WorldViewportContainer/WorldViewport/World" unique_id=1155067532]
-y_sort_enabled = true
+[node name="PlayerContainer" type="Node2D" parent="WorldViewportContainer/WorldViewport/World" unique_id=1955546762]
 
-[node name="Environment" type="Node2D" parent="WorldViewportContainer/WorldViewport/World" unique_id=238540477]
-y_sort_enabled = true
+[node name="Environment" type="Node2D" parent="WorldViewportContainer/WorldViewport/World" unique_id=1217651525]
 
-[node name="Lighting" type="Node2D" parent="WorldViewportContainer/WorldViewport/World" unique_id=1780131480]
-y_sort_enabled = true
+[node name="Lighting" type="Node2D" parent="WorldViewportContainer/WorldViewport/World" unique_id=964049852]
 
-[node name="PostProcessing" type="CanvasLayer" parent="WorldViewportContainer/WorldViewport" unique_id=1150848047]
+[node name="PostProcessing" type="CanvasLayer" parent="WorldViewportContainer/WorldViewport" unique_id=546186241]
 layer = 10
 
-[node name="DitherRect" type="ColorRect" parent="WorldViewportContainer/WorldViewport/PostProcessing" unique_id=40220751]
-material = SubResource("ShaderMaterial_choun")
-offset_right = 640.0
-offset_bottom = 360.0
+[node name="DitherRect" type="ColorRect" parent="WorldViewportContainer/WorldViewport/PostProcessing" unique_id=1828642548]
+material = SubResource("ShaderMaterial_eb6dy")
+offset_right = 426.0
+offset_bottom = 240.0
 mouse_filter = 2
 
-[node name="GameUILayer" type="CanvasLayer" parent="." unique_id=683604981]
+[node name="GameUILayer" type="CanvasLayer" parent="." unique_id=465408893]
 layer = 10
 
-[node name="HUD" type="Control" parent="GameUILayer" unique_id=298614858]
+[node name="HUD" type="Control" parent="GameUILayer" unique_id=1742422736]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-script = ExtResource("5_85g3d")
+script = ExtResource("5_choun")
 
-[node name="Notifications" type="Control" parent="GameUILayer" unique_id=431734655]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-
-[node name="MenuContainer" type="Control" parent="GameUILayer" unique_id=1894202049]
+[node name="Notifications" type="Control" parent="GameUILayer" unique_id=353348111]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=135351868]
+[node name="MenuContainer" type="Control" parent="GameUILayer" unique_id=1482892392]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=344700391]
 layer = 20
 visible = false
 
-[node name="BackgroundContainer" type="Control" parent="DialogueLayer" unique_id=2105058814]
+[node name="BackgroundContainer" type="Control" parent="DialogueLayer" unique_id=1405486171]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="PortraitContainer" type="Control" parent="DialogueLayer" unique_id=337749123]
+[node name="PortraitContainer" type="Control" parent="DialogueLayer" unique_id=774942042]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="DialogueBoxContainer" type="Control" parent="DialogueLayer" unique_id=1149316024]
+[node name="DialogueBoxContainer" type="Control" parent="DialogueLayer" unique_id=13723183]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="ChoicesContainer" type="Control" parent="DialogueLayer" unique_id=1645415713]
+[node name="ChoicesContainer" type="Control" parent="DialogueLayer" unique_id=788459460]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=1990343222]
+[node name="RoomManager" type="Node" parent="." unique_id=1636503924]
+script = ExtResource("6_ya4ey")
+
+[node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=866949079]
 layer = 30
 
-[node name="Fade" type="ColorRect" parent="TransitionLayer" unique_id=2096471254]
+[node name="Fade" type="ColorRect" parent="TransitionLayer" unique_id=1758699845]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

@@ -1,28 +1,36 @@
 class_name PlayerController
 extends CharacterBody2D
-## Главный герой: ввод (через GameState), движение, направление взгляда,
+## Главный герой, вид сбоку: ввод (только через GameState), бег/шаг, прыжок с койот-временем
+## и буфером, падение, приземление, спуск сквозь одностороннюю платформу, разворот,
 ## переключение анимаций, взаимодействие и блокировка управления.
 ##
 ##   player.set_control_enabled(false)   # заблокировать (кат-сцена, меню)
-##   player.get_facing()                 # Vector2 из 4 направлений
-##   player.get_aim_direction()          # направление на курсор (для боя этапа 03)
+##   player.get_facing_sign()            # -1 влево, 1 вправо
+##   player.get_aim_direction()          # направление на курсор (для заклинаний этапа 05)
 
 signal facing_changed(dir_name: StringName)
-## Анимационное событие героя (attack_hit, cast_release, interact_contact…).
+## Анимационное событие героя (attack_hit, cast_release, interact_contact, landed…).
 signal action_event(event_name: StringName)
 signal interaction_target_changed(target: Interactable)
+signal landed(fall_speed: float)
 
 const S := PlayerStateMachine.State
-const DIR_NAMES := {Vector2i.DOWN: &"down", Vector2i.UP: &"up", Vector2i.LEFT: &"left", Vector2i.RIGHT: &"right"}
+const LAYER_WORLD := 1
+const LAYER_ONE_WAY := 1 << 6   # слой 7: OneWayPlatform
 
 ## Стоимость тестового заклинания (этап 05 заменит настоящей системой).
 @export var test_cast_cost := 10.0
-## Порог скорости, ниже которого играет idle.
-@export var walk_anim_threshold := 8.0
+## Скорость падения, после которой играется приземление (LAND), px/s.
+@export var land_anim_speed := 220.0
+## Порог скорости: ниже — idle, выше walk_speed+порог — run.
+@export var move_anim_threshold := 8.0
+## Отскок при уроне (заготовка этапа 03).
+@export var hurt_knockback := Vector2(90, -120)
 
 @onready var visual_root: Node2D = $VisualRoot
 @onready var anim: PlayerAnimation = $VisualRoot/AnimatedSprite2D
 @onready var interaction: PlayerInteraction = $InteractionArea
+@onready var ground_check: RayCast2D = $GroundCheck
 @onready var stats: PlayerStats = $Components/PlayerStats
 @onready var states: PlayerStateMachine = $Components/PlayerStateMachine
 @onready var movement: PlayerMovement = $Components/PlayerMovement
@@ -30,9 +38,12 @@ const DIR_NAMES := {Vector2i.DOWN: &"down", Vector2i.UP: &"up", Vector2i.LEFT: &
 @onready var interaction_origin: Marker2D = $Markers/InteractionOrigin
 @onready var fx: AnimationPlayer = $AnimationPlayer
 
-var facing := Vector2i.DOWN
+var facing := 1.0
 var _control_enabled := true
 var _pending_interact: Interactable
+var _drop_timer := 0.0
+var _was_on_floor := true
+var _peak_fall := 0.0
 
 
 func _enter_tree() -> void:
@@ -40,6 +51,7 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	collision_mask = LAYER_WORLD | LAYER_ONE_WAY
 	anim.animation_event.connect(_on_anim_event)
 	anim.action_finished.connect(_on_action_finished)
 	interaction.target_changed.connect(func(t: Interactable) -> void: interaction_target_changed.emit(t))
@@ -47,80 +59,169 @@ func _ready() -> void:
 	stats.defeated.connect(_on_defeated)
 	GameState.state_changed.connect(_on_game_state_changed)
 	_on_game_state_changed(GameState.current, GameState.current)
-	anim.play_anim(&"idle", dir_name())
+	_apply_facing(facing, true)
+	anim.play_anim(&"idle")
 
 
 # ================================================================ публичный API
 
+## Заблокировать / вернуть управление (сюжетные сцены, диалоги, переходы между комнатами).
 func set_control_enabled(enabled: bool) -> void:
 	_control_enabled = enabled
 	if not enabled:
-		velocity = Vector2.ZERO
 		movement.cancel()
 		interaction.clear()
-		states.transition(S.DISABLED)
-		anim.play_anim(&"idle", dir_name())
+		_pending_interact = null
+		if not states.is_state(S.DEFEATED):
+			states.force(S.DISABLED)
+			anim.play_anim(&"idle")
 	elif states.is_state(S.DISABLED):
-		states.transition(S.IDLE)
+		states.force(S.IDLE if GameState.can_control_player() else S.DIALOGUE)
 
 
 func is_control_enabled() -> bool:
-	return _control_enabled and not states.is_locked()
+	return _control_enabled
+
+
+func get_facing_sign() -> float:
+	return facing
 
 
 func get_facing() -> Vector2:
-	return Vector2(facing)
+	return Vector2(facing, 0)
 
 
 func dir_name() -> StringName:
-	return DIR_NAMES[facing]
+	return &"right" if facing > 0 else &"left"
 
 
-## Повернуть героя (например, к собеседнику или к цели атаки).
-func set_facing(dir: Vector2) -> void:
-	if dir == Vector2.ZERO:
-		return
-	if absf(dir.x) >= absf(dir.y):
-		_apply_facing(Vector2i(int(signf(dir.x)), 0))
-	else:
-		_apply_facing(Vector2i(0, int(signf(dir.y))))
+## Совместимость: принимает вектор, учитывается только знак X.
+func set_facing(dir: Variant) -> void:
+	var x: float = dir.x if dir is Vector2 else float(dir)
+	if x != 0.0:
+		_apply_facing(signf(x))
 
 
-## Направление от героя к курсору мыши (в координатах мира).
+## Направление на курсор мыши в мире (для будущих заклинаний).
 func get_aim_direction() -> Vector2:
-	var v := get_global_mouse_position() - spell_origin.global_position
-	return v.normalized() if v.length() > 1.0 else get_facing()
+	var to := get_global_mouse_position() - spell_origin.global_position
+	return to.normalized() if to.length() > 1.0 else get_facing()
 
 
-## Восстановление после поражения (будущие контрольные точки).
-func revive_at(pos: Vector2) -> void:
+## Поставить героя в точку (вход в комнату, контрольная точка).
+func place_at(pos: Vector2, face := 0.0) -> void:
 	global_position = pos
+	velocity = Vector2.ZERO
+	movement.cancel()
+	_was_on_floor = true
+	if face != 0.0:
+		_apply_facing(face)
+
+
+func revive_at(pos: Vector2) -> void:
+	place_at(pos)
 	stats.revive()
 	states.force(S.IDLE)
 	_control_enabled = true
-	anim.play_anim(&"idle", dir_name(), true)
+	anim.play_anim(&"idle", true)
+
+
+func is_in_air() -> bool:
+	return not is_on_floor()
 
 
 # ================================================================ цикл
 
 func _physics_process(delta: float) -> void:
-	var input := Vector2.ZERO
-	if is_control_enabled() and states.can_move():
-		input = GameState.get_move_vector()
-		_update_facing_from_input(input)
-	if states.can_move() or states.is_state(S.DODGE):
-		velocity = movement.step(velocity, input, delta)
-	else:
-		velocity = Vector2.ZERO
-	move_and_slide()
+	var can_read := _control_enabled and GameState.can_control_player() and states.is_free()
+	var axis := GameState.get_move_axis() if can_read else 0.0
+	var jump_pressed := can_read and GameState.is_action_just_pressed(&"jump")
+	var jump_held := can_read and GameState.is_action_pressed(&"jump")
+	var walking := can_read and GameState.is_action_pressed(&"walk")
+	var down := can_read and GameState.is_action_pressed(&"move_down")
+	var on_floor := is_on_floor()
 
-	if states.can_move():
-		var moving := velocity.length() > walk_anim_threshold
-		states.transition(S.MOVE if input != Vector2.ZERO else S.IDLE)
-		anim.play_anim(&"walk" if moving else &"idle", dir_name())
-		if is_control_enabled():
-			interaction.update_target(get_facing())
-			_read_actions()
+	_drop_timer = maxf(_drop_timer - delta, 0.0)
+	set_collision_mask_value(7, _drop_timer <= 0.0)
+
+	# спуск сквозь одностороннюю платформу: вниз + прыжок
+	if jump_pressed and down and on_floor and _standing_on_one_way():
+		_drop_timer = 0.25
+		set_collision_mask_value(7, false)
+		jump_pressed = false
+		position.y += 1
+
+	movement.tick(delta, on_floor, jump_pressed)
+
+	# горизонталь
+	if states.is_state(S.DODGE):
+		velocity.x = movement.dodge_velocity() if movement.is_dodging() else move_toward(velocity.x, 0.0, movement.deceleration * delta)
+	elif states.is_free():
+		velocity.x = movement.horizontal(velocity.x, axis, walking, on_floor, delta)
+		if absf(axis) > 0.1:
+			_apply_facing(signf(axis))
+	else:
+		velocity.x = move_toward(velocity.x, 0.0, movement.deceleration * delta)
+
+	# прыжок (буфер + койот-время)
+	if states.is_free() and movement.can_jump():
+		velocity.y = movement.consume_jump()
+		states.transition(S.JUMP)
+		anim.play_anim(&"jump", true)
+
+	velocity.y = movement.vertical(velocity.y, jump_held, delta)
+	if velocity.y > 0.0:
+		_peak_fall = maxf(_peak_fall, velocity.y)
+	move_and_slide()
+	_update_free_state()
+
+	if can_read and is_on_floor():
+		interaction.update_target(get_facing())
+		_read_actions()
+	elif not states.is_state(S.INTERACT):
+		interaction.clear()
+
+
+func _standing_on_one_way() -> bool:
+	ground_check.force_raycast_update()
+	return ground_check.is_colliding()
+
+
+## Автоматические переходы между IDLE / WALK / RUN / JUMP / FALL / LAND по физике.
+func _update_free_state() -> void:
+	var on_floor := is_on_floor()
+	if on_floor and not _was_on_floor:
+		landed.emit(_peak_fall)
+		if states.is_free():
+			if _peak_fall >= land_anim_speed and absf(velocity.x) < movement.walk_speed:
+				states.transition(S.LAND)
+				anim.play_anim(&"land", true)
+			else:
+				states.transition(S.IDLE)
+		_peak_fall = 0.0
+	_was_on_floor = on_floor
+	if not states.is_free():
+		return
+	if not on_floor:
+		if velocity.y < 0.0:
+			if states.transition(S.JUMP) or states.is_state(S.JUMP):
+				anim.play_anim(&"jump")
+		else:
+			if states.transition(S.FALL) or states.is_state(S.FALL):
+				anim.play_anim(&"fall")
+		return
+	if states.is_state(S.LAND) and absf(velocity.x) < move_anim_threshold:
+		return  # доигрываем приземление
+	var speed := absf(velocity.x)
+	if speed < move_anim_threshold:
+		if states.transition(S.IDLE) or states.is_state(S.IDLE):
+			anim.play_anim(&"idle")
+	elif speed <= movement.walk_speed + move_anim_threshold:
+		if states.transition(S.WALK) or states.is_state(S.WALK):
+			anim.play_anim(&"walk")
+	else:
+		if states.transition(S.RUN) or states.is_state(S.RUN):
+			anim.play_anim(&"run")
 
 
 func _read_actions() -> void:
@@ -129,9 +230,8 @@ func _read_actions() -> void:
 	elif GameState.is_action_just_pressed(&"attack"):
 		_start_action(S.ATTACK, &"attack")
 	elif GameState.is_action_just_pressed(&"dodge"):
-		var dir := GameState.get_move_vector()
 		if _start_action(S.DODGE, &"dodge"):
-			movement.start_dodge(dir if dir != Vector2.ZERO else get_facing())
+			movement.start_dodge(facing)
 	else:
 		for i in 4:
 			if GameState.is_action_just_pressed(StringName("spell_%d" % (i + 1))):
@@ -139,25 +239,15 @@ func _read_actions() -> void:
 				break
 
 
-## Стабильный выбор 4-направления: на диагонали сохраняется текущее направление,
-## если оно входит в диагональ, — нет мелькания между «вбок» и «вниз».
-func _update_facing_from_input(input: Vector2) -> void:
-	if input == Vector2.ZERO:
-		return
-	var hx := Vector2i(int(signf(input.x)), 0)
-	var hy := Vector2i(0, int(signf(input.y)))
-	var diagonal := absf(input.x) > 0.3 and absf(input.y) > 0.3
-	if diagonal and (facing == hx or facing == hy):
-		return
-	_apply_facing(hx if absf(input.x) > absf(input.y) else hy)
-
-
-func _apply_facing(f: Vector2i) -> void:
-	if f == Vector2i.ZERO or f == facing:
+func _apply_facing(f: float, force := false) -> void:
+	if f == facing and not force:
 		return
 	facing = f
-	interaction_origin.position = Vector2(f) * 12 + Vector2(0, -6)
-	facing_changed.emit(dir_name())
+	visual_root.scale.x = f
+	interaction_origin.position.x = absf(interaction_origin.position.x) * f
+	spell_origin.position.x = absf(spell_origin.position.x) * f
+	if not force:
+		facing_changed.emit(dir_name())
 
 
 # ================================================================ действия
@@ -165,7 +255,7 @@ func _apply_facing(f: Vector2i) -> void:
 func _start_action(state: PlayerStateMachine.State, base: StringName) -> bool:
 	if not states.transition(state):
 		return false
-	anim.play_anim(base, dir_name(), true)
+	anim.play_anim(base, true)
 	return true
 
 
@@ -201,10 +291,15 @@ func _on_anim_event(event_name: StringName) -> void:
 func _on_action_finished(base: StringName) -> void:
 	if base == &"defeat":
 		return
+	if base == &"land" and states.is_state(S.LAND):
+		states.transition(S.IDLE)
+		anim.play_anim(&"idle")
+		return
 	if states.current in PlayerStateMachine.ACTIONS:
 		_pending_interact = null
-		states.transition(S.IDLE)
-		anim.play_anim(&"idle", dir_name())
+		movement.cancel()
+		states.force(S.IDLE)
+		anim.play_anim(&"idle")
 
 
 func _on_health_changed(_current: float, _maximum: float, delta: float) -> void:
@@ -213,24 +308,27 @@ func _on_health_changed(_current: float, _maximum: float, delta: float) -> void:
 			fx.play(&"hurt_flash")
 		if states.transition(S.HURT):
 			movement.cancel()
-			anim.play_anim(&"hurt", dir_name(), true)
+			velocity = Vector2(-facing * hurt_knockback.x, hurt_knockback.y)
+			anim.play_anim(&"hurt", true)
 
 
 func _on_defeated() -> void:
 	movement.cancel()
 	interaction.clear()
 	states.transition(S.DEFEATED)
-	anim.play_anim(&"defeat", dir_name(), true)
+	anim.play_anim(&"defeat", true)
 
 
 func _on_game_state_changed(_prev: GameState.State, current: GameState.State) -> void:
 	if states.is_state(S.DEFEATED):
 		return
 	if current == GameState.State.DIALOGUE or current == GameState.State.CUTSCENE:
-		velocity = Vector2.ZERO
+		velocity.x = 0.0
 		movement.cancel()
 		interaction.clear()
-		states.transition(S.DIALOGUE)
-		anim.play_anim(&"idle", dir_name())
+		_pending_interact = null
+		states.force(S.DIALOGUE)
+		anim.play_anim(&"idle")
 	elif states.is_state(S.DIALOGUE):
-		states.transition(S.DISABLED if not _control_enabled else S.IDLE)
+		states.force(S.DISABLED if not _control_enabled else S.IDLE)
+		anim.play_anim(&"idle")

@@ -1,0 +1,165 @@
+{
+ "source": "Gothic Hero — Gothicvania Patreon's Collection, ansimuz (CC0); перекрашен под концепт",
+ "cell": [
+  112,
+  96
+ ],
+ "cols": 8,
+ "feet": [
+  56,
+  92
+ ],
+ "temporary": true,
+ "anims": {
+  "idle": {
+   "frames": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fps": 6,
+   "loop": true
+  },
+  "walk": {
+   "frames": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "fps": 9,
+   "loop": true,
+   "temp": "кадры бега, замедленные"
+  },
+  "run": {
+   "frames": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "fps": 14,
+   "loop": true
+  },
+  "jump": {
+   "frames": [
+    16,
+    17,
+    18
+   ],
+   "fps": 12,
+   "loop": false
+  },
+  "fall": {
+   "frames": [
+    19,
+    20
+   ],
+   "fps": 8,
+   "loop": true
+  },
+  "land": {
+   "frames": [
+    31,
+    30
+   ],
+   "fps": 16,
+   "loop": false
+  },
+  "attack": {
+   "frames": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "fps": 14,
+   "loop": false
+  },
+  "hurt": {
+   "frames": [
+    27,
+    28,
+    29
+   ],
+   "fps": 10,
+   "loop": false
+  },
+  "dodge": {
+   "frames": [
+    32,
+    32,
+    32,
+    31
+   ],
+   "fps": 12,
+   "loop": false,
+   "temp": "присед вместо переката"
+  },
+  "cast": {
+   "frames": [
+    21,
+    22,
+    22,
+    21
+   ],
+   "fps": 8,
+   "loop": false,
+   "temp": "замах атаки вместо каста"
+  },
+  "defeat": {
+   "frames": [
+    27,
+    28,
+    29,
+    32
+   ],
+   "fps": 6,
+   "loop": false,
+   "temp": "кадры урона и приседа"
+  },
+  "interact": {
+   "frames": [
+    30,
+    31,
+    31,
+    30
+   ],
+   "fps": 8,
+   "loop": false,
+   "temp": "присед вместо отдельной анимации"
+  },
+  "climb": {
+   "frames": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+   ],
+   "fps": 12,
+   "loop": false
+  }
+ }
+}

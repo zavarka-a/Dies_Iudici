@@ -99,3 +99,15 @@ func consume_stamina(amount: float) -> bool:
 	current_stamina -= amount
 	stamina_changed.emit(current_stamina, max_stamina)
 	return true
+
+
+## Полный сброс к стартовым значениям (новая попытка, загрузка уровня).
+## Инструмент не отбирается: это прогресс, а не характеристика.
+func reset_stats() -> void:
+	is_defeated = false
+	current_health = max_health
+	current_aether = max_aether
+	current_stamina = max_stamina
+	health_changed.emit(current_health, max_health, 0.0)
+	aether_changed.emit(current_aether, max_aether)
+	stamina_changed.emit(current_stamina, max_stamina)

@@ -3,7 +3,7 @@ extends SceneTree
 ## Запуск: godot --headless --path . --script res://tools/setup_project.gd
 ## Повторный запуск безопасен: действия пересоздаются заново.
 
-const OLD_ACTIONS := ["jump"]  # действия первой версии, которых нет в ТЗ этапа 01
+const OLD_ACTIONS := []  # этап 02 (вид сбоку): прыжок вернулся в Input Map
 
 func key(code: Key, ctrl := false, alt := false) -> InputEventKey:
 	var e := InputEventKey.new()
@@ -40,6 +40,7 @@ func _init() -> void:
 		"rendering/textures/canvas_textures/default_texture_filter": 0,
 		"rendering/2d/snap/snap_2d_transforms_to_pixel": true,
 		"rendering/renderer/rendering_method": "gl_compatibility",
+		"rendering/environment/defaults/default_clear_color": Color(0.027, 0.031, 0.043),
 		"rendering/renderer/rendering_method.mobile": "gl_compatibility",
 		"autoload/GameState": "*res://autoload/game_state.gd",
 		"autoload/GameEvents": "*res://autoload/game_events.gd",
@@ -50,6 +51,7 @@ func _init() -> void:
 		"layer_names/2d_physics/layer_4": "Enemy",
 		"layer_names/2d_physics/layer_5": "PlayerHitbox",
 		"layer_names/2d_physics/layer_6": "EnemyHitbox",
+		"layer_names/2d_physics/layer_7": "OneWayPlatform",
 		"layer_names/2d_render/layer_1": "World",
 	}
 	for k in s:
@@ -65,7 +67,9 @@ func _init() -> void:
 	action("move_right", [key(KEY_D), key(KEY_RIGHT)])
 	action("attack", [mouse(MOUSE_BUTTON_LEFT)])
 	action("block", [mouse(MOUSE_BUTTON_RIGHT)])
-	action("dodge", [key(KEY_SPACE)])
+	action("jump", [key(KEY_SPACE)])
+	action("dodge", [key(KEY_SHIFT)])
+	action("walk", [key(KEY_CTRL)])  # удерживать — шаг вместо бега
 	action("interact", [key(KEY_E)])
 	action("spell_1", [key(KEY_1)])
 	action("spell_2", [key(KEY_2)])

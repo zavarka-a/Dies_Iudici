@@ -1,8 +1,10 @@
 extends Node
-## Корневая сцена. Мир рендерится в отдельный SubViewport 640×360 и растягивается
+## Корневая сцена. Мир рендерится в отдельный SubViewport 426×240 и растягивается
 ## целым числом; интерфейс и диалоги живут в CanvasLayer поверх, в разрешении окна.
 
-const WORLD_SIZE := Vector2i(640, 360)
+## Этап 02 (вид сбоку): 426×240 — плотность пикселей выбранных ассетов (фоны 224–304 px,
+## герой ~46 px). В окне 1280×720 мир ×3, в 1920×1080 — ×4 с полями.
+const WORLD_SIZE := Vector2i(426, 240)
 
 signal player_spawned(player: Node2D)
 
@@ -24,6 +26,7 @@ var skip_start_level := false
 @onready var menu_container: Control = $GameUILayer/MenuContainer
 @onready var dialogue_layer: CanvasLayer = $DialogueLayer
 @onready var fade_rect: ColorRect = $TransitionLayer/Fade
+@onready var room_manager: RoomManager = $RoomManager
 
 var current_level: Node
 var world_scale := 1
@@ -40,7 +43,11 @@ func _ready() -> void:
 	_on_state_changed(GameState.current, GameState.current)
 	_fit_world()
 	if start_level and not skip_start_level:
-		load_level(start_level)
+		var lvl := start_level.instantiate()
+		if lvl is Room:
+			room_manager.enter_room_node(lvl, &"")
+		else:
+			add_level(lvl)
 
 
 func load_level(scene: PackedScene) -> Node:
@@ -63,7 +70,7 @@ func add_level(level: Node) -> Node:
 	return level
 
 
-## Создаёт героя в PlayerContainer (Y-sort общий с уровнем) и отдаёт его камере уровня.
+## Создаёт героя в PlayerContainer и отдаёт его камере уровня.
 func spawn_player(pos: Vector2) -> Node2D:
 	for c in player_container.get_children():
 		c.queue_free()
@@ -115,7 +122,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-## Целочисленное масштабирование мира: 640×360 × k физических пикселей,
+## Целочисленное масштабирование мира: WORLD_SIZE × k физических пикселей,
 ## по центру окна. UI при этом масштабируется плавно (stretch canvas_items).
 func _fit_world() -> void:
 	var win := Vector2(get_window().size)

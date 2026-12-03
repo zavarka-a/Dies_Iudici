@@ -1,24 +1,23 @@
 class_name PlayerAnimation
 extends AnimatedSprite2D
-## Выбирает анимацию «<имя>_<направление>» и рассылает анимационные события
-## для будущих систем (боя, заклинаний, взаимодействия).
+## Анимации героя (вид сбоку): одна анимация на действие, направление — отражением
+## VisualRoot (scale.x = ±1) в контроллере. Рассылает события на кадрах для будущих систем.
 
-## Событие на кадре анимации: "attack_hit", "cast_release", "interact_contact", "dodge_end".
 signal animation_event(event_name: StringName)
-## Короткая анимация (не цикл) закончилась.
+## Короткая (нецикличная) анимация закончилась.
 signal action_finished(anim: StringName)
 
 ## Кадр, на котором шлётся событие. Подстраивается вместе с графикой.
 const EVENTS := {
-	&"attack": {2: &"attack_hit"},
-	&"cast": {3: &"cast_release"},
+	&"attack": {3: &"attack_hit"},
+	&"cast": {2: &"cast_release"},
 	&"interact": {1: &"interact_contact"},
-	&"dodge": {5: &"dodge_end"},
-	&"defeat": {5: &"defeat_landed"},
+	&"dodge": {3: &"dodge_end"},
+	&"defeat": {3: &"defeat_landed"},
+	&"land": {1: &"landed"},
 }
 
 var current_base: StringName = &"idle"
-var current_dir: StringName = &"down"
 
 
 func _ready() -> void:
@@ -26,23 +25,20 @@ func _ready() -> void:
 	animation_finished.connect(_on_animation_finished)
 
 
-## base: idle, walk, attack, dodge, hurt, cast, interact, defeat. dir: down, up, left, right.
-func play_anim(base: StringName, dir: StringName, restart := false) -> void:
-	var full := StringName("%s_%s" % [base, dir])
-	if not sprite_frames or not sprite_frames.has_animation(full):
-		push_warning("No animation " + full)
+## base: idle, walk, run, jump, fall, land, attack, dodge, hurt, cast, defeat, interact, climb.
+func play_anim(base: StringName, restart := false) -> void:
+	if not sprite_frames or not sprite_frames.has_animation(base):
+		push_warning("No animation " + base)
 		return
-	if full == animation and is_playing() and not restart:
+	if base == animation and is_playing() and not restart:
 		return
-	# при смене только направления цикл продолжается с того же кадра — без рывка
-	var keep_frame := base == current_base and sprite_frames.get_animation_loop(full) and not restart
+	# walk ↔ run используют одни кадры — продолжаем с того же, чтобы шаг не сбивался
+	var keep := (base == &"walk" and current_base == &"run") or (base == &"run" and current_base == &"walk")
 	var f := frame
-	var p := frame_progress
 	current_base = base
-	current_dir = dir
-	play(full)
-	if keep_frame:
-		set_frame_and_progress(mini(f, sprite_frames.get_frame_count(full) - 1), p)
+	play(base)
+	if keep:
+		set_frame_and_progress(mini(f, sprite_frames.get_frame_count(base) - 1), 0.0)
 
 
 func _on_frame_changed() -> void:

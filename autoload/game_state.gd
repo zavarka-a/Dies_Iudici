@@ -22,7 +22,7 @@ enum State {
 
 ## Контексты ввода: какое действие в каком состоянии доступно.
 const GAMEPLAY_ACTIONS: Array[StringName] = [
-	&"move_up", &"move_down", &"move_left", &"move_right",
+	&"move_up", &"move_down", &"move_left", &"move_right", &"jump", &"walk",
 	&"attack", &"block", &"dodge", &"interact",
 	&"spell_1", &"spell_2", &"spell_3", &"spell_4",
 	&"inventory", &"codex", &"pause",
@@ -47,6 +47,10 @@ const CONTEXTS := {
 
 var current: State = State.GAMEPLAY
 var _previous: State = State.GAMEPLAY
+## Кадр (process и physics), в котором сменилось состояние. Нажатие, закрывшее диалог,
+## не должно тут же сработать как прыжок — just_pressed в этом кадре и следующем игнорируется.
+var _changed_process_frame := -10
+var _changed_physics_frame := -10
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -57,6 +61,8 @@ func change_state(new_state: State) -> void:
 		return
 	_previous = current
 	current = new_state
+	_changed_process_frame = Engine.get_process_frames()
+	_changed_physics_frame = Engine.get_physics_frames()
 	get_tree().paused = new_state == State.PAUSED
 	state_changed.emit(_previous, current)
 
@@ -88,7 +94,14 @@ func is_action_pressed(action: StringName) -> bool:
 
 
 func is_action_just_pressed(action: StringName) -> bool:
-	return is_action_allowed(action) and Input.is_action_just_pressed(action)
+	return is_action_allowed(action) and not _just_changed() and Input.is_action_just_pressed(action)
+
+
+## Состояние сменилось только что (в этом или прошлом кадре).
+func _just_changed() -> bool:
+	if Engine.is_in_physics_frame():
+		return Engine.get_physics_frames() - _changed_physics_frame <= 1
+	return Engine.get_process_frames() - _changed_process_frame <= 1
 
 
 func is_action_just_released(action: StringName) -> bool:
@@ -97,7 +110,7 @@ func is_action_just_released(action: StringName) -> bool:
 
 ## Для обработчиков _unhandled_input(event).
 func event_is_action_pressed(event: InputEvent, action: StringName) -> bool:
-	return is_action_allowed(action) and event.is_action_pressed(action)
+	return is_action_allowed(action) and not (action != &"pause" and _just_changed()) and event.is_action_pressed(action)
 
 
 ## Вектор движения; в любом состоянии, кроме GAMEPLAY, нулевой.
@@ -105,3 +118,10 @@ func get_move_vector() -> Vector2:
 	if not can_control_player():
 		return Vector2.ZERO
 	return Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
+
+
+## Горизонталь для вида сбоку: -1..1 (стик даёт промежуточные значения).
+func get_move_axis() -> float:
+	if not can_control_player():
+		return 0.0
+	return Input.get_axis(&"move_left", &"move_right")

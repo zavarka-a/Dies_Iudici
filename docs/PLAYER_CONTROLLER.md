@@ -1,113 +1,89 @@
-# Player Controller: архитектура
+# Контроллер героя (вид сбоку)
 
-## Сцена `scenes/player/player.tscn`
+Сцена `scenes/player/player.tscn` строится `tools/build_side.gd`.
 
-Сцена генерируется `tools/build_scenes.gd` (`_build_player`). Правки, сделанные в редакторе,
-перезапишутся при следующем запуске билдера — меняйте билдер или перестаньте его запускать.
-
-```text
-Player (CharacterBody2D, player_controller.gd, группа "player", слой Player, маска World)
-├── VisualRoot (Node2D)
-│   ├── Shadow (Sprite2D)                — радиальный эллипс 22×8 под ногами
-│   └── AnimatedSprite2D (player_animation.gd) — offset (0, -28), ноги в начале координат
-├── CollisionShape2D                     — капсула r4 h16, повёрнута 90°, в (0, -3): только ноги
-├── InteractionArea (Area2D, player_interaction.gd) — круг r22 в (0, -8), маска Interactable
-│   └── CollisionShape2D
-├── Components (Node)
-│   ├── PlayerStats (player_stats.gd)
-│   ├── PlayerStateMachine (player_state_machine.gd)
-│   └── PlayerMovement (player_movement.gd)
-├── Markers (Node2D)
-│   ├── SpellOrigin (Marker2D)           — (0, -26), точка вылета будущих заклинаний
-│   └── InteractionOrigin (Marker2D)     — (0, 6)
-└── AnimationPlayer                      — "hurt_flash" (мигание при уроне)
+```
+Player (CharacterBody2D, player_controller.gd)   слой 2 Player, маска 1 World + 7 OneWayPlatform
+├── VisualRoot (Node2D)                          scale.x = ±1 — разворот
+│   └── AnimatedSprite2D (player_animation.gd)
+├── CollisionShape2D                             10×38, низ на ступнях
+├── InteractionArea (Area2D, player_interaction.gd)  52×40, ищет Interactable (слой 3)
+├── GroundCheck (RayCast2D)                      вниз 8 px, только слой 7 — «стою на настиле?»
+├── Components
+│   ├── PlayerStats
+│   ├── PlayerStateMachine
+│   └── PlayerMovement                           все числа движения — здесь, в Инспекторе
+├── Markers
+│   ├── SpellOrigin
+│   └── InteractionOrigin
+├── HeroGlow (PointLight2D)                      слабый тёплый ореол, чтобы силуэт читался в темноте
+└── AnimationPlayer                              hurt_flash
 ```
 
-Origin героя — **у ног**: Y-сортировка в `World / LevelContainer / PlayerContainer` и в узле
-`Objects` уровня сравнивает именно эту точку.
+## Движение (`PlayerMovement`, всё `@export`)
 
-## Скрипты `scripts/player/`
-
-| Файл | Класс | Отвечает за |
+| Параметр | Значение | |
 |---|---|---|
-| `player_controller.gd` | `PlayerController` | склеивает компоненты: читает ввод через `GameState`, `move_and_slide`, направление, переходы состояний, реакции на события анимации и статов |
-| `player_movement.gd` | `PlayerMovement` | разгон/торможение (`step`), рывок уклонения |
-| `player_animation.gd` | `PlayerAnimation` | `play_anim(base, dir)`, события на кадрах, `action_finished` |
-| `player_stats.gd` | `PlayerStats` | Vita / Aether / Stamina и сигналы |
-| `player_state_machine.gd` | `PlayerStateMachine` | состояния и правила переходов |
-| `player_interaction.gd` | `PlayerInteraction` | список объектов рядом и выбор цели |
+| `run_speed` | 150 | скорость бега (по умолчанию) |
+| `walk_speed` | 70 | шаг — с зажатым Ctrl |
+| `acceleration` | 1200 | |
+| `deceleration` | 1500 | |
+| `air_control` | 0.8 | множитель разгона в воздухе |
+| `gravity` | 900 | |
+| `jump_velocity` | 300 | полный прыжок ≈ 48 px (3 тайла) — измерено тестом |
+| `max_fall_speed` | 600 | |
+| `fall_gravity_multiplier` | 1.35 | падение тяжелее подъёма |
+| `jump_cut` | 0.45 | отпустил Space — подъём обрезается (короткий прыжок) |
+| `coyote_time` | 0.10 | прыжок ещё возможен 0.1 с после схода с края |
+| `jump_buffer` | 0.12 | нажатие за 0.12 с до земли запоминается |
+| `dodge_speed` / `dodge_time` | 220 / 0.25 | заготовка уклонения |
 
-## Передвижение
+Спуск сквозь одностороннюю платформу: **вниз (S) + Space**, если `GroundCheck` видит настил
+(маска слоя 7 отключается на 0.25 с).
 
-| Параметр (`PlayerMovement`, в инспекторе) | Значение |
-|---|---|
-| `max_speed` | 100 px/s |
-| `acceleration` | 1000 px/s² |
-| `deceleration` | 1400 px/s² (остановка за ~4 кадра, без скольжения) |
-| `dodge_speed` / `dodge_time` | 230 px/s / 0.22 с |
+## Состояния (`PlayerStateMachine`)
 
-- Всё в `_physics_process`, вектор ввода — `GameState.get_move_vector()` (уже нормализован:
-  по диагонали не быстрее, проверено тестом: 100.0 px/s).
-- `motion_mode = FLOATING` — вид сверху, без пола и гравитации.
+`IDLE, WALK, RUN, JUMP, FALL, LAND, INTERACT, ATTACK, DODGE, CAST, HURT, DIALOGUE, DISABLED, DEFEATED`
 
-## Направление (facing)
-
-- 4 направления: `down / up / left / right`. `get_facing() -> Vector2`, `dir_name() -> StringName`,
-  `set_facing(dir: Vector2)`, сигнал `facing_changed(dir_name)`.
-- **Стабильность на диагонали:** если текущее направление — одна из двух составляющих диагонали,
-  оно сохраняется. Ходьба вниз-вправо после «вниз» показывает `walk_down` без мигания.
-- `get_aim_direction()` — направление на курсор мыши (подготовка к прицеливанию заклинаний; пока
-  нигде не используется).
-
-## Состояния (`PlayerStateMachine.State`)
-
-| Состояние | Когда | Что можно |
+| Группа | Состояния | Поведение |
 |---|---|---|
-| `IDLE` | стоит | всё |
-| `MOVE` | идёт | всё |
-| `ATTACK` | ЛКМ | ничего до конца анимации (урона нет — этап 03) |
-| `DODGE` | Space | рывок в сторону ввода или взгляда |
-| `CAST` | 1–4, есть инструмент и 10 эфира | эфир списывается на кадре `cast_release` |
-| `HURT` | `take_damage` | короткий стан, мигание |
-| `INTERACT` | E при цели | `interact()` цели на кадре `interact_contact` |
-| `DIALOGUE` | `GameState` = DIALOGUE / CUTSCENE | ничего |
-| `DISABLED` | `set_control_enabled(false)` | ничего |
-| `DEFEATED` | Vita = 0 | ничего; выход только `revive_at(pos)` |
+| FREE | IDLE, WALK, RUN, JUMP, FALL, LAND | читается ввод, физика ходьбы/прыжка; переходы — по скорости и `is_on_floor()` |
+| ACTIONS | INTERACT, ATTACK, DODGE, CAST, HURT | заканчиваются вместе с анимацией → IDLE |
+| LOCKS | DIALOGUE, DISABLED, DEFEATED | ввод игнорируется |
 
-Правила (`can_transition`): `DEFEATED` терминальное (кроме `force`); `DEFEATED / DISABLED /
-DIALOGUE` достижимы из любого; `HURT` — если не заблокирован; действия — только из `IDLE / MOVE`.
+Полностью реализованы: IDLE, WALK, RUN, JUMP, FALL, LAND, INTERACT, DISABLED (и DIALOGUE).
+ATTACK, DODGE, CAST, HURT, DEFEATED — анимация и блокировка без боевой логики (этапы 03–05).
+LAND включается после падения быстрее `land_anim_speed` (220 px/с) без бега.
 
-## Взаимодействие
+## Ввод
 
-- Базовый класс `Interactable` (`scripts/core/interactable.gd`, `Area2D` на слое Interactable):
-  `can_interact(by)`, `interact(by)`, `get_interaction_text()`, `display_name`, `action_verb`,
-  сигнал `interacted(by)`. Событие дублируется в шину: `GameEvents.interaction`.
-- `PlayerInteraction` выбирает цель: ближайшая, с бонусом за то, что лежит по направлению взгляда.
-  HUD показывает подсказку «[E] Прочитать: Рукопись».
-- Тестовые объекты (`scripts/objects/`): рукопись, дверь (открывает проход, выключая коллизию),
-  сундук (открывается один раз), залежь мефирита (только сигнал — добыча на этапе 05),
-  алхимический инструмент (даёт `has_alchemy_tool`).
+Только через `GameState` (`is_action_pressed / is_action_just_pressed / get_move_axis`): в диалоге,
+паузе, меню игровые действия не читаются. После смены состояния `just_pressed` один кадр
+игнорируется — Space, пролиставший последнюю реплику, не превращается в прыжок.
 
-## Камера (`GameCamera`, `scripts/core/game_camera.gd`)
+## API
 
-| Режим | Как включить | Поведение |
-|---|---|---|
-| `FOLLOW_PLAYER` | `follow(player)` (делает `main.spawn_player`) | плавно за героем в пределах уровня |
-| `FIXED_ROOM` | `enter_room(rect)` / `leave_room()` | пределы = комната, вне её камера не выходит |
-| `CUTSCENE` | `take_control()` / `release_control()` | камерой управляет сюжет |
+```gdscript
+player.set_control_enabled(false)    # кат-сцена, переход между комнатами → DISABLED
+player.get_facing_sign()             # -1 / 1
+player.get_aim_direction()           # на курсор, для заклинаний
+player.place_at(pos, face)           # вход в комнату
+player.revive_at(pos)
+```
 
-Позиция всегда целая (нет дрожания пикселей), зум ×1…×3, тряска `add_trauma`.
+Сигналы: `facing_changed`, `action_event(name)` (attack_hit, cast_release, interact_contact,
+landed…), `interaction_target_changed(target)`, `landed(fall_speed)`.
 
-## Совместимость с визуальной новеллой
+## Камера (`scripts/core/game_camera.gd`)
 
-`GameState.change_state(DIALOGUE)` → герой в `DIALOGUE`, скорость гасится, ввод игнорируется.
-После `GAMEPLAY` — `IDLE` (или `DISABLED`, если управление было выключено вручную).
-Портреты — `CharacterData` (см. [DIALOGUE_DESIGN.md](DIALOGUE_DESIGN.md)).
+Режимы `FOLLOW_PLAYER` (сглаживание по X/Y, опережение по взгляду 40 px, мёртвая зона по
+вертикали 40 вверх / 24 вниз, высота «якоря» меняется при приземлении), `FIXED_ROOM`
+(неподвижный кадр по центру границ — комната 04). `BOSS_ROOM`, `CUTSCENE`, `DIALOGUE` —
+переключатели-заготовки. Позиция камеры округляется до пикселя; границы — `CameraBounds`
+комнаты.
 
-## Точки подключения следующих этапов
+## Тесты
 
-| Этап | Что подключать |
-|---|---|
-| 03 Бой | сигнал `action_event(&"attack_hit")` → хитбокс (слой PlayerHitbox); урон по герою — `stats.take_damage` |
-| 05 Алхимия | `_try_cast` → настоящие заклинания из `SpellOrigin` по `get_aim_direction()`; `GameEvents.mineral_deposit_probed` |
-| 06 Диалоги | `GameState` DIALOGUE и `CharacterData` |
+`godot --path . --script res://tests/side_test.gd` — 45 проверок (бег, шаг, прыжок, переменная
+высота, койот, настил вверх/вниз, взаимодействие, диалог, блокировка, статы, 4 перехода
+между комнатами, дверь, камера FIXED_ROOM) + скриншоты в `user://side/`.
