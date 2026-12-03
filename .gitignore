@@ -1,4 +1,23 @@
-# Godot 4+ specific ignores
+# Godot 4
 .godot/
+*.tmp
 /android/
+# Mono / C# (на случай перехода)
+.mono/
+data_*/
+mono_crash.*.json
+# Сборки
 /builds/
+*.pck
+*.exe
+*.zip
+# Редакторы и ОС
+.vscode/
+.idea/
+*.blend1
+Thumbs.db
+desktop.ini
+.DS_Store
+# Секреты экспорта (если появятся)
+.env
+export_credentials.cfg

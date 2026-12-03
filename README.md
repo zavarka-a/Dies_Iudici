@@ -1,45 +1,55 @@
-# DIES IUDICI
+# Dies Iudici
 
-Godot 4.7.2 game jam project (48h). 2D pixel art, builds for Windows (.exe) and Web (itch.io).
+Gothic Alchemical Action RPG / Dungeon Crawler для геймджема (48 часов).
+Godot **4.7.2**, GDScript, Windows PC (плюс веб-сборка для itch.io). Визуальный стиль: Gothic Dithered Pixel Art.
 
-## Folder layout
+Игрок исследует подземелья охваченного чумой средневекового мира, сражается, добывает минералы
+и расшифровывает алхимические формулы, чтобы изучать заклинания. Сюжетные диалоги оформлены
+как визуальная новелла. Сейчас в разработке первый уровень, до встречи героя с путником.
 
-| Folder | What goes there |
+## Запуск
+
+1. Установите Godot 4.7.2 (стандартная сборка, не .NET).
+2. Откройте `project.godot` в Godot (Import → выбрать папку проекта).
+3. Нажмите **F5**: запускается `scenes/main.tscn`, внутри грузится тестовая сцена
+   `scenes/sandbox/gothic_sandbox.tscn`.
+
+Из командной строки:
+
+```powershell
+godot --path .                                     # запуск игры
+godot --path . --script res://tests/smoke_test.gd  # смоук-тест со скриншотами (нужно окно)
+```
+
+## Где что лежит
+
+| Папка | Содержимое |
 |---|---|
-| `scenes/` | `main.tscn` (entry scene) and the rest of the `.tscn` files |
-| `scenes/levels/` | levels / rooms |
-| `scenes/actors/` | player, enemies, NPCs, props with logic |
-| `scenes/ui/` | menus, HUD, dialogs |
-| `scripts/` | `.gd` scripts not tied to one scene (scene scripts sit next to their `.tscn`) |
-| `scripts/autoload/` | singletons (Game, Audio, EventsвЂ¦) |
-| `scripts/components/` | reusable pieces (health, hitboxвЂ¦) |
-| `assets/sprites/` | 2D art |
-| `assets/textures/` | textures, materials |
-| `assets/audio/music/`, `assets/audio/sfx/` | music and sound effects |
-| `assets/fonts/` | fonts |
-| `assets/shaders/` | `.gdshader` files |
-| `resources/` | `.tres` data (items, stats, configs) |
-| `addons/` | Godot plugins |
-| `builds/` | exported builds (not in git) |
+| `assets/` | графика, портреты, фоны, окружение, звук, шрифты, палитра |
+| `scenes/` | сцены `.tscn`: `main.tscn`, `core/`, `player/`, `levels/level_01/`, `sandbox/`, `ui/`… |
+| `scripts/` | скрипты `.gd` по системам: `core/`, `player/`, `combat/`, `alchemy/`, `dialogues/`… |
+| `shaders/` | `dithering/`, `lighting/`, `post_processing/` |
+| `resources/` | данные `.tres`: минералы, заклинания, формулы, персонажи, диалоги |
+| `autoload/` | синглтоны (`GameState`) |
+| `docs/` | документация (на русском) |
+| `tests/` | смоук-тесты |
+| `tools/` | служебные скрипты генерации настроек и сцен |
+| `builds/` | экспортированные сборки (не в git) |
 
-File names: `snake_case` (`player.tscn`, `player.gd`).
-## Controls (Input Map)
+Документация:
+[архитектура](docs/ARCHITECTURE.md) ·
+[арт-направление](docs/ART_DIRECTION.md) ·
+[дизеринг](docs/DITHERING.md) ·
+[управление](docs/CONTROLS.md) ·
+[диалоги](docs/DIALOGUE_DESIGN.md) ·
+[роли команды](docs/TEAM_ROLES.md) ·
+[этапы разработки](docs/DEVELOPMENT_PHASES.md)
 
-| Action | Keyboard / mouse | Gamepad |
-|---|---|---|
-| `move_left/right/up/down` | WASD, arrows | left stick (deadzone 0.2), D-pad |
-| `jump` | Space | A / Cross |
-| `attack` | LMB, J | X / Square |
-| `interact` | E | Y / Triangle |
-| `pause` | Esc | Start |
+## Правила команды
 
-Keys are bound by physical position, so WASD also works on AZERTY.
-In code: `Input.get_vector("move_left", "move_right", "move_up", "move_down")`.
-## Resolution
-
-- Base (game) resolution: **640×360** (16:9). Draw all art and lay out UI for this size.
-- Window opens at 1280×720 (×2). Fullscreen 1920×1080 = ×3, 4K = ×6.
-- Stretch: `viewport` + `integer` scale + `keep` aspect: pixels stay sharp, black bars on non-16:9 screens.
-- Texture filter: Nearest (no blur), 2D transforms snap to pixels.
-- Renderer: Compatibility (works in browser and on Windows).
-- Tile size suggestion: 16×16 (40×22.5 tiles on screen).
+- Имена файлов, классов, методов и переменных пишем по-английски в `snake_case`
+  (`player.tscn`, `player.gd`), классы в `PascalCase`. Документацию пишем по-русски.
+- Скрипт сцены кладём в `scripts/<система>/`, сцену в `scenes/<система>/`.
+- Ввод читаем только через `GameState` (см. [CONTROLS.md](docs/CONTROLS.md)), а не напрямую через `Input`.
+- Перемещаем и переименовываем ассеты только в редакторе Godot (FileSystem dock), иначе ломаются ссылки.
+- Ветки описаны в [DEVELOPMENT_PHASES.md](docs/DEVELOPMENT_PHASES.md#git-ветки).

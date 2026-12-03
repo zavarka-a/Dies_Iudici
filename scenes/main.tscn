@@ -1,3 +1,117 @@
 [gd_scene format=3]
 
-[node name="root" type="Node" unique_id=768027568]
+[ext_resource type="Script" path="res://scripts/core/main.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" path="res://scenes/sandbox/gothic_sandbox.tscn" id="2_jyhfs"]
+[ext_resource type="Shader" path="res://shaders/dithering/ordered_dithering.gdshader" id="3_tbgi4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tefeu"]
+shader = ExtResource("3_tbgi4")
+shader_parameter/dither_enabled = true
+shader_parameter/dither_strength = 1.0
+shader_parameter/matrix_size = 4
+shader_parameter/color_levels = 8.0
+shader_parameter/pixel_size = 1.0
+shader_parameter/luma_range = null
+shader_parameter/pattern_offset = null
+
+[node name="Main" type="Node" unique_id=1321050060]
+script = ExtResource("1_sugp2")
+start_level = ExtResource("2_jyhfs")
+
+[node name="WorldViewportContainer" type="SubViewportContainer" parent="." unique_id=59052963]
+process_mode = 1
+texture_filter = 1
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="WorldViewport" type="SubViewport" parent="WorldViewportContainer" unique_id=1410767528]
+snap_2d_transforms_to_pixel = true
+snap_2d_vertices_to_pixel = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="World" type="Node2D" parent="WorldViewportContainer/WorldViewport" unique_id=437247315]
+
+[node name="LevelContainer" type="Node2D" parent="WorldViewportContainer/WorldViewport/World" unique_id=1463749910]
+
+[node name="PlayerContainer" type="Node2D" parent="WorldViewportContainer/WorldViewport/World" unique_id=967954583]
+
+[node name="Environment" type="Node2D" parent="WorldViewportContainer/WorldViewport/World" unique_id=1169173271]
+
+[node name="Lighting" type="Node2D" parent="WorldViewportContainer/WorldViewport/World" unique_id=416254684]
+
+[node name="PostProcessing" type="CanvasLayer" parent="WorldViewportContainer/WorldViewport" unique_id=369859139]
+layer = 10
+
+[node name="DitherRect" type="ColorRect" parent="WorldViewportContainer/WorldViewport/PostProcessing" unique_id=442536769]
+material = SubResource("ShaderMaterial_tefeu")
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="GameUILayer" type="CanvasLayer" parent="." unique_id=73008788]
+layer = 10
+
+[node name="HUD" type="Control" parent="GameUILayer" unique_id=542357334]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Notifications" type="Control" parent="GameUILayer" unique_id=1330792115]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="MenuContainer" type="Control" parent="GameUILayer" unique_id=276958612]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=273495035]
+layer = 20
+visible = false
+
+[node name="BackgroundContainer" type="Control" parent="DialogueLayer" unique_id=824307402]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="PortraitContainer" type="Control" parent="DialogueLayer" unique_id=2066482374]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="DialogueBoxContainer" type="Control" parent="DialogueLayer" unique_id=1555901839]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="ChoicesContainer" type="Control" parent="DialogueLayer" unique_id=1852929441]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=588194111]
+layer = 30
+
+[node name="Fade" type="ColorRect" parent="TransitionLayer" unique_id=2131828998]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.0627451, 0.0627451, 0.078431375, 0)
