@@ -24,3 +24,15 @@ Godot 4.7.2 game jam project (48h).
 | `builds/` | exported builds (not in git) |
 
 File names: `snake_case` (`player.tscn`, `player.gd`).
+## Controls (Input Map)
+
+| Action | Keyboard / mouse | Gamepad |
+|---|---|---|
+| `move_left/right/up/down` | WASD, arrows | left stick (deadzone 0.2), D-pad |
+| `jump` | Space | A / Cross |
+| `attack` | LMB, J | X / Square |
+| `interact` | E | Y / Triangle |
+| `pause` | Esc | Start |
+
+Keys are bound by physical position, so WASD also works on AZERTY.
+In code: `Input.get_vector("move_left", "move_right", "move_up", "move_down")`.
