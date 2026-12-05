@@ -218,7 +218,7 @@ func _slide_room(path: String, rich: bool) -> void:
 		fire.texture_scale = 0.9
 		fire.position = Vector2(x0 + 120, y + 96)
 		_world.add_child(fire)
-		var ft := create_tween().set_loops()
+		var ft := fire.create_tween().set_loops()   # привязан к свету: гаснет вместе со слайдом
 		ft.tween_property(fire, "energy", 0.7, 0.13)
 		ft.tween_property(fire, "energy", 1.25, 0.09)
 		ft.tween_property(fire, "energy", 0.95, 0.17)

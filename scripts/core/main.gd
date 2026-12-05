@@ -47,6 +47,7 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_fit_world)
 	GameState.state_changed.connect(_on_state_changed)
 	_on_state_changed(GameState.current, GameState.current)
+	post_rect.visible = bool(Settings.get_value(&"post_dither", true))
 	_fit_world()
 	_setup_ui()
 	GameEvents.boss_started.connect(func(_b: Node, _t: String) -> void: boss_active = true)

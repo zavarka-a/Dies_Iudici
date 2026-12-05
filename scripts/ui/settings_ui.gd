@@ -91,6 +91,7 @@ func _refresh() -> void:
 			_options(&"max_fps", "Ограничение FPS", Settings.FPS_LIMITS.map(func(f: int) -> String: return "без ограничения" if f == 0 else str(f)))
 			_slider(&"shake", "Дрожание камеры", 0.0, 1.0, 0.1, "%d%%", 100.0)
 			_check(&"reduce_flashes", "Уменьшить яркие вспышки")
+			_check(&"post_dither", "Дизеринг мира (выключите, если в игре чёрный экран)")
 			_options(&"atmosphere", "Атмосферные эффекты", ["минимум", "средне", "полностью"])
 		"ui":
 			_slider(&"ui_scale", "Масштаб интерфейса", 0.75, 1.5, 0.05, "%d%%", 100.0)

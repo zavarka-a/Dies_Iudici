@@ -28,7 +28,7 @@ const DEFAULTS := {
 	&"fullscreen": false, &"resolution": 0, &"vsync": true, &"max_fps": 1,
 	&"ui_scale": 1.0, &"shake": 1.0, &"reduce_flashes": false, &"atmosphere": 2,
 	&"minimap_visible": true, &"minimap_scale": 1.0, &"dialogue_text_scale": 1.0, &"text_speed": 45.0,
-	&"tutorial_hints": true, &"ledge_auto_climb": true,
+	&"tutorial_hints": true, &"ledge_auto_climb": true, &"post_dither": true,
 }
 
 var _values: Dictionary = {}
@@ -132,6 +132,10 @@ func _apply(key: StringName) -> void:
 			Engine.max_fps = FPS_LIMITS[clampi(int(v), 0, FPS_LIMITS.size() - 1)]
 		&"ui_scale":
 			get_tree().root.content_scale_factor = clampf(float(v), 0.75, 1.5)
+		&"post_dither":
+			var main := get_tree().get_first_node_in_group(&"main")
+			if main and main.get(&"post_rect"):
+				main.post_rect.visible = bool(v)
 
 
 # ---------------------------------------------------------------- клавиши
