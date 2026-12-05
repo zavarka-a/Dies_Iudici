@@ -6,11 +6,17 @@
 .mono/
 data_*/
 mono_crash.*.json
-# Сборки
-/builds/
+# Сборки: в репозитории только готовый архив для игроков (сам .exe > 100 МБ — лимит GitHub)
+/builds/*
+!/builds/DiesIudici_windows.zip
+!/builds/windows/
+/builds/windows/*
+!/builds/windows/README.txt
+!/builds/windows/LICENSES.txt
 *.pck
 *.exe
 *.zip
+!/builds/DiesIudici_windows.zip
 # Редакторы и ОС
 .vscode/
 .idea/
