@@ -1,0 +1,142 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/blue_pillar.gd" id="1_qcrvm"]
+[ext_resource type="Texture2D" path="res://assets/adapted/effects/pillar_sigil.png" id="2_3400e"]
+[ext_resource type="Texture2D" path="res://assets/adapted/effects/blue_pillar.png" id="3_vg2ci"]
+[ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="4_laxny"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_tmwne"]
+blend_mode = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oq31j"]
+atlas = ExtResource("3_vg2ci")
+region = Rect2(0, 0, 28, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4k3hq"]
+atlas = ExtResource("3_vg2ci")
+region = Rect2(28, 0, 28, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xj8mr"]
+atlas = ExtResource("3_vg2ci")
+region = Rect2(56, 0, 28, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_abdr3"]
+atlas = ExtResource("3_vg2ci")
+region = Rect2(84, 0, 28, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6u5i3"]
+atlas = ExtResource("3_vg2ci")
+region = Rect2(112, 0, 28, 160)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_khi00"]
+atlas = ExtResource("3_vg2ci")
+region = Rect2(140, 0, 28, 160)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0ctb6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oq31j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4k3hq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xj8mr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_abdr3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6u5i3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_khi00")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 16.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8rup0"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_vnb3g"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_36540"]
+gradient = SubResource("Gradient_vnb3g")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_g48rl"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7dnc8"]
+gradient = SubResource("Gradient_g48rl")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_noem1"]
+size = Vector2(22, 150)
+
+[node name="BluePillar" type="Node2D" unique_id=823362412]
+script = ExtResource("1_qcrvm")
+
+[node name="Sigil" type="Sprite2D" parent="." unique_id=850421361]
+material = SubResource("CanvasItemMaterial_tmwne")
+position = Vector2(0, -3)
+texture = ExtResource("2_3400e")
+
+[node name="Flame" type="AnimatedSprite2D" parent="." unique_id=38303423]
+material = SubResource("CanvasItemMaterial_tmwne")
+sprite_frames = SubResource("SpriteFrames_0ctb6")
+offset = Vector2(0, -80)
+
+[node name="Core" type="Sprite2D" parent="." unique_id=953858819]
+modulate = Color(0.75, 0.9, 1, 1)
+z_index = 1
+material = SubResource("CanvasItemMaterial_8rup0")
+position = Vector2(0, -70)
+scale = Vector2(0.1015625, 0.5859375)
+texture = SubResource("GradientTexture2D_36540")
+
+[node name="Light" type="PointLight2D" parent="." unique_id=156159191]
+position = Vector2(0, -40)
+color = Color(0.4, 0.6, 1, 1)
+energy = 0.0
+texture = SubResource("GradientTexture2D_7dnc8")
+texture_scale = 0.9
+
+[node name="Sparks" type="CPUParticles2D" parent="." unique_id=1089802449]
+amount = 18
+lifetime = 0.7
+emission_shape = 3
+emission_rect_extents = Vector2(14, 2)
+direction = Vector2(0, -1)
+spread = 12.0
+gravity = Vector2(0, -30)
+initial_velocity_min = 20.0
+initial_velocity_max = 50.0
+scale_amount_max = 2.0
+color = Color(0.55, 0.75, 1, 0.9)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1737929722]
+collision_layer = 0
+collision_mask = 16
+monitoring = false
+monitorable = false
+script = ExtResource("4_laxny")
+knockback = Vector2(60, -220)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1821959547]
+position = Vector2(0, -75)
+shape = SubResource("RectangleShape2D_noem1")

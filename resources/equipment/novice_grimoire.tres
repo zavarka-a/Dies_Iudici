@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GrimoireData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/grimoire_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"novice_grimoire"
+display_name = "Гримуар новичка"
+slot = 2
+rarity = 0
+icon_id = &"novice_grimoire"
+description = "Старая книга с основами зашифрованного языка магии. Большинство страниц пусты — расшифрованные заклинания постепенно заполняют их."
+bonus_lines = PackedStringArray("Два активных слота заклинаний", "Читает шифр Цезаря и Атбаш")
+malus_lines = PackedStringArray()
+spell_slots = 2
+ciphers = PackedStringArray("caesar", "atbash", "reverse")
+aether_cost_mult = 1.0

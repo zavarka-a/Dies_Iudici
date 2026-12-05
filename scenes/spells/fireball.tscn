@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/spells/fireball.gd" id="1_fnao3"]
+[ext_resource type="Texture2D" path="res://assets/adapted/effects/fireball.png" id="2_wk21o"]
+[ext_resource type="Texture2D" path="res://assets/adapted/effects/magic_spark.png" id="3_6cgh7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rsfk7"]
+atlas = ExtResource("2_wk21o")
+region = Rect2(0, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_drpq2"]
+atlas = ExtResource("2_wk21o")
+region = Rect2(24, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhjfn"]
+atlas = ExtResource("2_wk21o")
+region = Rect2(48, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d50u8"]
+atlas = ExtResource("2_wk21o")
+region = Rect2(72, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7bepc"]
+atlas = ExtResource("3_6cgh7")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f38lg"]
+atlas = ExtResource("3_6cgh7")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xx5k7"]
+atlas = ExtResource("3_6cgh7")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kmws3"]
+atlas = ExtResource("3_6cgh7")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgjrq"]
+atlas = ExtResource("3_6cgh7")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tp22j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rsfk7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_drpq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bhjfn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d50u8")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7bepc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f38lg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xx5k7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kmws3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fgjrq")
+}],
+"loop": 0,
+"name": &"pop",
+"speed": 24.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ckobm"]
+radius = 5.0
+
+[sub_resource type="Gradient" id="Gradient_it01a"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sxv2m"]
+gradient = SubResource("Gradient_it01a")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_nrbtk"]
+colors = PackedColorArray(1, 0.85, 0.4, 0.95, 0.8, 0.2, 0.05, 0)
+
+[node name="Fireball" type="Area2D" unique_id=1584599639]
+collision_layer = 0
+collision_mask = 137
+script = ExtResource("1_fnao3")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=2052303053]
+sprite_frames = SubResource("SpriteFrames_tp22j")
+animation = &"fly"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1739885373]
+shape = SubResource("CircleShape2D_ckobm")
+
+[node name="Light" type="PointLight2D" parent="." unique_id=2067976003]
+color = Color(1, 0.55, 0.2, 1)
+energy = 1.3
+texture = SubResource("GradientTexture2D_sxv2m")
+texture_scale = 0.5
+
+[node name="Trail" type="CPUParticles2D" parent="." unique_id=2004916607]
+amount = 22
+lifetime = 0.4
+direction = Vector2(-1, 0)
+spread = 30.0
+gravity = Vector2(0, -30)
+initial_velocity_min = 6.0
+initial_velocity_max = 22.0
+scale_amount_max = 2.5
+color_ramp = SubResource("Gradient_nrbtk")

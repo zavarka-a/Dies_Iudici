@@ -24,13 +24,13 @@ enum State {
 const GAMEPLAY_ACTIONS: Array[StringName] = [
 	&"move_up", &"move_down", &"move_left", &"move_right", &"jump", &"walk",
 	&"attack", &"block", &"dodge", &"interact",
-	&"spell_1", &"spell_2", &"spell_3", &"spell_4",
-	&"inventory", &"codex", &"pause",
+	&"spell_1", &"spell_2", &"spell_3", &"spell_4", &"heal", &"cast", &"weapon_swap",
+	&"inventory", &"codex", &"grimoire", &"pause", &"monologue_skip",
 ]
 const DIALOGUE_ACTIONS: Array[StringName] = [
 	&"dialogue_next", &"dialogue_skip", &"dialogue_history", &"dialogue_auto", &"pause",
 ]
-const MENU_ACTIONS: Array[StringName] = [&"inventory", &"codex", &"pause"]
+const MENU_ACTIONS: Array[StringName] = [&"inventory", &"codex", &"grimoire", &"pause"]
 ## Работают всегда.
 const GLOBAL_ACTIONS: Array[StringName] = [&"toggle_fullscreen"]
 
@@ -38,7 +38,7 @@ const CONTEXTS := {
 	State.MAIN_MENU: [],
 	State.GAMEPLAY: GAMEPLAY_ACTIONS,
 	State.DIALOGUE: DIALOGUE_ACTIONS,
-	State.CUTSCENE: [&"dialogue_skip", &"pause"],
+	State.CUTSCENE: [&"dialogue_skip", &"dialogue_next", &"monologue_skip", &"pause"],
 	State.ALCHEMY: MENU_ACTIONS,
 	State.INVENTORY: MENU_ACTIONS,
 	State.PAUSED: [&"pause"],
@@ -63,7 +63,8 @@ func change_state(new_state: State) -> void:
 	current = new_state
 	_changed_process_frame = Engine.get_process_frames()
 	_changed_physics_frame = Engine.get_physics_frames()
-	get_tree().paused = new_state == State.PAUSED
+	# пауза, инвентарь и гримуар останавливают мир (ТЗ: окно B ставит игру на паузу)
+	get_tree().paused = new_state in [State.PAUSED, State.INVENTORY, State.ALCHEMY]
 	state_changed.emit(_previous, current)
 
 

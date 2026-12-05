@@ -1,0 +1,57 @@
+{
+ "source": "Младшая сестра — нарисована кодом (codixel), этап 07",
+ "cell": [
+  40,
+  64
+ ],
+ "feet": [
+  20,
+  62
+ ],
+ "anims": {
+  "sit_away": {
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 2,
+   "loop": true
+  },
+  "turn": {
+   "frames": [
+    2,
+    3
+   ],
+   "fps": 3,
+   "loop": false
+  },
+  "sit": {
+   "frames": [
+    4,
+    5
+   ],
+   "fps": 2,
+   "loop": true
+  },
+  "stand": {
+   "frames": [
+    6,
+    7
+   ],
+   "fps": 2,
+   "loop": true
+  },
+  "walk": {
+   "frames": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "fps": 6,
+   "loop": true
+  }
+ }
+}

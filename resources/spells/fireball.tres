@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/alchemy/spell_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fireball"
+display_name = "Ignis — Огненный шар"
+description = "Сгусток пламени летит в сторону курсора и гаснет о стену или первую цель. Поджигает огненные чаши и будит печати пламени."
+kind = 0
+aether_cost = 12.0
+cooldown = 0.8
+damage = 24.0
+duration = 1.6
+speed = 230.0
+color = Color(1, 0.55, 0.2, 1)
+icon_id = &"fireball"
+scene_path = "res://scenes/spells/fireball.tscn"

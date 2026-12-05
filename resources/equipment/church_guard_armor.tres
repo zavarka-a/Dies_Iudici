@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ArmorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/armor_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"church_guard_armor"
+display_name = "Броня церковного стража"
+slot = 1
+rarity = 2
+icon_id = &"church_guard_armor"
+description = "Светлый металл, бордовая ткань, позолота на наплечниках. Массивная — стражи часовни не бегали, а стояли."
+modifiers = {"max_health_pct": 0.25, "phys_defense": 0.2, "stamina_regen_pct": -0.1}
+bonus_lines = PackedStringArray("+25% максимального здоровья", "+20% физической защиты")
+malus_lines = PackedStringArray("−10% восстановления выносливости")
+price = 420
+appearance = &"guard"

@@ -20,7 +20,7 @@ func _ready() -> void:
 
 
 func get_interaction_text() -> String:
-	return "%s: %s" % ["Закрыть" if is_open else "Открыть", display_name]
+	return "Закрыть" if is_open else "Открыть"
 
 
 func interact(by: Node) -> void:

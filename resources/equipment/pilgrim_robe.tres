@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ArmorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/armor_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pilgrim_robe"
+display_name = "Одеяние паломника"
+slot = 1
+rarity = 1
+icon_id = &"pilgrim_robe"
+description = "Светло-серое дорожное одеяние, коричневый пояс, короткий плащ и стоптанные сапоги. В таком ходили к святым местам — и обратно."
+modifiers = {"max_stamina_pct": 0.1, "stamina_regen_pct": 0.1, "phys_defense": 0.05}
+bonus_lines = PackedStringArray("+10% выносливости", "+10% восстановления выносливости", "+5% физической защиты")
+malus_lines = PackedStringArray()
+price = 260
+appearance = &"pilgrim"

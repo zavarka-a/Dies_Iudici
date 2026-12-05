@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="GrimoirePage" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/magic/grimoire_page.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"page_imago"
+label = "Страница с отражением"
+cipher_id = &"vigenere"
+key = 0
+key_word = "LUX"
+cipher_title = "TGXRI"
+cipher_formula = "DBLH NEPG XYIQSYO XY"
+answer = "IMAGO"
+hint = "«Ключ — LUX. Каждая буква ключа говорит, на сколько шагов сдвинута буква под ней. Ключ повторяется, пока не кончится слово.»"
+spell_id = &"imago"
+glyph_icon = &"imago"
+xp_reward = 160

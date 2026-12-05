@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/alchemy/spell_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"lumen"
+display_name = "Lumen — Свет откровения"
+description = "Направленный поток света. Будит световые знаки, снимает ложные изображения, проявляет скрытые надписи. Сбивает с ног светоносных аколитов и рушит их барьеры."
+kind = 3
+aether_cost = 18.0
+cooldown = 2.5
+damage = 14.0
+duration = 0.7
+reach = 150.0
+color = Color(1, 0.94, 0.7, 1)
+icon_id = &"lumen"
+scene_path = "res://scenes/spells/lumen_beam.tscn"

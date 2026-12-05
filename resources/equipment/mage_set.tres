@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ArmorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/armor_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mage_set"
+display_name = "Одеяние странствующего мага"
+slot = 1
+rarity = 1
+icon_id = &"mage_set"
+description = "Длинное тёмно-синее одеяние с серебряной вышивкой. Руны на подоле просыпаются, когда рядом произносят формулу."
+modifiers = {"max_aether_pct": 0.3, "magic_damage_pct": 0.2, "aether_regen_pct": 0.15, "phys_defense": -0.1}
+bonus_lines = PackedStringArray("+30% максимального эфира", "+20% магического урона", "+15% восстановления эфира")
+malus_lines = PackedStringArray("−10% физической защиты")
+price = 300
+appearance = &"mage"
+rune_layer = true

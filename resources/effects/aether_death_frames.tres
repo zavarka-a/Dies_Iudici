@@ -1,0 +1,74 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/adapted/effects/aether_death.png" id="1_wuu86"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h11cp"]
+atlas = ExtResource("1_wuu86")
+region = Rect2(0, 0, 81, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7wdhc"]
+atlas = ExtResource("1_wuu86")
+region = Rect2(81, 0, 81, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ptqx7"]
+atlas = ExtResource("1_wuu86")
+region = Rect2(162, 0, 81, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y1c0o"]
+atlas = ExtResource("1_wuu86")
+region = Rect2(243, 0, 81, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dalqi"]
+atlas = ExtResource("1_wuu86")
+region = Rect2(324, 0, 81, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_34ecn"]
+atlas = ExtResource("1_wuu86")
+region = Rect2(405, 0, 81, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uh8jl"]
+atlas = ExtResource("1_wuu86")
+region = Rect2(486, 0, 81, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a5e8c"]
+atlas = ExtResource("1_wuu86")
+region = Rect2(567, 0, 81, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pcoas"]
+atlas = ExtResource("1_wuu86")
+region = Rect2(648, 0, 81, 66)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h11cp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7wdhc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptqx7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y1c0o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dalqi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_34ecn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uh8jl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a5e8c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pcoas")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 16.0
+}]

@@ -1,0 +1,1127 @@
+{
+	"rooms": {
+		"room_01_shore": {
+			"doors": [],
+			"entrances": {
+				"Start": [
+					72.0,
+					208.0
+				],
+				"from_entrance": [
+					990.0,
+					208.0
+				]
+			},
+			"exits": [
+				{
+					"entrance": "from_shore",
+					"half": [
+						12.0,
+						64.0
+					],
+					"name": "ToEntrance",
+					"pos": [
+						1032.0,
+						160.0
+					],
+					"to": "room_02_entrance"
+				}
+			],
+			"id": "room_01_shore",
+			"name": "Лунный берег",
+			"npcs": [
+				{
+					"id": "edgar",
+					"pos": [
+						906.0,
+						208.0
+					]
+				}
+			],
+			"secret": false,
+			"size": [
+				1024.0,
+				256.0
+			],
+			"statues": []
+		},
+		"room_02_entrance": {
+			"doors": [],
+			"entrances": {
+				"from_catacombs": [
+					1112.0,
+					144.0
+				],
+				"from_fight": [
+					1104.0,
+					304.0
+				],
+				"from_shore": [
+					48.0,
+					304.0
+				]
+			},
+			"exits": [
+				{
+					"entrance": "from_entrance",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToShore",
+					"pos": [
+						-8.0,
+						272.0
+					],
+					"to": "room_01_shore"
+				},
+				{
+					"entrance": "from_entrance",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToFight",
+					"pos": [
+						1160.0,
+						272.0
+					],
+					"to": "room_03_first_fight"
+				},
+				{
+					"entrance": "from_entrance",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToCatacombs",
+					"pos": [
+						1160.0,
+						112.0
+					],
+					"to": "room_16_catacombs"
+				}
+			],
+			"id": "room_02_entrance",
+			"name": "Забытый проход",
+			"npcs": [],
+			"secret": false,
+			"size": [
+				1152.0,
+				352.0
+			],
+			"statues": []
+		},
+		"room_03_first_fight": {
+			"doors": [],
+			"entrances": {
+				"from_cavern": [
+					600.0,
+					240.0
+				],
+				"from_entrance": [
+					48.0,
+					240.0
+				],
+				"from_secret": [
+					584.0,
+					144.0
+				]
+			},
+			"exits": [
+				{
+					"entrance": "from_fight",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToEntrance",
+					"pos": [
+						-8.0,
+						208.0
+					],
+					"to": "room_02_entrance"
+				},
+				{
+					"entrance": "from_fight",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToCavern",
+					"pos": [
+						648.0,
+						208.0
+					],
+					"to": "room_05_cavern"
+				},
+				{
+					"entrance": "from_fight",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToSecret",
+					"pos": [
+						648.0,
+						112.0
+					],
+					"to": "room_04_secret"
+				}
+			],
+			"id": "room_03_first_fight",
+			"name": "Нижний коридор",
+			"npcs": [],
+			"secret": false,
+			"size": [
+				640.0,
+				288.0
+			],
+			"statues": []
+		},
+		"room_04_secret": {
+			"doors": [],
+			"entrances": {
+				"from_fight": [
+					48.0,
+					192.0
+				]
+			},
+			"exits": [
+				{
+					"entrance": "from_secret",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToFight",
+					"pos": [
+						-8.0,
+						160.0
+					],
+					"to": "room_03_first_fight"
+				}
+			],
+			"id": "room_04_secret",
+			"name": "Тайная келья",
+			"npcs": [],
+			"secret": true,
+			"size": [
+				432.0,
+				240.0
+			],
+			"statues": []
+		},
+		"room_05_cavern": {
+			"doors": [],
+			"entrances": {
+				"from_alchemy": [
+					792.0,
+					208.0
+				],
+				"from_fight": [
+					48.0,
+					272.0
+				]
+			},
+			"exits": [
+				{
+					"entrance": "from_cavern",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToFight",
+					"pos": [
+						-8.0,
+						240.0
+					],
+					"to": "room_03_first_fight"
+				},
+				{
+					"entrance": "from_cavern",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToAlchemy",
+					"pos": [
+						840.0,
+						176.0
+					],
+					"to": "room_06_library"
+				}
+			],
+			"id": "room_05_cavern",
+			"name": "Мефиритовая пещера",
+			"npcs": [
+				{
+					"id": "mira",
+					"pos": [
+						252.0,
+						240.0
+					]
+				}
+			],
+			"secret": false,
+			"size": [
+				832.0,
+				320.0
+			],
+			"statues": []
+		},
+		"room_06_library": {
+			"doors": [],
+			"entrances": {
+				"from_cavern": [
+					56.0,
+					208.0
+				],
+				"from_hall": [
+					680.0,
+					208.0
+				]
+			},
+			"exits": [
+				{
+					"entrance": "from_alchemy",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToCavern",
+					"pos": [
+						-8.0,
+						176.0
+					],
+					"to": "room_05_cavern"
+				},
+				{
+					"entrance": "from_alchemy",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToHall",
+					"pos": [
+						712.0,
+						176.0
+					],
+					"to": "room_07_hall_of_echoes"
+				}
+			],
+			"id": "room_06_library",
+			"name": "Древняя библиотека",
+			"npcs": [
+				{
+					"id": "theophil",
+					"pos": [
+						318.0,
+						208.0
+					]
+				}
+			],
+			"secret": false,
+			"size": [
+				704.0,
+				256.0
+			],
+			"statues": []
+		},
+		"room_07_hall_of_echoes": {
+			"doors": [],
+			"entrances": {
+				"from_alchemy": [
+					48.0,
+					208.0
+				],
+				"from_barracks": [
+					728.0,
+					208.0
+				]
+			},
+			"exits": [
+				{
+					"entrance": "from_hall",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToLibrary",
+					"pos": [
+						-8.0,
+						176.0
+					],
+					"to": "room_06_library"
+				},
+				{
+					"entrance": "from_hall",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToBarracks",
+					"pos": [
+						776.0,
+						176.0
+					],
+					"to": "room_12_barracks"
+				}
+			],
+			"id": "room_07_hall_of_echoes",
+			"name": "Зал эха",
+			"npcs": [],
+			"secret": false,
+			"size": [
+				768.0,
+				256.0
+			],
+			"statues": []
+		},
+		"room_08_sanctuary": {
+			"doors": [
+				{
+					"item": "",
+					"key": "room_08_sanctuary/BarracksDoor",
+					"pos": [
+						72.0,
+						272.0
+					]
+				}
+			],
+			"entrances": {
+				"checkpoint": [
+					350.0,
+					272.0
+				],
+				"from_barracks": [
+					32.0,
+					272.0
+				],
+				"from_boss": [
+					600.0,
+					272.0
+				],
+				"from_mirror": [
+					592.0,
+					128.0
+				]
+			},
+			"exits": [
+				{
+					"entrance": "from_sanctuary",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToBarracks",
+					"pos": [
+						-8.0,
+						240.0
+					],
+					"to": "room_12_barracks"
+				},
+				{
+					"entrance": "from_sanctuary",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToMirror",
+					"pos": [
+						648.0,
+						96.0
+					],
+					"to": "room_15_mirror_hall"
+				},
+				{
+					"entrance": "from_sanctuary",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToBoss",
+					"pos": [
+						648.0,
+						240.0
+					],
+					"to": "room_09_boss"
+				}
+			],
+			"id": "room_08_sanctuary",
+			"name": "Часовня",
+			"npcs": [],
+			"secret": false,
+			"size": [
+				640.0,
+				320.0
+			],
+			"statues": [
+				{
+					"key": "room_08_sanctuary/Sanctuary",
+					"pos": [
+						320.0,
+						272.0
+					]
+				}
+			]
+		},
+		"room_09_boss": {
+			"doors": [],
+			"entrances": {
+				"from_forest": [
+					624.0,
+					240.0
+				],
+				"from_sanctuary": [
+					48.0,
+					240.0
+				]
+			},
+			"exits": [
+				{
+					"entrance": "from_boss",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToSanctuary",
+					"pos": [
+						-8.0,
+						208.0
+					],
+					"to": "room_08_sanctuary"
+				},
+				{
+					"entrance": "from_boss",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToForest",
+					"pos": [
+						680.0,
+						208.0
+					],
+					"to": "room_10_forest"
+				}
+			],
+			"id": "room_09_boss",
+			"name": "Порог Хранителя",
+			"npcs": [],
+			"secret": false,
+			"size": [
+				672.0,
+				288.0
+			],
+			"statues": []
+		},
+		"room_10_forest": {
+			"doors": [],
+			"entrances": {
+				"from_boss": [
+					48.0,
+					208.0
+				],
+				"from_outskirts": [
+					856.0,
+					208.0
+				]
+			},
+			"exits": [
+				{
+					"entrance": "from_forest",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToBoss",
+					"pos": [
+						-8.0,
+						176.0
+					],
+					"to": "room_09_boss"
+				},
+				{
+					"entrance": "from_forest",
+					"half": [
+						12.0,
+						48.0
+					],
+					"name": "ToOutskirts",
+					"pos": [
+						904.0,
+						160.0
+					],
+					"to": "room_11_outskirts"
+				}
+			],
+			"id": "room_10_forest",
+			"name": "Ночной лес",
+			"npcs": [],
+			"secret": false,
+			"size": [
+				896.0,
+				256.0
+			],
+			"statues": []
+		},
+		"room_11_outskirts": {
+			"doors": [],
+			"entrances": {
+				"from_forest": [
+					48.0,
+					208.0
+				]
+			},
+			"exits": [
+				{
+					"entrance": "from_outskirts",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToForest",
+					"pos": [
+						-8.0,
+						176.0
+					],
+					"to": "room_10_forest"
+				}
+			],
+			"id": "room_11_outskirts",
+			"name": "Окраина деревни",
+			"npcs": [],
+			"secret": false,
+			"size": [
+				768.0,
+				256.0
+			],
+			"statues": []
+		},
+		"room_12_barracks": {
+			"doors": [
+				{
+					"item": "armory_key",
+					"key": "room_12_barracks/ArmoryDoor",
+					"pos": [
+						904.0,
+						304.0
+					]
+				}
+			],
+			"entrances": {
+				"from_armory": [
+					920.0,
+					304.0
+				],
+				"from_chasm": [
+					912.0,
+					160.0
+				],
+				"from_hall": [
+					48.0,
+					304.0
+				],
+				"from_sanctuary": [
+					56.0,
+					128.0
+				]
+			},
+			"exits": [
+				{
+					"entrance": "from_barracks",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToHall",
+					"pos": [
+						-8.0,
+						272.0
+					],
+					"to": "room_07_hall_of_echoes"
+				},
+				{
+					"entrance": "from_barracks",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToSanctuary",
+					"pos": [
+						-8.0,
+						96.0
+					],
+					"to": "room_08_sanctuary"
+				},
+				{
+					"entrance": "from_barracks",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToChasm",
+					"pos": [
+						968.0,
+						128.0
+					],
+					"to": "room_14_chasm"
+				},
+				{
+					"entrance": "from_barracks",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToArmory",
+					"pos": [
+						968.0,
+						272.0
+					],
+					"to": "room_13_armory"
+				}
+			],
+			"id": "room_12_barracks",
+			"name": "Заброшенная казарма",
+			"npcs": [
+				{
+					"id": "severin",
+					"pos": [
+						124.0,
+						128.0
+					]
+				}
+			],
+			"secret": false,
+			"size": [
+				960.0,
+				352.0
+			],
+			"statues": []
+		},
+		"room_13_armory": {
+			"doors": [],
+			"entrances": {
+				"from_barracks": [
+					592.0,
+					208.0
+				]
+			},
+			"exits": [
+				{
+					"entrance": "from_armory",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToBarracks",
+					"pos": [
+						648.0,
+						176.0
+					],
+					"to": "room_12_barracks"
+				}
+			],
+			"id": "room_13_armory",
+			"name": "Разрушенная оружейная",
+			"npcs": [],
+			"secret": false,
+			"size": [
+				640.0,
+				256.0
+			],
+			"statues": []
+		},
+		"room_14_chasm": {
+			"doors": [],
+			"entrances": {
+				"from_barracks": [
+					48.0,
+					352.0
+				],
+				"from_catacombs": [
+					48.0,
+					720.0
+				],
+				"from_mirror": [
+					496.0,
+					128.0
+				],
+				"from_skyvault": [
+					48.0,
+					128.0
+				],
+				"from_trial": [
+					496.0,
+					528.0
+				]
+			},
+			"exits": [
+				{
+					"entrance": "from_chasm",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToBarracks",
+					"pos": [
+						-8.0,
+						320.0
+					],
+					"to": "room_12_barracks"
+				},
+				{
+					"entrance": "from_chasm",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToSkyVault",
+					"pos": [
+						-8.0,
+						96.0
+					],
+					"to": "room_18_sky_vault"
+				},
+				{
+					"entrance": "from_chasm",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToCatacombs",
+					"pos": [
+						-8.0,
+						688.0
+					],
+					"to": "room_16_catacombs"
+				},
+				{
+					"entrance": "from_chasm",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToMirror",
+					"pos": [
+						552.0,
+						96.0
+					],
+					"to": "room_15_mirror_hall"
+				},
+				{
+					"entrance": "from_chasm",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToTrial",
+					"pos": [
+						552.0,
+						496.0
+					],
+					"to": "room_17_trial"
+				}
+			],
+			"id": "room_14_chasm",
+			"name": "Пропасть",
+			"npcs": [],
+			"secret": false,
+			"size": [
+				544.0,
+				768.0
+			],
+			"statues": []
+		},
+		"room_15_mirror_hall": {
+			"doors": [],
+			"entrances": {
+				"from_chasm": [
+					48.0,
+					272.0
+				],
+				"from_sanctuary": [
+					48.0,
+					112.0
+				]
+			},
+			"exits": [
+				{
+					"entrance": "from_mirror",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToChasm",
+					"pos": [
+						-8.0,
+						240.0
+					],
+					"to": "room_14_chasm"
+				},
+				{
+					"entrance": "from_mirror",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToSanctuary",
+					"pos": [
+						-8.0,
+						80.0
+					],
+					"to": "room_08_sanctuary"
+				}
+			],
+			"id": "room_15_mirror_hall",
+			"name": "Зал отражений",
+			"npcs": [],
+			"secret": false,
+			"size": [
+				768.0,
+				320.0
+			],
+			"statues": []
+		},
+		"room_16_catacombs": {
+			"doors": [
+				{
+					"item": "",
+					"key": "room_16_catacombs/ShortcutDoor",
+					"pos": [
+						56.0,
+						208.0
+					]
+				}
+			],
+			"entrances": {
+				"from_chasm": [
+					848.0,
+					208.0
+				],
+				"from_entrance": [
+					24.0,
+					208.0
+				],
+				"from_sanctum": [
+					24.0,
+					112.0
+				]
+			},
+			"exits": [
+				{
+					"entrance": "from_catacombs",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToChasm",
+					"pos": [
+						904.0,
+						176.0
+					],
+					"to": "room_14_chasm"
+				},
+				{
+					"entrance": "from_catacombs",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToEntrance",
+					"pos": [
+						-8.0,
+						176.0
+					],
+					"to": "room_02_entrance"
+				},
+				{
+					"entrance": "from_catacombs",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToSanctum",
+					"pos": [
+						-8.0,
+						80.0
+					],
+					"to": "room_19_mage_sanctum"
+				}
+			],
+			"id": "room_16_catacombs",
+			"name": "Катакомбы",
+			"npcs": [],
+			"secret": false,
+			"size": [
+				896.0,
+				256.0
+			],
+			"statues": []
+		},
+		"room_17_trial": {
+			"doors": [],
+			"entrances": {
+				"from_altar": [
+					520.0,
+					224.0
+				],
+				"from_chasm": [
+					48.0,
+					224.0
+				]
+			},
+			"exits": [
+				{
+					"entrance": "from_trial",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToChasm",
+					"pos": [
+						-8.0,
+						192.0
+					],
+					"to": "room_14_chasm"
+				},
+				{
+					"entrance": "from_trial",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToHiddenAltar",
+					"pos": [
+						584.0,
+						192.0
+					],
+					"to": "room_20_hidden_altar"
+				}
+			],
+			"id": "room_17_trial",
+			"name": "Арена испытаний",
+			"npcs": [],
+			"secret": false,
+			"size": [
+				576.0,
+				272.0
+			],
+			"statues": []
+		},
+		"room_18_sky_vault": {
+			"doors": [],
+			"entrances": {
+				"from_chasm": [
+					336.0,
+					656.0
+				]
+			},
+			"exits": [
+				{
+					"entrance": "from_skyvault",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToChasm",
+					"pos": [
+						392.0,
+						624.0
+					],
+					"to": "room_14_chasm"
+				}
+			],
+			"id": "room_18_sky_vault",
+			"name": "Небесный свод",
+			"npcs": [],
+			"secret": true,
+			"size": [
+				384.0,
+				704.0
+			],
+			"statues": []
+		},
+		"room_19_mage_sanctum": {
+			"doors": [],
+			"entrances": {
+				"from_catacombs": [
+					432.0,
+					192.0
+				]
+			},
+			"exits": [
+				{
+					"entrance": "from_sanctum",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToCatacombs",
+					"pos": [
+						488.0,
+						160.0
+					],
+					"to": "room_16_catacombs"
+				}
+			],
+			"id": "room_19_mage_sanctum",
+			"name": "Келья странствующего мага",
+			"npcs": [],
+			"secret": true,
+			"size": [
+				480.0,
+				240.0
+			],
+			"statues": []
+		},
+		"room_20_hidden_altar": {
+			"doors": [],
+			"entrances": {
+				"checkpoint": [
+					120.0,
+					272.0
+				],
+				"from_trial": [
+					48.0,
+					272.0
+				]
+			},
+			"exits": [
+				{
+					"entrance": "from_altar",
+					"half": [
+						12.0,
+						32.0
+					],
+					"name": "ToTrial",
+					"pos": [
+						-8.0,
+						240.0
+					],
+					"to": "room_17_trial"
+				}
+			],
+			"id": "room_20_hidden_altar",
+			"name": "Забытый алтарь",
+			"npcs": [],
+			"secret": true,
+			"size": [
+				864.0,
+				320.0
+			],
+			"statues": [
+				{
+					"key": "room_20_hidden_altar/AltarShrine",
+					"pos": [
+						90.0,
+						272.0
+					]
+				}
+			]
+		}
+	},
+	"scale": 0.0625,
+	"start": "room_01_shore"
+}

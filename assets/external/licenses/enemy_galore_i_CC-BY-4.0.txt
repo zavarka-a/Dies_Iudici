@@ -1,0 +1,6 @@
+Enemy Galore I
+Author: Admurin — https://admurin.itch.io/
+Page: https://opengameart.org/content/enemy-galore-i  (checked 2026-12-04)
+License: CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/) — ATTRIBUTION REQUIRED.
+Attribution notice on the page: "https://admurin.itch.io/ - Admurin"
+In Dies Iudici: credited in the end titles and docs/ASSET_CREDITS.md. Sprites are recoloured (changes indicated there).

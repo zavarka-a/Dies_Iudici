@@ -15,7 +15,7 @@ func _ready() -> void:
 
 
 func get_interaction_text() -> String:
-	return "%s: %s" % ["Погасить" if lit else "Зажечь", display_name]
+	return "Погасить" if lit else "Зажечь"
 
 
 func interact(by: Node) -> void:

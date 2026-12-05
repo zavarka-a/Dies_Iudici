@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AccessoryData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/accessory_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"quiet_breath_amulet"
+display_name = "Амулет тихого дыхания"
+slot = 3
+rarity = 1
+icon_id = &"quiet_breath_amulet"
+description = "Голубой камень в простой оправе. Травница говорила, что с ним спокойнее спится. Похоже, и бегается."
+modifiers = {"stamina_regen_pct": 0.2, "dodge_cost_pct": -0.15}
+bonus_lines = PackedStringArray("+20% восстановления выносливости", "−15% расхода выносливости на рывок")
+price = 240

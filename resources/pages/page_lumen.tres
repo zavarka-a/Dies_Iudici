@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GrimoirePage" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/magic/grimoire_page.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"page_lumen"
+label = "Страница с золотым обрезом"
+cipher_id = &"caesar"
+key = 5
+cipher_title = "QZRJS"
+cipher_formula = "QJY YMJ YWZJ QNLMY XUJFP"
+answer = "LUMEN"
+hint = "«Пять ступеней отделяют написанное от первоначального слова. Верни каждый знак на пять позиций назад.»"
+spell_id = &"lumen"
+glyph_icon = &"lumen"
+xp_reward = 90

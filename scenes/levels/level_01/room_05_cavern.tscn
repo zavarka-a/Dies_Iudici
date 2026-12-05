@@ -1,0 +1,726 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/levels/room.gd" id="1_q43tg"]
+[ext_resource type="Texture2D" path="res://assets/adapted/environment/backgrounds/cave_far.png" id="2_gnssb"]
+[ext_resource type="Texture2D" path="res://assets/adapted/environment/backgrounds/cave_back_walls.png" id="3_lr8n1"]
+[ext_resource type="TileSet" path="res://resources/tilesets/dungeon_tileset.tres" id="4_t7ve6"]
+[ext_resource type="Texture2D" path="res://assets/adapted/environment/props/town_crates.png" id="5_csykr"]
+[ext_resource type="Texture2D" path="res://assets/adapted/environment/props/town_barrel.png" id="6_7ggxu"]
+[ext_resource type="Texture2D" path="res://assets/adapted/environment/architecture/castle_chain.png" id="7_70dc0"]
+[ext_resource type="Texture2D" path="res://assets/adapted/environment/props/cemetery_stone_a.png" id="8_brqsv"]
+[ext_resource type="Texture2D" path="res://assets/environment/stage06/letter.png" id="9_5mkql"]
+[ext_resource type="Texture2D" path="res://assets/environment/stage06/mephirite_sample.png" id="10_0eh1n"]
+[ext_resource type="Script" path="res://scripts/objects/manuscript.gd" id="11_urf50"]
+[ext_resource type="Texture2D" path="res://assets/environment/sandbox/manuscript.png" id="12_x1qor"]
+[ext_resource type="Script" path="res://scripts/npc/npc.gd" id="13_1ft1q"]
+[ext_resource type="Script" path="res://scripts/objects/mineral_deposit.gd" id="14_ad6bb"]
+[ext_resource type="Texture2D" path="res://assets/environment/sandbox/mephirite.png" id="15_ruf8f"]
+[ext_resource type="Script" path="res://scripts/levels/mineral_glow.gd" id="16_3qn14"]
+[ext_resource type="Shader" path="res://shaders/environment/pixel_water.gdshader" id="17_rj1he"]
+[ext_resource type="Texture2D" path="res://assets/adapted/environment/water/water_strip.png" id="18_s7jlu"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/hollow_wanderer.tscn" id="19_5f262"]
+[ext_resource type="Script" path="res://scripts/enemies/enemy_base.gd" id="20_gt7gs"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/cave_golem.tscn" id="21_6bgq6"]
+[ext_resource type="Script" path="res://scripts/objects/event_trigger.gd" id="22_b6kku"]
+[ext_resource type="Script" path="res://scripts/levels/room_exit.gd" id="23_41fce"]
+[ext_resource type="Script" path="res://scripts/levels/light_flicker.gd" id="24_sjqwp"]
+[ext_resource type="Script" path="res://scripts/levels/ambient_sounds.gd" id="25_pi5fq"]
+[ext_resource type="Script" path="res://scripts/levels/fog_drift.gd" id="26_hquxe"]
+[ext_resource type="Script" path="res://scripts/core/game_camera.gd" id="27_shu1r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ylkme"]
+size = Vector2(20, 26)
+
+[sub_resource type="Gradient" id="Gradient_gtx4x"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_4r1fv"]
+gradient = SubResource("Gradient_gtx4x")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v4v50"]
+size = Vector2(28, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nneyg"]
+size = Vector2(26, 30)
+
+[sub_resource type="Gradient" id="Gradient_07i7e"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_18d0q"]
+gradient = SubResource("Gradient_07i7e")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e7okq"]
+size = Vector2(26, 30)
+
+[sub_resource type="Gradient" id="Gradient_64rss"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kw8un"]
+gradient = SubResource("Gradient_64rss")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4ugd8"]
+shader = ExtResource("17_rj1he")
+shader_parameter/wave_px = null
+shader_parameter/wave_speed = null
+shader_parameter/row_period = null
+shader_parameter/glint_color = null
+shader_parameter/glint_amount = null
+
+[sub_resource type="Gradient" id="Gradient_g0tc6"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kipkl"]
+gradient = SubResource("Gradient_g0tc6")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_1bvea"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8eg4p"]
+gradient = SubResource("Gradient_1bvea")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_hd2j7"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fvw0l"]
+gradient = SubResource("Gradient_hd2j7")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_7r8jw"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ty0iv"]
+gradient = SubResource("Gradient_7r8jw")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_j8hkk"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_v6gf5"]
+gradient = SubResource("Gradient_j8hkk")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_sv1c1"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cendb"]
+gradient = SubResource("Gradient_sv1c1")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0h7dx"]
+size = Vector2(48, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s8afa"]
+size = Vector2(24, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w5qs3"]
+size = Vector2(24, 64)
+
+[sub_resource type="Gradient" id="Gradient_pn5r5"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ofokm"]
+gradient = SubResource("Gradient_pn5r5")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_76gdn"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qqvji"]
+gradient = SubResource("Gradient_76gdn")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_rkywy"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_u1c16"]
+gradient = SubResource("Gradient_rkywy")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_373ky"]
+offsets = PackedFloat32Array(0, 1, 0.55)
+colors = PackedColorArray(0.45, 0.75, 0.75, 0, 0.45, 0.75, 0.75, 0, 0.45, 0.75, 0.75, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_chtsu"]
+gradient = SubResource("Gradient_373ky")
+width = 8
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_m23y5"]
+offsets = PackedFloat32Array(0, 1, 0.15, 0.8)
+colors = PackedColorArray(0.62, 0.85, 0.9, 0, 0.62, 0.85, 0.9, 0, 0.62, 0.85, 0.9, 0.8, 0.62, 0.85, 0.9, 0.8)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_vnixr"]
+blend_mode = 1
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_xe8rx"]
+offsets = PackedFloat32Array(0, 1, 0.15, 0.8)
+colors = PackedColorArray(0.65, 1, 0.92, 0, 0.65, 1, 0.92, 0, 0.65, 1, 0.92, 0.9, 0.65, 1, 0.92, 0.9)
+
+[node name="Room05Cavern" type="Node2D" unique_id=1002518873]
+script = ExtResource("1_q43tg")
+room_id = &"room_05_cavern"
+display_name = "Мефиритовая пещера"
+ambient_color = Color(0.42, 0.52, 0.58, 1)
+music = &"cavern"
+ambience = &"cave"
+
+[node name="ParallaxBackground" type="Node2D" parent="." unique_id=1968159436]
+
+[node name="Backdrop" type="ColorRect" parent="ParallaxBackground" unique_id=1222018168]
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 896.0
+offset_bottom = 384.0
+mouse_filter = 2
+color = Color(0.027, 0.031, 0.043, 1)
+
+[node name="FarLayer" type="Parallax2D" parent="ParallaxBackground" unique_id=1485707155]
+scroll_scale = Vector2(0.15, 0.15)
+repeat_size = Vector2(192, 0)
+repeat_times = 2
+
+[node name="Depths" type="Sprite2D" parent="ParallaxBackground/FarLayer" unique_id=710720421]
+texture_repeat = 2
+texture = ExtResource("2_gnssb")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 960, 288)
+
+[node name="MidLayer" type="Parallax2D" parent="ParallaxBackground" unique_id=1528658782]
+scroll_scale = Vector2(0.35, 0.35)
+repeat_size = Vector2(512, 0)
+repeat_times = 2
+
+[node name="BackWalls" type="Sprite2D" parent="ParallaxBackground/MidLayer" unique_id=1477346562]
+modulate = Color(0.8, 0.85, 0.85, 1)
+texture_repeat = 2
+position = Vector2(0, 16)
+texture = ExtResource("3_lr8n1")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 1536, 288)
+
+[node name="NearLayer" type="Parallax2D" parent="ParallaxBackground" unique_id=429111665]
+scroll_scale = Vector2(0.6, 0.6)
+repeat_times = 2
+
+[node name="BackgroundTileMap" type="TileMapLayer" parent="." unique_id=794311493]
+modulate = Color(0.55, 0.55, 0.6, 1)
+tile_set = ExtResource("4_t7ve6")
+collision_enabled = false
+
+[node name="BackgroundProps" type="Node2D" parent="." unique_id=1634714846]
+
+[node name="Crates" type="Sprite2D" parent="BackgroundProps" unique_id=1532684754]
+modulate = Color(0.75, 0.8, 0.85, 1)
+position = Vector2(110, 272)
+texture = ExtResource("5_csykr")
+offset = Vector2(0, -34)
+
+[node name="Barrel" type="Sprite2D" parent="BackgroundProps" unique_id=863336495]
+modulate = Color(0.75, 0.8, 0.85, 1)
+position = Vector2(160, 272)
+texture = ExtResource("6_7ggxu")
+offset = Vector2(0, -15)
+
+[node name="Chain" type="Sprite2D" parent="BackgroundProps" unique_id=1727391413]
+position = Vector2(450, 112)
+texture = ExtResource("7_70dc0")
+offset = Vector2(0, -32)
+
+[node name="ChainB" type="Sprite2D" parent="BackgroundProps" unique_id=1087330035]
+position = Vector2(620, 112)
+texture = ExtResource("7_70dc0")
+offset = Vector2(0, -32)
+
+[node name="StoneA" type="Sprite2D" parent="BackgroundProps" unique_id=864260795]
+modulate = Color(0.6, 0.7, 0.75, 1)
+position = Vector2(60, 272)
+texture = ExtResource("8_brqsv")
+offset = Vector2(0, -20)
+
+[node name="MiraPapers" type="Sprite2D" parent="BackgroundProps" unique_id=1165790657]
+position = Vector2(230, 240)
+texture = ExtResource("9_5mkql")
+offset = Vector2(0, -3)
+
+[node name="MiraSample" type="Sprite2D" parent="BackgroundProps" unique_id=1977204572]
+position = Vector2(270, 240)
+texture = ExtResource("10_0eh1n")
+offset = Vector2(0, -3)
+
+[node name="TerrainTileMap" type="TileMapLayer" parent="." unique_id=32104683]
+tile_map_data = PackedByteArray("AAAAAAAAAQAKAAsAAAABAAAAAQAKAA0AAAACAAAAAQAOAAsAAAADAAAAAQAOAA0AAAAEAAAAAQASAAsAAAAFAAAAAQALAA0AAAAGAAAAAQALAAwAAAAHAAAAAQAPAA0AAAAIAAAAAQAPAAwAAAAJAAAAAQATAA0AAAAKAAAAAQAMAAwAAAALAAAAAQAMAAsAAAAMAAAAAQAQAAwAAAANAAAAAQAQAAsAAAAOAAAAAQAUAAwAAAAPAAAAAQANAAsAAAAQAAAAAQANAA0AAAARAAAAAQARAAsAAAASAAAAAQARAA0AAAATAAAAAQAKAAwAAAAUAAAAAQAOAA0AAAAVAAAAAQAOAAwAAAAWAAAAAQASAA0AAAAXAAAAAQASAAwAAAAYAAAAAQALAAsAAAAZAAAAAQAPAAwAAAAaAAAAAQAPAAsAAAAbAAAAAQATAAwAAAAcAAAAAQATAAsAAAAdAAAAAQAMAA0AAAAeAAAAAQAQAAsAAAAfAAAAAQAQAA0AAAAgAAAAAQAUAAsAAAAhAAAAAQAUAA0AAAAiAAAAAQANAAwAAAAjAAAAAQARAA0AAAAkAAAAAQARAAwAAAAlAAAAAQAKAAsAAAAmAAAAAQAKAA0AAAAnAAAAAQAOAAsAAAAoAAAAAQASAAwAAAApAAAAAQASAAsAAAAqAAAAAQALAA0AAAArAAAAAQALAAwAAAAsAAAAAQAPAA0AAAAtAAAAAQATAAsAAAAuAAAAAQATAA0AAAAvAAAAAQAMAAwAAAAwAAAAAQAQAA0AAAAxAAAAAQAQAAwAAAAyAAAAAQAUAA0AAAAzAAAAAQAUAAwAAAAAAAEAAQASAA0AAAABAAEAAQATAA0AAAACAAEAAQAUAA0AAAADAAEAAQATAAsAAAAEAAEAAQAMAAsAAAAFAAEAAQAOAAwAAAAGAAEAAQATAAsAAAAHAAEAAQAUAAsAAAAIAAEAAQAUAAsAAAAJAAEAAQAUAAwAAAAKAAEAAQALAAsAAAALAAEAAQALAA0AAAAMAAEAAQASAAsAAAANAAEAAQALAAsAAAAOAAEAAQARAAwAAAAPAAEAAQAMAA0AAAAQAAEAAQAPAAsAAAARAAEAAQAPAA0AAAASAAEAAQATAAwAAAATAAEAAQASAAwAAAAUAAEAAQAUAAsAAAAVAAEAAQATAAsAAAAWAAEAAQASAA0AAAAXAAEAAQAKAA0AAAAYAAEAAQAKAA0AAAAZAAEAAQAMAAwAAAAaAAEAAQAKAAwAAAAbAAEAAQALAAwAAAAcAAEAAQAPAA0AAAAdAAEAAQAKAAsAAAAeAAEAAQAUAA0AAAAfAAEAAQASAA0AAAAgAAEAAQATAA0AAAAhAAEAAQASAAsAAAAiAAEAAQATAA0AAAAjAAEAAQAPAAsAAAAkAAEAAQAQAA0AAAAlAAEAAQATAAwAAAAmAAEAAQASAAsAAAAnAAEAAQAQAAwAAAAoAAEAAQAMAA0AAAApAAEAAQAKAA0AAAAqAAEAAQAQAAsAAAArAAEAAQARAA0AAAAsAAEAAQATAAwAAAAtAAEAAQAKAAwAAAAuAAEAAQANAA0AAAAvAAEAAQAPAAwAAAAwAAEAAQARAA0AAAAxAAEAAQAMAAsAAAAyAAEAAQAOAAsAAAAzAAEAAQAOAAsAAAAAAAIAAQAPAA0AAAABAAIAAQANAA0AAAACAAIAAQAKAAUAAAADAAIAAQALAAUAAAAEAAIAAQAMAAUAAAAFAAIAAQANAAUAAAAGAAIAAQAOAAUAAAAHAAIAAQAPAAUAAAAIAAIAAQAOAAsAAAAJAAIAAQAPAAwAAAAKAAIAAQALAA0AAAALAAIAAQAQAAwAAAAMAAIAAQARAAwAAAANAAIAAQAVAAUAAAAOAAIAAQAIAAUAAAAPAAIAAQAJAAUAAAAQAAIAAQAKAAUAAAARAAIAAQALAAUAAAASAAIAAQAMAAUAAAATAAIAAQANAAUAAAAUAAIAAQAOAAUAAAAVAAIAAQAPAAUAAAAWAAIAAQAQAAUAAAAXAAIAAQARAAUAAAAYAAIAAQASAAUAAAAZAAIAAQATAAUAAAAaAAIAAQAMAAsAAAAbAAIAAQAQAAsAAAAcAAIAAQANAAsAAAAdAAIAAQAMAAsAAAAeAAIAAQASAAsAAAAfAAIAAQAKAAsAAAAgAAIAAQANAAsAAAAhAAIAAQAUAAsAAAAiAAIAAQAOAAUAAAAjAAIAAQAPAAUAAAAkAAIAAQAQAAUAAAAlAAIAAQARAAUAAAAmAAIAAQASAAUAAAAnAAIAAQATAAUAAAAoAAIAAQAMAAwAAAApAAIAAQAOAA0AAAAqAAIAAQARAAwAAAArAAIAAQAKAAsAAAAsAAIAAQAKAAUAAAAtAAIAAQALAAUAAAAuAAIAAQAMAAUAAAAvAAIAAQANAAUAAAAwAAIAAQAOAAUAAAAxAAIAAQASAAwAAAAyAAIAAQAOAA0AAAAzAAIAAQAQAAsAAAAAAAMAAQAMAA0AAAABAAMAAQAXAA0AAAAIAAMAAQAHAAUAAAAJAAMAAQARAAUAAAAKAAMAAQASAAUAAAALAAMAAQATAAUAAAAMAAMAAQAXAAUAAAAaAAMAAQAHAA0AAAAbAAMAAQARAAwAAAAcAAMAAQAOAA0AAAAdAAMAAQASAAwAAAAeAAMAAQAMAAsAAAAfAAMAAQAKAA0AAAAgAAMAAQAOAAwAAAAhAAMAAQAXAA0AAAAoAAMAAQAHAAUAAAApAAMAAQAVAAUAAAAqAAMAAQAIAAUAAAArAAMAAQAXAAUAAAAxAAMAAQAHAA0AAAAyAAMAAQAOAAsAAAAzAAMAAQAUAAwAAAAAAAQAAQAUAAwAAAABAAQAAQAXAAoAAAAaAAQAAQAHAAUAAAAbAAQAAQAVAAUAAAAcAAQAAQAIAAUAAAAdAAQAAQAJAAUAAAAeAAQAAQAKAAUAAAAfAAQAAQALAAUAAAAgAAQAAQAMAAUAAAAhAAQAAQAXAAUAAAAxAAQAAQAHAAoAAAAyAAQAAQATAAwAAAAzAAQAAQANAAsAAAAAAAUAAQAKAAwAAAABAAUAAQAXAAsAAAAxAAUAAQAHAAsAAAAyAAUAAQAQAAwAAAAzAAUAAQAMAAsAAAAAAAYAAQASAAsAAAABAAYAAQAXAAwAAAAxAAYAAQAHAAwAAAAyAAYAAQASAA0AAAAzAAYAAQASAAwAAAAAAAcAAQAPAAsAAAABAAcAAQAXAA0AAAAxAAcAAQAHAA0AAAAyAAcAAQAOAAsAAAAzAAcAAQANAA0AAAAAAAgAAQAMAAsAAAABAAgAAQAXAAoAAAAxAAgAAQAHAAUAAAAyAAgAAQAQAAUAAAAzAAgAAQARAAUAAAAAAAkAAQAUAA0AAAABAAkAAQAXAAsAAAAAAAoAAQAKAA0AAAABAAoAAQAXAAwAAAAAAAsAAQASAAwAAAABAAsAAQAXAA0AAAAAAAwAAQAIAAUAAAABAAwAAQAXAAUAAAAkAA0AAQAHAAkAAAAlAA0AAQARAAkAAAAmAA0AAQASAAkAAAAnAA0AAQATAAkAAAAoAA0AAQAUAAkAAAApAA0AAQAVAAkAAAAqAA0AAQAIAAkAAAArAA0AAQAJAAkAAAAsAA0AAQAKAAkAAAAtAA0AAQALAAkAAAAuAA0AAQAMAAkAAAAvAA0AAQANAAkAAAAwAA0AAQAOAAkAAAAxAA0AAQAPAAkAAAAyAA0AAQAQAAkAAAAzAA0AAQARAAkAAAAkAA4AAQAHAAwAAAAlAA4AAQASAAsAAAAmAA4AAQARAA0AAAAnAA4AAQAPAA0AAAAoAA4AAQAOAAsAAAApAA4AAQAPAA0AAAAqAA4AAQAUAA0AAAArAA4AAQAUAA0AAAAsAA4AAQAMAA0AAAAtAA4AAQATAA0AAAAuAA4AAQASAAsAAAAvAA4AAQAQAAwAAAAwAA4AAQASAAwAAAAxAA4AAQAPAAwAAAAyAA4AAQASAA0AAAAzAA4AAQATAAsAAAAOAA8AAQAHAAkAAAAPAA8AAQAJAAkAAAAQAA8AAQAXAAkAAAAkAA8AAQAHAA0AAAAlAA8AAQATAAwAAAAmAA8AAQAPAAsAAAAnAA8AAQAMAA0AAAAoAA8AAQAOAA0AAAApAA8AAQAPAA0AAAAqAA8AAQASAAwAAAArAA8AAQAUAAsAAAAsAA8AAQALAAwAAAAtAA8AAQAPAA0AAAAuAA8AAQAQAAsAAAAvAA8AAQAPAA0AAAAwAA8AAQALAAsAAAAxAA8AAQAKAAsAAAAyAA8AAQASAAsAAAAzAA8AAQAKAAsAAAAOABAAAQAHAAoAAAAPABAAAQAOAAsAAAAQABAAAQAXAAoAAAAkABAAAQAHAAoAAAAlABAAAQALAAwAAAAmABAAAQAKAAsAAAAnABAAAQANAAsAAAAoABAAAQANAAwAAAApABAAAQAUAAsAAAAqABAAAQAKAA0AAAArABAAAQAOAAwAAAAsABAAAQARAAsAAAAtABAAAQASAAsAAAAuABAAAQAPAA0AAAAvABAAAQAQAAsAAAAwABAAAQAPAAsAAAAxABAAAQAPAAwAAAAyABAAAQASAA0AAAAzABAAAQAKAA0AAAAAABEAAQAIAAkAAAABABEAAQAJAAkAAAACABEAAQAKAAkAAAADABEAAQALAAkAAAAEABEAAQAMAAkAAAAFABEAAQANAAkAAAAGABEAAQAOAAkAAAAHABEAAQAPAAkAAAAIABEAAQAQAAkAAAAJABEAAQARAAkAAAAKABEAAQASAAkAAAALABEAAQATAAkAAAAMABEAAQAUAAkAAAANABEAAQAVAAkAAAAOABEAAQASAAsAAAAPABEAAQAMAAsAAAAQABEAAQAOAA0AAAARABEAAQALAAkAAAASABEAAQAMAAkAAAATABEAAQAXAAkAAAAdABEAAQAHAAkAAAAeABEAAQAKAAkAAAAfABEAAQALAAkAAAAgABEAAQAMAAkAAAAhABEAAQANAAkAAAAiABEAAQAOAAkAAAAjABEAAQAPAAkAAAAkABEAAQAQAAsAAAAlABEAAQALAAsAAAAmABEAAQAPAA0AAAAnABEAAQARAAwAAAAoABEAAQAQAA0AAAApABEAAQAUAA0AAAAqABEAAQAMAAsAAAArABEAAQAOAAwAAAAsABEAAQAPAAsAAAAtABEAAQASAAwAAAAuABEAAQAQAAsAAAAvABEAAQATAAsAAAAwABEAAQAUAAsAAAAxABEAAQARAA0AAAAyABEAAQARAAsAAAAzABEAAQAQAAsAAAAAABIAAQAMAA0AAAABABIAAQANAA0AAAACABIAAQAQAAsAAAADABIAAQALAA0AAAAEABIAAQATAAsAAAAFABIAAQAOAAwAAAAGABIAAQASAAsAAAAHABIAAQASAAsAAAAIABIAAQAQAA0AAAAJABIAAQAKAAwAAAAKABIAAQAOAA0AAAALABIAAQARAA0AAAAMABIAAQAQAAsAAAANABIAAQAQAAwAAAAOABIAAQAOAAsAAAAPABIAAQASAAsAAAAQABIAAQAMAA0AAAARABIAAQARAAwAAAASABIAAQALAA0AAAATABIAAQAXAAwAAAAdABIAAQAHAAwAAAAeABIAAQANAA0AAAAfABIAAQAPAAsAAAAgABIAAQALAAsAAAAhABIAAQASAA0AAAAiABIAAQANAAsAAAAjABIAAQARAAwAAAAkABIAAQARAAwAAAAlABIAAQAMAA0AAAAmABIAAQAPAA0AAAAnABIAAQARAAsAAAAoABIAAQALAAsAAAApABIAAQAPAAsAAAAqABIAAQATAAwAAAArABIAAQAMAA0AAAAsABIAAQAMAAsAAAAtABIAAQALAA0AAAAuABIAAQAPAAwAAAAvABIAAQAUAA0AAAAwABIAAQARAAsAAAAxABIAAQANAAsAAAAyABIAAQANAA0AAAAzABIAAQAOAAwAAAAAABMAAQAUAAwAAAABABMAAQAPAA0AAAACABMAAQAQAAsAAAADABMAAQAOAAsAAAAEABMAAQANAAsAAAAFABMAAQASAAwAAAAGABMAAQAUAAsAAAAHABMAAQASAAsAAAAIABMAAQAUAA0AAAAJABMAAQAMAAwAAAAKABMAAQARAA0AAAALABMAAQASAAsAAAAMABMAAQAKAAsAAAANABMAAQAPAAwAAAAOABMAAQAPAAwAAAAPABMAAQAQAAsAAAAQABMAAQAKAAsAAAARABMAAQALAAwAAAASABMAAQARAA0AAAATABMAAQAPAAwAAAAUABMAAQAOAAkAAAAVABMAAQAPAAkAAAAWABMAAQAQAAkAAAAXABMAAQARAAkAAAAYABMAAQASAAkAAAAZABMAAQATAAkAAAAaABMAAQAUAAkAAAAbABMAAQAVAAkAAAAcABMAAQAIAAkAAAAdABMAAQASAA0AAAAeABMAAQANAAsAAAAfABMAAQAKAAwAAAAgABMAAQATAAwAAAAhABMAAQANAAwAAAAiABMAAQATAA0AAAAjABMAAQAPAAwAAAAkABMAAQAOAA0AAAAlABMAAQALAAwAAAAmABMAAQATAA0AAAAnABMAAQATAAsAAAAoABMAAQARAAsAAAApABMAAQAMAAwAAAAqABMAAQATAA0AAAArABMAAQAOAAsAAAAsABMAAQATAAwAAAAtABMAAQAOAA0AAAAuABMAAQASAA0AAAAvABMAAQALAAsAAAAwABMAAQAOAA0AAAAxABMAAQANAA0AAAAyABMAAQARAA0AAAAzABMAAQALAA0AAAA=")
+tile_set = ExtResource("4_t7ve6")
+
+[node name="OneWayPlatforms" type="TileMapLayer" parent="." unique_id=2052283788]
+tile_map_data = PackedByteArray("AAAfAA8AAAAEAAYAAAAgAA8AAAAEAAYAAAAhAA8AAAAEAAYAAAAiAA8AAAAEAAYAAAA=")
+tile_set = ExtResource("4_t7ve6")
+
+[node name="Objects" type="Node2D" parent="." unique_id=1611522102]
+
+[node name="Interactables" type="Node2D" parent="Objects" unique_id=675332968]
+
+[node name="MinerNote" type="Area2D" parent="Objects/Interactables" unique_id=319494932]
+position = Vector2(190, 272)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("11_urf50")
+note_id = &"miner_note"
+after_lines = PackedStringArray()
+display_name = "Записка рудокопа"
+action_verb = "Прочитать"
+
+[node name="Sprite" type="Sprite2D" parent="Objects/Interactables/MinerNote" unique_id=1466208735]
+texture = ExtResource("12_x1qor")
+offset = Vector2(0, -13)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Interactables/MinerNote" unique_id=1542814950]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_ylkme")
+
+[node name="Glint" type="PointLight2D" parent="Objects/Interactables/MinerNote" unique_id=1014133507]
+position = Vector2(0, -6)
+color = Color(1, 0.74, 0.45, 1)
+energy = 0.4
+texture = SubResource("GradientTexture2D_4r1fv")
+texture_scale = 0.25
+
+[node name="Mira" type="Area2D" parent="Objects/Interactables" unique_id=1054052952]
+position = Vector2(252, 240)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("13_1ft1q")
+npc_id = "mira"
+sheet_path = "res://assets/adapted/characters/npc/mira.png"
+frame_count = 7
+facing = -1.0
+idle_behavior = &"study"
+display_name = "Мира"
+action_verb = "Поговорить"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/Interactables/Mira" unique_id=1463069048]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_v4v50")
+
+[node name="ResourceLocations" type="Node2D" parent="Objects" unique_id=2088329013]
+
+[node name="DepositA" type="Area2D" parent="Objects/ResourceLocations" unique_id=1807115506 node_paths=PackedStringArray("sprite", "glow")]
+position = Vector2(294, 272)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("14_ad6bb")
+sprite = NodePath("Sprite")
+glow = NodePath("Glow")
+display_name = "Мефиритовая жила"
+action_verb = "Отколоть"
+
+[node name="Sprite" type="Sprite2D" parent="Objects/ResourceLocations/DepositA" unique_id=1114213590]
+texture = ExtResource("15_ruf8f")
+offset = Vector2(0, -15)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/ResourceLocations/DepositA" unique_id=1745166652]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_nneyg")
+
+[node name="Glow" type="PointLight2D" parent="Objects/ResourceLocations/DepositA" unique_id=406369975]
+position = Vector2(0, -14)
+color = Color(0.36, 0.92, 0.86, 1)
+texture = SubResource("GradientTexture2D_18d0q")
+texture_scale = 0.75
+script = ExtResource("16_3qn14")
+
+[node name="DepositB" type="Area2D" parent="Objects/ResourceLocations" unique_id=849026498 node_paths=PackedStringArray("sprite", "glow")]
+position = Vector2(700, 208)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("14_ad6bb")
+amount = 2
+sprite = NodePath("Sprite")
+glow = NodePath("Glow")
+display_name = "Мефиритовая жила"
+action_verb = "Отколоть"
+
+[node name="Sprite" type="Sprite2D" parent="Objects/ResourceLocations/DepositB" unique_id=562492017]
+texture = ExtResource("15_ruf8f")
+offset = Vector2(0, -15)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/ResourceLocations/DepositB" unique_id=842749887]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_e7okq")
+
+[node name="Glow" type="PointLight2D" parent="Objects/ResourceLocations/DepositB" unique_id=845898569]
+position = Vector2(0, -14)
+color = Color(0.36, 0.92, 0.86, 1)
+texture = SubResource("GradientTexture2D_kw8un")
+texture_scale = 0.75
+script = ExtResource("16_3qn14")
+
+[node name="Decorations" type="Node2D" parent="Objects" unique_id=1058829794]
+
+[node name="Pool" type="Sprite2D" parent="Objects/Decorations" unique_id=660948202]
+modulate = Color(1, 1, 1, 0.86)
+z_index = 5
+texture_repeat = 2
+material = SubResource("ShaderMaterial_4ugd8")
+position = Vector2(320, 278)
+texture = ExtResource("18_s7jlu")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 144, 34)
+
+[node name="CrystalA" type="Node2D" parent="Objects/Decorations" unique_id=1218020095]
+position = Vector2(240, 240)
+
+[node name="Sprite" type="Sprite2D" parent="Objects/Decorations/CrystalA" unique_id=334931367]
+texture = ExtResource("15_ruf8f")
+offset = Vector2(0, -15)
+
+[node name="Glow" type="PointLight2D" parent="Objects/Decorations/CrystalA" unique_id=51098346]
+position = Vector2(0, -14)
+color = Color(0.36, 0.92, 0.86, 1)
+texture = SubResource("GradientTexture2D_kipkl")
+texture_scale = 0.75
+script = ExtResource("16_3qn14")
+
+[node name="CrystalEntry" type="Node2D" parent="Objects/Decorations" unique_id=167970809]
+position = Vector2(120, 272)
+
+[node name="Sprite" type="Sprite2D" parent="Objects/Decorations/CrystalEntry" unique_id=1381462286]
+texture = ExtResource("15_ruf8f")
+offset = Vector2(0, -15)
+
+[node name="Glow" type="PointLight2D" parent="Objects/Decorations/CrystalEntry" unique_id=1246510790]
+position = Vector2(0, -14)
+color = Color(0.36, 0.92, 0.86, 1)
+texture = SubResource("GradientTexture2D_8eg4p")
+texture_scale = 0.75
+script = ExtResource("16_3qn14")
+
+[node name="CrystalB" type="Node2D" parent="Objects/Decorations" unique_id=116418355]
+position = Vector2(600, 208)
+
+[node name="Sprite" type="Sprite2D" parent="Objects/Decorations/CrystalB" unique_id=1851083886]
+texture = ExtResource("15_ruf8f")
+offset = Vector2(0, -15)
+
+[node name="Glow" type="PointLight2D" parent="Objects/Decorations/CrystalB" unique_id=480627416]
+position = Vector2(0, -14)
+color = Color(0.36, 0.92, 0.86, 1)
+texture = SubResource("GradientTexture2D_fvw0l")
+texture_scale = 0.75
+script = ExtResource("16_3qn14")
+
+[node name="CrystalC" type="Node2D" parent="Objects/Decorations" unique_id=655051380]
+position = Vector2(760, 208)
+
+[node name="Sprite" type="Sprite2D" parent="Objects/Decorations/CrystalC" unique_id=215646601]
+texture = ExtResource("15_ruf8f")
+offset = Vector2(0, -15)
+
+[node name="Glow" type="PointLight2D" parent="Objects/Decorations/CrystalC" unique_id=1108348820]
+position = Vector2(0, -14)
+color = Color(0.36, 0.92, 0.86, 1)
+texture = SubResource("GradientTexture2D_ty0iv")
+texture_scale = 0.75
+script = ExtResource("16_3qn14")
+
+[node name="CrystalD" type="Node2D" parent="Objects/Decorations" unique_id=882009637]
+position = Vector2(470, 272)
+
+[node name="Sprite" type="Sprite2D" parent="Objects/Decorations/CrystalD" unique_id=27796970]
+texture = ExtResource("15_ruf8f")
+offset = Vector2(0, -15)
+
+[node name="Glow" type="PointLight2D" parent="Objects/Decorations/CrystalD" unique_id=1631630928]
+position = Vector2(0, -14)
+color = Color(0.36, 0.92, 0.86, 1)
+texture = SubResource("GradientTexture2D_v6gf5")
+texture_scale = 0.75
+script = ExtResource("16_3qn14")
+
+[node name="CrystalE" type="Node2D" parent="Objects/Decorations" unique_id=860508768]
+position = Vector2(810, 208)
+
+[node name="Sprite" type="Sprite2D" parent="Objects/Decorations/CrystalE" unique_id=762169771]
+texture = ExtResource("15_ruf8f")
+offset = Vector2(0, -15)
+
+[node name="Glow" type="PointLight2D" parent="Objects/Decorations/CrystalE" unique_id=1022761307]
+position = Vector2(0, -14)
+color = Color(0.36, 0.92, 0.86, 1)
+texture = SubResource("GradientTexture2D_cendb")
+texture_scale = 0.75
+script = ExtResource("16_3qn14")
+
+[node name="CaveWanderer" type="CharacterBody2D" parent="Objects" unique_id=1650654402 instance=ExtResource("19_5f262")]
+position = Vector2(520, 272)
+collision_layer = 0
+collision_mask = 65
+floor_snap_length = 4.0
+script = ExtResource("20_gt7gs")
+display_name = "Hollow Wanderer"
+attacks = Array[Dictionary]([{
+"active": 0.18,
+"anim": "palm",
+"damage": 1.0,
+"fx": "wave",
+"knockback": Vector2(170, -60),
+"lunge": 60.0,
+"offset": Vector2(34, -26),
+"range": 46.0,
+"size": Vector2(46, 22),
+"windup": 0.5
+}, {
+"active": 0.16,
+"anim": "kick",
+"damage": 1.3,
+"knockback": Vector2(200, -140),
+"lunge": 150.0,
+"offset": Vector2(22, -22),
+"range": 30.0,
+"shake": 0.15,
+"size": Vector2(36, 34),
+"windup": 0.42
+}])
+
+[node name="CaveGolem" type="CharacterBody2D" parent="Objects" unique_id=130581873 instance=ExtResource("21_6bgq6")]
+position = Vector2(640, 208)
+collision_layer = 0
+collision_mask = 65
+floor_snap_length = 4.0
+script = ExtResource("20_gt7gs")
+display_name = "Пещерный голем"
+max_health = 90.0
+damage = 18.0
+move_speed = 32.0
+patrol_speed = 15.0
+poise = 0.8
+detect_range = 170.0
+attack_range = 40.0
+recovery_time = 0.9
+drops = {
+"mephirite": 1
+}
+attacks = Array[Dictionary]([{
+"active": 0.2,
+"anim": "slam",
+"damage": 1.0,
+"fx": "dust",
+"knockback": Vector2(220, -160),
+"lunge": 40.0,
+"offset": Vector2(26, -12),
+"range": 46.0,
+"sfx": "boss_slam",
+"shake": 0.45,
+"size": Vector2(64, 26),
+"windup": 0.75
+}])
+
+[node name="SeeOre" type="Area2D" parent="Objects" unique_id=1534813543]
+position = Vector2(224, 246)
+script = ExtResource("22_b6kku")
+lines = PackedStringArray()
+set_flags = PackedStringArray()
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objects/SeeOre" unique_id=1389268766]
+shape = SubResource("RectangleShape2D_0h7dx")
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1527561404]
+
+[node name="Default" type="Marker2D" parent="SpawnPoints" unique_id=487329205]
+position = Vector2(48, 272)
+metadata/face = 1.0
+
+[node name="RoomEntrances" type="Node2D" parent="." unique_id=730135241]
+
+[node name="from_fight" type="Marker2D" parent="RoomEntrances" unique_id=1957206763]
+position = Vector2(48, 272)
+metadata/face = 1.0
+
+[node name="from_alchemy" type="Marker2D" parent="RoomEntrances" unique_id=1968935083]
+position = Vector2(792, 208)
+metadata/face = -1.0
+
+[node name="RoomExits" type="Node2D" parent="." unique_id=1199748087]
+
+[node name="ToFight" type="Area2D" parent="RoomExits" unique_id=1002932682]
+position = Vector2(-8, 240)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("23_41fce")
+target_room = "res://scenes/levels/level_01/room_03_first_fight.tscn"
+target_entrance = &"from_cavern"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomExits/ToFight" unique_id=1809034876]
+shape = SubResource("RectangleShape2D_s8afa")
+
+[node name="ToAlchemy" type="Area2D" parent="RoomExits" unique_id=14445344]
+position = Vector2(840, 176)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("23_41fce")
+target_room = "res://scenes/levels/level_01/room_06_library.tscn"
+target_entrance = &"from_cavern"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomExits/ToAlchemy" unique_id=352364096]
+shape = SubResource("RectangleShape2D_w5qs3")
+
+[node name="CameraBounds" type="ReferenceRect" parent="." unique_id=1380091141]
+offset_right = 832.0
+offset_bottom = 320.0
+mouse_filter = 2
+border_color = Color(0.36, 0.92, 0.86, 1)
+
+[node name="Lighting" type="Node2D" parent="." unique_id=508308030]
+
+[node name="Ambient" type="CanvasModulate" parent="Lighting" unique_id=1454365762]
+color = Color(0.42, 0.52, 0.58, 1)
+
+[node name="PoolGlow" type="PointLight2D" parent="Lighting" unique_id=967493531]
+position = Vector2(390, 290)
+color = Color(0.36, 0.92, 0.86, 1)
+energy = 0.6
+texture = SubResource("GradientTexture2D_ofokm")
+texture_scale = 1.4
+
+[node name="LedgeGlow" type="PointLight2D" parent="Lighting" unique_id=885994549]
+position = Vector2(700, 190)
+color = Color(0.36, 0.92, 0.86, 1)
+energy = 0.7
+texture = SubResource("GradientTexture2D_qqvji")
+texture_scale = 1.6
+
+[node name="Torch" type="PointLight2D" parent="Lighting" unique_id=1921960278]
+position = Vector2(120, 220)
+color = Color(1, 0.66, 0.36, 1)
+energy = 0.8
+texture = SubResource("GradientTexture2D_u1c16")
+texture_scale = 0.9
+script = ExtResource("24_sjqwp")
+
+[node name="AtmosphericEffects" type="Node2D" parent="." unique_id=1904151347]
+
+[node name="AmbientSounds" type="Node2D" parent="AtmosphericEffects" unique_id=1483591076]
+script = ExtResource("25_pi5fq")
+sounds = PackedStringArray("drip", "drip", "distant_rumble")
+min_interval = 3.0
+max_interval = 8.0
+volume_db = -12.0
+
+[node name="Mist" type="Sprite2D" parent="AtmosphericEffects" unique_id=1200713563]
+modulate = Color(1, 1, 1, 0.22)
+position = Vector2(-40, 240)
+scale = Vector2(114, 1)
+texture = SubResource("GradientTexture2D_chtsu")
+centered = false
+script = ExtResource("26_hquxe")
+
+[node name="Drips" type="CPUParticles2D" parent="AtmosphericEffects" unique_id=731003113]
+position = Vector2(416, 50)
+amount = 10
+lifetime = 1.6
+preprocess = 1.6
+emission_shape = 3
+emission_rect_extents = Vector2(376, 2)
+direction = Vector2(0, 1)
+gravity = Vector2(0, 260)
+initial_velocity_max = 5.0
+color_ramp = SubResource("Gradient_m23y5")
+
+[node name="Motes" type="CPUParticles2D" parent="AtmosphericEffects" unique_id=232129353]
+material = SubResource("CanvasItemMaterial_vnixr")
+position = Vector2(516, 240)
+amount = 26
+lifetime = 6.0
+preprocess = 6.0
+emission_shape = 3
+emission_rect_extents = Vector2(316, 40)
+direction = Vector2(0.15, -1)
+spread = 35.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 3.0
+initial_velocity_max = 9.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_xe8rx")
+
+[node name="Foreground" type="Parallax2D" parent="." unique_id=1657787071]
+z_index = 10
+scroll_scale = Vector2(1.15, 1.15)
+repeat_times = 2
+
+[node name="GameCamera" type="Camera2D" parent="." unique_id=276179486]
+process_mode = 1
+script = ExtResource("27_shu1r")

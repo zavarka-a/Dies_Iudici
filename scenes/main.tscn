@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/core/main.gd" id="1_tefeu"]
-[ext_resource type="PackedScene" path="res://scenes/levels/level_01/room_01_moonlit_shore.tscn" id="2_o6xl0"]
+[ext_resource type="PackedScene" path="res://scenes/levels/level_01/room_01_shore.tscn" id="2_o6xl0"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3_tipki"]
 [ext_resource type="Shader" path="res://shaders/dithering/ordered_dithering.gdshader" id="4_85g3d"]
 [ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="5_choun"]

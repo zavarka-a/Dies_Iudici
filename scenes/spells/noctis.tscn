@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/spells/noctis_shell.gd" id="1_ko0fm"]
+[ext_resource type="Texture2D" path="res://assets/adapted/effects/aether_ring.png" id="2_47iy4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1627e"]
+atlas = ExtResource("2_47iy4")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_osrl1"]
+atlas = ExtResource("2_47iy4")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5x0ig"]
+atlas = ExtResource("2_47iy4")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s4nvf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1627e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_osrl1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5x0ig")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_j68ap"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ncown"]
+gradient = SubResource("Gradient_j68ap")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Noctis" type="Node2D" unique_id=229153084]
+script = ExtResource("1_ko0fm")
+
+[node name="Ring" type="AnimatedSprite2D" parent="." unique_id=1143573640]
+modulate = Color(0.75, 0.6, 1.1, 0.9)
+sprite_frames = SubResource("SpriteFrames_s4nvf")
+
+[node name="Light" type="PointLight2D" parent="." unique_id=887183720]
+color = Color(0.55, 0.45, 0.9, 1)
+energy = 0.9
+texture = SubResource("GradientTexture2D_ncown")
+texture_scale = 0.5

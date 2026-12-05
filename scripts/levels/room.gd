@@ -16,6 +16,11 @@ extends Node2D
 @export var ambient_color := Color(0.55, 0.62, 0.70)
 ## Неподвижный кадр вместо следования (маленькие сюжетные комнаты).
 @export var fixed_camera := false
+## Музыка и эмбиент комнаты (AudioManager).
+@export var music: StringName = &""
+@export var ambience: StringName = &""
+## Вход в комнату обновляет контрольную точку (маркер RoomEntrances/<имя>); пусто — нет.
+@export var checkpoint_entrance: StringName = &""
 
 @onready var camera_bounds: Control = $CameraBounds
 @onready var spawn_points: Node2D = $SpawnPoints

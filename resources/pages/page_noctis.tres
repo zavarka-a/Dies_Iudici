@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GrimoirePage" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/magic/grimoire_page.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"page_noctis"
+label = "Тёмный лист"
+cipher_id = &"atbash"
+key = 0
+cipher_title = "MLXGRH"
+cipher_formula = "MRTSG SLOWH GSV YOLD"
+answer = "NOCTIS"
+hint = "«Ночь — отражение дня. Начало стало концом, конец — началом.»"
+spell_id = &"noctis"
+glyph_icon = &"noctis"
+xp_reward = 90

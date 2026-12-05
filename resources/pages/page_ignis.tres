@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GrimoirePage" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/magic/grimoire_page.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"page_ignis"
+label = "Обгоревшая страница"
+cipher_id = &"caesar"
+key = 3
+cipher_title = "ILUHEDOO"
+cipher_formula = "IODPH REHBV WKH ZRUG"
+answer = "FIREBALL"
+hint = "«Каждый символ сделал три шага вперёд. Чтобы познать пламя, верни его назад.»"
+spell_id = &"fireball"
+glyph_icon = &"fireball"
+xp_reward = 60

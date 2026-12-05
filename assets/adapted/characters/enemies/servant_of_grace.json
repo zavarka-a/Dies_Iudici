@@ -1,0 +1,99 @@
+{
+ "source": "Слои героя (Gothic Hero, ansimuz, CC0), перекрашены; жезл нарисован кодом",
+ "cell": [
+  112,
+  96
+ ],
+ "feet": [
+  56,
+  92
+ ],
+ "anims": {
+  "idle": {
+   "frames": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fps": 6,
+   "loop": true
+  },
+  "walk": {
+   "frames": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "fps": 9,
+   "loop": true
+  },
+  "strike_windup": {
+   "frames": [
+    16,
+    17
+   ],
+   "fps": 4,
+   "loop": false
+  },
+  "strike": {
+   "frames": [
+    18,
+    19,
+    20,
+    21
+   ],
+   "fps": 12,
+   "loop": false
+  },
+  "heavy_windup": {
+   "frames": [
+    22,
+    23
+   ],
+   "fps": 4,
+   "loop": false
+  },
+  "heavy": {
+   "frames": [
+    24,
+    25,
+    26,
+    27
+   ],
+   "fps": 12,
+   "loop": false
+  },
+  "hurt": {
+   "frames": [
+    28,
+    29,
+    30
+   ],
+   "fps": 10,
+   "loop": false
+  },
+  "death": {
+   "frames": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+   ],
+   "fps": 10,
+   "loop": false
+  }
+ }
+}

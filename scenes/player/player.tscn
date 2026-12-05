@@ -1,32 +1,44 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_0owmy"]
-[ext_resource type="SpriteFrames" path="res://resources/characters/hero_side_frames.tres" id="2_qek5x"]
-[ext_resource type="Script" path="res://scripts/player/player_animation.gd" id="3_5gtgg"]
-[ext_resource type="Script" path="res://scripts/player/player_interaction.gd" id="4_h17s1"]
-[ext_resource type="Script" path="res://scripts/player/player_stats.gd" id="5_je7p5"]
-[ext_resource type="Script" path="res://scripts/player/player_state_machine.gd" id="6_fm80t"]
-[ext_resource type="Script" path="res://scripts/player/player_movement.gd" id="7_gx1jg"]
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_myrg7"]
+[ext_resource type="SpriteFrames" path="res://resources/characters/hero_cloak_traveler.tres" id="2_kvlxm"]
+[ext_resource type="SpriteFrames" path="res://resources/characters/hero_body_traveler.tres" id="3_uf5tr"]
+[ext_resource type="Script" path="res://scripts/player/player_animation.gd" id="4_lgqa7"]
+[ext_resource type="SpriteFrames" path="res://resources/characters/hero_runes.tres" id="5_8ydkj"]
+[ext_resource type="Texture2D" path="res://assets/adapted/ui/icons/novice_grimoire.png" id="6_3j4b4"]
+[ext_resource type="Script" path="res://scripts/player/player_interaction.gd" id="7_yj68g"]
+[ext_resource type="Script" path="res://scripts/player/player_stats.gd" id="8_ioxgp"]
+[ext_resource type="Script" path="res://scripts/player/player_state_machine.gd" id="9_cnsyf"]
+[ext_resource type="Script" path="res://scripts/player/player_movement.gd" id="10_007i1"]
+[ext_resource type="Script" path="res://scripts/player/parry_system.gd" id="11_6cv16"]
+[ext_resource type="Script" path="res://scripts/player/player_combat.gd" id="12_j4nxn"]
+[ext_resource type="Script" path="res://scripts/player/player_magic.gd" id="13_28m0y"]
+[ext_resource type="Script" path="res://scripts/player/character_appearance.gd" id="14_uniwh"]
+[ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="15_iqsei"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="16_tffgl"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ugbui"]
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_pk8ii"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5mf0n"]
 size = Vector2(10, 38)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fcs02"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4hvnv"]
 size = Vector2(52, 40)
 
-[sub_resource type="Gradient" id="Gradient_myrg7"]
+[sub_resource type="Gradient" id="Gradient_bbmj2"]
 offsets = PackedFloat32Array(0, 1, 0.45)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_kvlxm"]
-gradient = SubResource("Gradient_myrg7")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kxw46"]
+gradient = SubResource("Gradient_bbmj2")
 width = 256
 height = 256
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
-[sub_resource type="Animation" id="Animation_uf5tr"]
+[sub_resource type="Animation" id="Animation_8qxvo"]
 length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -41,67 +53,134 @@ tracks/0/keys = {
 "values": [Color(1, 0.35, 0.35, 1), Color(1, 1, 1, 1), Color(1, 0.35, 0.35, 1), Color(1, 1, 1, 1)]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_lgqa7"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5q8fn"]
 _data = {
-&"hurt_flash": SubResource("Animation_uf5tr")
+&"hurt_flash": SubResource("Animation_8qxvo")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=1316078587]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wva7c"]
+size = Vector2(34, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7obkq"]
+size = Vector2(10, 34)
+
+[node name="Player" type="CharacterBody2D" unique_id=229089164]
 collision_layer = 2
 collision_mask = 65
 floor_constant_speed = true
 floor_snap_length = 4.0
-script = ExtResource("1_0owmy")
+script = ExtResource("1_myrg7")
 
-[node name="VisualRoot" type="Node2D" parent="." unique_id=510146357]
+[node name="VisualRoot" type="Node2D" parent="." unique_id=1517042765]
+position = Vector2(0, -20)
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="VisualRoot" unique_id=878591166]
-sprite_frames = ExtResource("2_qek5x")
+[node name="Cloak" type="AnimatedSprite2D" parent="VisualRoot" unique_id=1285883574]
+position = Vector2(0, 20)
+sprite_frames = ExtResource("2_kvlxm")
 animation = &"idle"
 offset = Vector2(0, -44)
-script = ExtResource("3_5gtgg")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=15530883]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="VisualRoot" unique_id=1082674336]
+position = Vector2(0, 20)
+sprite_frames = ExtResource("3_uf5tr")
+animation = &"idle"
+offset = Vector2(0, -44)
+script = ExtResource("4_lgqa7")
+
+[node name="Runes" type="AnimatedSprite2D" parent="VisualRoot" unique_id=1246075204]
+visible = false
+material = SubResource("CanvasItemMaterial_pk8ii")
+position = Vector2(0, 20)
+sprite_frames = ExtResource("5_8ydkj")
+animation = &"idle"
+offset = Vector2(0, -44)
+
+[node name="WeaponPivot" type="Node2D" parent="VisualRoot" unique_id=2093434043]
+
+[node name="WeaponSprite" type="Sprite2D" parent="VisualRoot/WeaponPivot" unique_id=935705228]
+centered = false
+
+[node name="MagicEffects" type="Node2D" parent="VisualRoot" unique_id=1705622821]
+
+[node name="Grimoire" type="Sprite2D" parent="VisualRoot/MagicEffects" unique_id=945631264]
+visible = false
+texture = ExtResource("6_3j4b4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=560215962]
 position = Vector2(0, -19)
-shape = SubResource("RectangleShape2D_ugbui")
+shape = SubResource("RectangleShape2D_5mf0n")
 
-[node name="InteractionArea" type="Area2D" parent="." unique_id=1931217844]
-script = ExtResource("4_h17s1")
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1822709674]
+script = ExtResource("7_yj68g")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=93066806]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1994964188]
 position = Vector2(0, -20)
-shape = SubResource("RectangleShape2D_fcs02")
+shape = SubResource("RectangleShape2D_4hvnv")
 
-[node name="GroundCheck" type="RayCast2D" parent="." unique_id=1535009246]
+[node name="GroundCheck" type="RayCast2D" parent="." unique_id=17821243]
 position = Vector2(0, -2)
 target_position = Vector2(0, 8)
 collision_mask = 64
 
-[node name="Components" type="Node" parent="." unique_id=1841780561]
+[node name="Components" type="Node" parent="." unique_id=732073062]
 
-[node name="PlayerStats" type="Node" parent="Components" unique_id=269745461]
-script = ExtResource("5_je7p5")
+[node name="PlayerStats" type="Node" parent="Components" unique_id=1736973455]
+script = ExtResource("8_ioxgp")
 
-[node name="PlayerStateMachine" type="Node" parent="Components" unique_id=602069827]
-script = ExtResource("6_fm80t")
+[node name="PlayerStateMachine" type="Node" parent="Components" unique_id=238027098]
+script = ExtResource("9_cnsyf")
 
-[node name="PlayerMovement" type="Node" parent="Components" unique_id=10336342]
-script = ExtResource("7_gx1jg")
+[node name="PlayerMovement" type="Node" parent="Components" unique_id=726145270]
+script = ExtResource("10_007i1")
 
-[node name="Markers" type="Node2D" parent="." unique_id=333770917]
+[node name="ParrySystem" type="Node" parent="Components" unique_id=989038779]
+script = ExtResource("11_6cv16")
 
-[node name="SpellOrigin" type="Marker2D" parent="Markers" unique_id=2105033372]
+[node name="PlayerCombat" type="Node" parent="Components" unique_id=855736498]
+script = ExtResource("12_j4nxn")
+
+[node name="PlayerMagic" type="Node" parent="Components" unique_id=1369270862]
+script = ExtResource("13_28m0y")
+
+[node name="CharacterAppearance" type="Node" parent="Components" unique_id=1498408897]
+script = ExtResource("14_uniwh")
+
+[node name="Markers" type="Node2D" parent="." unique_id=1442837556]
+
+[node name="SpellOrigin" type="Marker2D" parent="Markers" unique_id=568595926]
 position = Vector2(14, -26)
 
-[node name="InteractionOrigin" type="Marker2D" parent="Markers" unique_id=609619939]
+[node name="InteractionOrigin" type="Marker2D" parent="Markers" unique_id=1137010436]
 position = Vector2(10, -18)
 
-[node name="HeroGlow" type="PointLight2D" parent="." unique_id=825831331]
+[node name="HeroGlow" type="PointLight2D" parent="." unique_id=1528454790]
 position = Vector2(0, -22)
 color = Color(1, 0.8, 0.6, 1)
 energy = 0.35
-texture = SubResource("GradientTexture2D_kvlxm")
+texture = SubResource("GradientTexture2D_kxw46")
 texture_scale = 0.45
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=790782979]
-libraries/ = SubResource("AnimationLibrary_lgqa7")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1429582731]
+libraries/ = SubResource("AnimationLibrary_5q8fn")
+
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=329047704]
+position = Vector2(20, -20)
+collision_layer = 0
+collision_mask = 8
+monitoring = false
+monitorable = false
+script = ExtResource("15_iqsei")
+knockback = Vector2(140, -50)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" unique_id=1748513126]
+shape = SubResource("RectangleShape2D_wva7c")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=344090474]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("16_tffgl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1122000729]
+position = Vector2(0, -18)
+shape = SubResource("RectangleShape2D_7obkq")

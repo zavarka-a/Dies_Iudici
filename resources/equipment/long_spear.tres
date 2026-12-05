@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"long_spear"
+display_name = "Копьё дозорного"
+slot = 0
+rarity = 1
+icon_id = &"long_spear"
+description = "Древко из чёрного ясеня с узким наконечником. Дозорные держали им тварей на расстоянии, не подпуская к себе."
+bonus_lines = PackedStringArray("Самый большой радиус атаки", "Колющие выпады держат врага на дистанции", "В прыжке — удар вниз")
+malus_lines = PackedStringArray("Узкая зона поражения", "Медленные удары")
+price = 260
+kind = 3
+base_damage = 15.0
+stamina_cost = 8.0
+attack_speed = 0.9
+recovery = 0.2
+combo_window = 0.35
+moveset = Array[Dictionary]([{"anim": "attack", "damage": 1.0, "size": Vector2(58, 12), "offset": Vector2(36, -22), "knockback": Vector2(130, -30), "lunge": 50.0, "arc": Vector2(0.0, 0.0), "thrust": 18.0, "trail": Color(0.9, 0.95, 1, 1), "radius": 34.0, "stamina": 1.0, "active": 0.1}, {"anim": "attack2", "damage": 1.05, "size": Vector2(60, 12), "offset": Vector2(37, -18), "knockback": Vector2(140, -30), "lunge": 60.0, "arc": Vector2(0.15, 0.15), "thrust": 20.0, "trail": Color(0.9, 0.95, 1, 1), "radius": 34.0, "stamina": 1.0, "active": 0.1}, {"anim": "attack3", "damage": 1.45, "size": Vector2(66, 24), "offset": Vector2(34, -14), "knockback": Vector2(220, -90), "lunge": 90.0, "arc": Vector2(-0.8, 0.5), "trail": Color(1, 0.9, 0.7, 1), "radius": 40.0, "stamina": 1.5, "active": 0.14}])
+air_step = {"anim": "air_attack", "damage": 1.2, "size": Vector2(20, 46), "offset": Vector2(6, -2), "knockback": Vector2(40, 120), "lunge": 0.0, "arc": Vector2(1.45, 1.45), "thrust": 12.0, "trail": Color(0.9, 0.95, 1, 1), "radius": 24.0, "stamina": 1.0, "active": 0.14}
+counter_step = {"anim": "attack3", "damage": 2.2, "size": Vector2(66, 16), "offset": Vector2(38, -18), "knockback": Vector2(240, -80), "lunge": 120.0, "arc": Vector2(0.0, 0.0), "thrust": 22.0, "trail": Color(1, 0.86, 0.35, 1), "radius": 40.0, "stamina": 0.5, "active": 0.12}
+sprite_path = "res://assets/adapted/weapons/long_spear.png"
+grip = Vector2(14, 0)
+swing_sfx = &"thrust_spear"
+hit_sfx = &"hit"
+poise_break = 1.0

@@ -1,0 +1,73 @@
+{
+ "source": "Burning Ghoul — Gothicvania Church, ansimuz (CC0); пламя перекрашено в эфир",
+ "cell": [
+  57,
+  60
+ ],
+ "feet": [
+  38,
+  59
+ ],
+ "anims": {
+  "idle": {
+   "frames": [
+    0,
+    1
+   ],
+   "fps": 4,
+   "loop": true
+  },
+  "walk": {
+   "frames": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "fps": 11,
+   "loop": true
+  },
+  "lunge_windup": {
+   "frames": [
+    10,
+    11
+   ],
+   "fps": 5,
+   "loop": false
+  },
+  "lunge": {
+   "frames": [
+    12,
+    13,
+    14
+   ],
+   "fps": 12,
+   "loop": false
+  },
+  "hurt": {
+   "frames": [
+    15,
+    16
+   ],
+   "fps": 10,
+   "loop": false
+  },
+  "death": {
+   "frames": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ],
+   "fps": 10,
+   "loop": false
+  }
+ }
+}

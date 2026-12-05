@@ -1,0 +1,339 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/custos.gd" id="1_76mlk"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/boss_fireball.tscn" id="2_r4jc8"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/boss_fireball_blue.tscn" id="3_hn37f"]
+[ext_resource type="PackedScene" path="res://scenes/bosses/blue_pillar.tscn" id="4_iyykw"]
+[ext_resource type="Texture2D" path="res://assets/adapted/characters/bosses/custos.png" id="5_mwbre"]
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="6_xs72x"]
+[ext_resource type="Script" path="res://scripts/combat/hurtbox.gd" id="7_4xpb5"]
+[ext_resource type="Script" path="res://scripts/combat/hitbox.gd" id="8_dgmyt"]
+[ext_resource type="Script" path="res://scripts/bosses/boss_phase_controller.gd" id="9_udxh8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odvmn"]
+atlas = ExtResource("5_mwbre")
+region = Rect2(1152, 0, 192, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_diwcy"]
+atlas = ExtResource("5_mwbre")
+region = Rect2(1344, 0, 192, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8yxo"]
+atlas = ExtResource("5_mwbre")
+region = Rect2(1536, 0, 192, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ayb2q"]
+atlas = ExtResource("5_mwbre")
+region = Rect2(1728, 0, 192, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vk0cc"]
+atlas = ExtResource("5_mwbre")
+region = Rect2(1920, 0, 192, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdemj"]
+atlas = ExtResource("5_mwbre")
+region = Rect2(2112, 0, 192, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q448r"]
+atlas = ExtResource("5_mwbre")
+region = Rect2(2304, 0, 192, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4hes4"]
+atlas = ExtResource("5_mwbre")
+region = Rect2(2496, 0, 192, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l508m"]
+atlas = ExtResource("5_mwbre")
+region = Rect2(2688, 0, 192, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3abwl"]
+atlas = ExtResource("5_mwbre")
+region = Rect2(0, 0, 192, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5eqe"]
+atlas = ExtResource("5_mwbre")
+region = Rect2(192, 0, 192, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g82yg"]
+atlas = ExtResource("5_mwbre")
+region = Rect2(384, 0, 192, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5h03r"]
+atlas = ExtResource("5_mwbre")
+region = Rect2(576, 0, 192, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r4r4k"]
+atlas = ExtResource("5_mwbre")
+region = Rect2(768, 0, 192, 176)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dlee4"]
+atlas = ExtResource("5_mwbre")
+region = Rect2(960, 0, 192, 176)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qlnvc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_odvmn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_diwcy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g8yxo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ayb2q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vk0cc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdemj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q448r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4hes4")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l508m")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3abwl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5eqe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g82yg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5h03r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r4r4k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dlee4")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_liwy7"]
+size = Vector2(40, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tqdp4"]
+size = Vector2(56, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0ujji"]
+size = Vector2(84, 44)
+
+[sub_resource type="Gradient" id="Gradient_bt8u3"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_67arw"]
+gradient = SubResource("Gradient_bt8u3")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_npqiy"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_la14m"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nqmap"]
+gradient = SubResource("Gradient_la14m")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_oi5ir"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_rh2jl"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_0dg5q"]
+gradient = SubResource("Gradient_rh2jl")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_5mkm8"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_6xgie"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_e0ri7"]
+gradient = SubResource("Gradient_6xgie")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_oe0w0"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1gm60"]
+gradient = SubResource("Gradient_oe0w0")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_8xyjl"]
+colors = PackedColorArray(0.7, 0.85, 1, 0.85, 0.15, 0.3, 1, 0)
+
+[node name="Custos" type="CharacterBody2D" unique_id=945342472]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_76mlk")
+fireball_scene = ExtResource("2_r4jc8")
+fireball_blue_scene = ExtResource("3_hn37f")
+pillar_scene = ExtResource("4_iyykw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1903194145]
+sprite_frames = SubResource("SpriteFrames_qlnvc")
+animation = &"idle"
+offset = Vector2(0, -84)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=94628984]
+position = Vector2(0, -40)
+shape = SubResource("RectangleShape2D_liwy7")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1706103240]
+script = ExtResource("6_xs72x")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=2013316264]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("7_4xpb5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=821301601]
+position = Vector2(0, -52)
+shape = SubResource("RectangleShape2D_tqdp4")
+
+[node name="SlamHitbox" type="Area2D" parent="." unique_id=323550856]
+position = Vector2(48, -22)
+collision_layer = 0
+collision_mask = 16
+monitoring = false
+monitorable = false
+script = ExtResource("8_dgmyt")
+knockback = Vector2(230, -130)
+parryable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SlamHitbox" unique_id=502676275]
+shape = SubResource("RectangleShape2D_0ujji")
+
+[node name="AetherGlow" type="PointLight2D" parent="." unique_id=1640453658]
+position = Vector2(0, -70)
+color = Color(0.36, 0.92, 0.86, 1)
+energy = 0.0
+texture = SubResource("GradientTexture2D_67arw")
+texture_scale = 1.4
+
+[node name="GroundMark" type="Sprite2D" parent="." unique_id=781934458]
+modulate = Color(0.5, 1, 0.9, 0.9)
+material = SubResource("CanvasItemMaterial_npqiy")
+position = Vector2(50, -2)
+scale = Vector2(0.4296875, 0.0546875)
+texture = SubResource("GradientTexture2D_nqmap")
+
+[node name="Motes" type="CPUParticles2D" parent="." unique_id=1654584936]
+position = Vector2(0, -60)
+amount = 24
+lifetime = 1.6
+emission_shape = 3
+emission_rect_extents = Vector2(40, 50)
+direction = Vector2(0, -1)
+spread = 30.0
+gravity = Vector2(0, -12)
+initial_velocity_min = 4.0
+initial_velocity_max = 12.0
+scale_amount_max = 2.0
+color = Color(0.5, 1, 0.9, 0.7)
+
+[node name="HeadGlow" type="Sprite2D" parent="." unique_id=105662281]
+modulate = Color(1, 0.82, 0.3, 0)
+material = SubResource("CanvasItemMaterial_oi5ir")
+position = Vector2(-19, -85)
+scale = Vector2(0.21875, 0.1875)
+texture = SubResource("GradientTexture2D_0dg5q")
+
+[node name="MouthGlow" type="Sprite2D" parent="." unique_id=1784362583]
+modulate = Color(1.6, 0.85, 0.35, 0)
+material = SubResource("CanvasItemMaterial_5mkm8")
+position = Vector2(-24, -80)
+scale = Vector2(0.15625, 0.1328125)
+texture = SubResource("GradientTexture2D_e0ri7")
+
+[node name="MouthLight" type="PointLight2D" parent="." unique_id=130992662]
+position = Vector2(-24, -80)
+color = Color(1, 0.55, 0.2, 1)
+energy = 0.0
+texture = SubResource("GradientTexture2D_1gm60")
+texture_scale = 0.8
+
+[node name="MouthSuck" type="CPUParticles2D" parent="." unique_id=199173321]
+position = Vector2(-24, -80)
+emitting = false
+amount = 30
+lifetime = 0.5
+emission_shape = 1
+emission_sphere_radius = 30.0
+gravity = Vector2(0, 0)
+radial_accel_min = -160.0
+radial_accel_max = -110.0
+scale_amount_max = 2.0
+color = Color(1, 0.6, 0.25, 1)
+
+[node name="BlueAura" type="CPUParticles2D" parent="." unique_id=2117165686]
+position = Vector2(0, -50)
+emitting = false
+amount = 40
+lifetime = 1.1
+emission_shape = 3
+emission_rect_extents = Vector2(34, 46)
+direction = Vector2(0, -1)
+spread = 15.0
+gravity = Vector2(0, -60)
+initial_velocity_min = 10.0
+initial_velocity_max = 30.0
+scale_amount_min = 1.5
+scale_amount_max = 3.0
+color_ramp = SubResource("Gradient_8xyjl")
+
+[node name="BossPhaseController" type="Node" parent="." unique_id=432392536]
+script = ExtResource("9_udxh8")

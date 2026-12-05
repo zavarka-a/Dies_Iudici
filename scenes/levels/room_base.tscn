@@ -4,14 +4,14 @@
 [ext_resource type="TileSet" path="res://resources/tilesets/dungeon_tileset.tres" id="2_pebtr"]
 [ext_resource type="Script" path="res://scripts/core/game_camera.gd" id="3_207en"]
 
-[node name="RoomBase" type="Node2D" unique_id=153543836]
+[node name="RoomBase" type="Node2D" unique_id=2084123026]
 script = ExtResource("1_qhms4")
 room_id = &"room_base"
 display_name = "Шаблон комнаты"
 
-[node name="ParallaxBackground" type="Node2D" parent="." unique_id=738358030]
+[node name="ParallaxBackground" type="Node2D" parent="." unique_id=2080319134]
 
-[node name="Backdrop" type="ColorRect" parent="ParallaxBackground" unique_id=2073590088]
+[node name="Backdrop" type="ColorRect" parent="ParallaxBackground" unique_id=2142876327]
 offset_left = -64.0
 offset_top = -64.0
 offset_right = 496.0
@@ -19,72 +19,72 @@ offset_bottom = 304.0
 mouse_filter = 2
 color = Color(0.027, 0.031, 0.043, 1)
 
-[node name="FarLayer" type="Parallax2D" parent="ParallaxBackground" unique_id=1963444123]
+[node name="FarLayer" type="Parallax2D" parent="ParallaxBackground" unique_id=1606102455]
 scroll_scale = Vector2(0.15, 0.15)
 repeat_times = 2
 
-[node name="MidLayer" type="Parallax2D" parent="ParallaxBackground" unique_id=746948913]
+[node name="MidLayer" type="Parallax2D" parent="ParallaxBackground" unique_id=189269142]
 scroll_scale = Vector2(0.35, 0.35)
 repeat_times = 2
 
-[node name="NearLayer" type="Parallax2D" parent="ParallaxBackground" unique_id=1687593368]
+[node name="NearLayer" type="Parallax2D" parent="ParallaxBackground" unique_id=1144863179]
 scroll_scale = Vector2(0.6, 0.6)
 repeat_times = 2
 
-[node name="BackgroundTileMap" type="TileMapLayer" parent="." unique_id=2063442717]
+[node name="BackgroundTileMap" type="TileMapLayer" parent="." unique_id=1322548423]
 modulate = Color(0.55, 0.55, 0.6, 1)
 tile_set = ExtResource("2_pebtr")
 collision_enabled = false
 
-[node name="BackgroundProps" type="Node2D" parent="." unique_id=1811137877]
+[node name="BackgroundProps" type="Node2D" parent="." unique_id=1253011511]
 
-[node name="TerrainTileMap" type="TileMapLayer" parent="." unique_id=36672622]
+[node name="TerrainTileMap" type="TileMapLayer" parent="." unique_id=1276858171]
 tile_map_data = PackedByteArray("AAAAAAwAAAAAAAAAAAABAAwAAAABAAAAAAACAAwAAAACAAAAAAADAAwAAAADAAAAAAAEAAwAAAAEAAAAAAAFAAwAAAAFAAAAAAAGAAwAAAAGAAAAAAAHAAwAAAAHAAAAAAAIAAwAAAAAAAAAAAAJAAwAAAABAAAAAAAKAAwAAAACAAAAAAALAAwAAAADAAAAAAAMAAwAAAAEAAAAAAANAAwAAAAFAAAAAAAOAAwAAAAGAAAAAAAPAAwAAAAHAAAAAAAQAAwAAAAAAAAAAAARAAwAAAABAAAAAAASAAwAAAACAAAAAAATAAwAAAADAAAAAAAUAAwAAAAEAAAAAAAVAAwAAAAFAAAAAAAWAAwAAAAGAAAAAAAXAAwAAAAHAAAAAAAYAAwAAAAAAAAAAAAZAAwAAAABAAAAAAAaAAwAAAACAAAAAAAAAA0AAAAAAAEAAAABAA0AAAABAAEAAAACAA0AAAACAAEAAAADAA0AAAADAAEAAAAEAA0AAAAEAAEAAAAFAA0AAAAFAAEAAAAGAA0AAAAGAAEAAAAHAA0AAAAHAAEAAAAIAA0AAAAAAAEAAAAJAA0AAAABAAEAAAAKAA0AAAACAAEAAAALAA0AAAADAAEAAAAMAA0AAAAEAAEAAAANAA0AAAAFAAEAAAAOAA0AAAAGAAEAAAAPAA0AAAAHAAEAAAAQAA0AAAAAAAEAAAARAA0AAAABAAEAAAASAA0AAAACAAEAAAATAA0AAAADAAEAAAAUAA0AAAAEAAEAAAAVAA0AAAAFAAEAAAAWAA0AAAAGAAEAAAAXAA0AAAAHAAEAAAAYAA0AAAAAAAEAAAAZAA0AAAABAAEAAAAaAA0AAAACAAEAAAAAAA4AAAAAAAIAAAABAA4AAAABAAIAAAACAA4AAAACAAIAAAADAA4AAAADAAIAAAAEAA4AAAAEAAIAAAAFAA4AAAAFAAIAAAAGAA4AAAAGAAIAAAAHAA4AAAAHAAIAAAAIAA4AAAAAAAIAAAAJAA4AAAABAAIAAAAKAA4AAAACAAIAAAALAA4AAAADAAIAAAAMAA4AAAAEAAIAAAANAA4AAAAFAAIAAAAOAA4AAAAGAAIAAAAPAA4AAAAHAAIAAAAQAA4AAAAAAAIAAAARAA4AAAABAAIAAAASAA4AAAACAAIAAAATAA4AAAADAAIAAAAUAA4AAAAEAAIAAAAVAA4AAAAFAAIAAAAWAA4AAAAGAAIAAAAXAA4AAAAHAAIAAAAYAA4AAAAAAAIAAAAZAA4AAAABAAIAAAAaAA4AAAACAAIAAAA=")
 tile_set = ExtResource("2_pebtr")
 
-[node name="OneWayPlatforms" type="TileMapLayer" parent="." unique_id=1502654719]
+[node name="OneWayPlatforms" type="TileMapLayer" parent="." unique_id=826240358]
 tile_set = ExtResource("2_pebtr")
 
-[node name="Objects" type="Node2D" parent="." unique_id=1580395657]
+[node name="Objects" type="Node2D" parent="." unique_id=1871975662]
 
-[node name="Interactables" type="Node2D" parent="Objects" unique_id=1658341669]
+[node name="Interactables" type="Node2D" parent="Objects" unique_id=1141917510]
 
-[node name="ResourceLocations" type="Node2D" parent="Objects" unique_id=992615488]
+[node name="ResourceLocations" type="Node2D" parent="Objects" unique_id=1661014920]
 
-[node name="Decorations" type="Node2D" parent="Objects" unique_id=254456954]
+[node name="Decorations" type="Node2D" parent="Objects" unique_id=1094093170]
 
-[node name="SpawnPoints" type="Node2D" parent="." unique_id=1595036522]
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1793877407]
 
-[node name="Default" type="Marker2D" parent="SpawnPoints" unique_id=2007015164]
+[node name="Default" type="Marker2D" parent="SpawnPoints" unique_id=256021349]
 position = Vector2(64, 192)
 metadata/face = 1.0
 
-[node name="RoomEntrances" type="Node2D" parent="." unique_id=1018560948]
+[node name="RoomEntrances" type="Node2D" parent="." unique_id=63657137]
 
-[node name="Start" type="Marker2D" parent="RoomEntrances" unique_id=645364063]
+[node name="Start" type="Marker2D" parent="RoomEntrances" unique_id=132565153]
 position = Vector2(64, 192)
 metadata/face = 1.0
 
-[node name="RoomExits" type="Node2D" parent="." unique_id=1683543147]
+[node name="RoomExits" type="Node2D" parent="." unique_id=2084044473]
 
-[node name="CameraBounds" type="ReferenceRect" parent="." unique_id=422675135]
+[node name="CameraBounds" type="ReferenceRect" parent="." unique_id=2111763731]
 offset_right = 432.0
 offset_bottom = 240.0
 mouse_filter = 2
 border_color = Color(0.36, 0.92, 0.86, 1)
 
-[node name="Lighting" type="Node2D" parent="." unique_id=1240867345]
+[node name="Lighting" type="Node2D" parent="." unique_id=621377936]
 
-[node name="Ambient" type="CanvasModulate" parent="Lighting" unique_id=1672251451]
+[node name="Ambient" type="CanvasModulate" parent="Lighting" unique_id=436105604]
 color = Color(0.55, 0.62, 0.7, 1)
 
-[node name="AtmosphericEffects" type="Node2D" parent="." unique_id=1484658967]
+[node name="AtmosphericEffects" type="Node2D" parent="." unique_id=1945516924]
 
-[node name="Foreground" type="Parallax2D" parent="." unique_id=949410659]
+[node name="Foreground" type="Parallax2D" parent="." unique_id=359242488]
 z_index = 10
 scroll_scale = Vector2(1.15, 1.15)
 repeat_times = 2
 
-[node name="GameCamera" type="Camera2D" parent="." unique_id=799645943]
+[node name="GameCamera" type="Camera2D" parent="." unique_id=258027777]
 process_mode = 1
 script = ExtResource("3_207en")

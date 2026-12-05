@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/alchemy/spell_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"imago"
+display_name = "Imago — Ложный образ"
+description = "Эфирная копия героя в текущей экипировке. Шесть секунд стоит на месте: отвлекает часть противников и держит магические плиты. Не бьёт и не подбирает предметы."
+kind = 5
+aether_cost = 30.0
+cooldown = 10.0
+damage = 0.0
+duration = 6.0
+color = Color(0.6, 0.75, 1, 1)
+icon_id = &"imago"
+scene_path = "res://scenes/spells/imago_decoy.tscn"

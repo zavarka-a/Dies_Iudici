@@ -30,6 +30,12 @@ var skip_start_level := false
 
 var current_level: Node
 var world_scale := 1
+## Совместимость: окно диалога этапа 03 убрано (монолог — субтитры Dialogue).
+var dialogue_box: Control = null
+## Идёт бой с боссом (автосохранение и ручное сохранение откладываются).
+var boss_active := false
+## Кинорежим (полосы, титулы) — этап 04.
+var cinematic: CanvasLayer
 
 
 func _enter_tree() -> void:
@@ -42,12 +48,54 @@ func _ready() -> void:
 	GameState.state_changed.connect(_on_state_changed)
 	_on_state_changed(GameState.current, GameState.current)
 	_fit_world()
+	_setup_ui()
+	GameEvents.boss_started.connect(func(_b: Node, _t: String) -> void: boss_active = true)
+	GameEvents.boss_ended.connect(func() -> void: boss_active = false)
+	if Progress.started_msec == 0:
+		Progress.reset()
+	if not SaveSystem.pending_load.is_empty():
+		var d := SaveSystem.pending_load
+		SaveSystem.pending_load = {}
+		Progress.from_dict(d)
+		var path: String = Progress.save_room if Progress.save_room != "" else RoomManager.FIRST_ROOM
+		room_manager.enter_room_node((load(path) as PackedScene).instantiate(), &"")
+		var pl: PlayerController = get_player()
+		if pl and Progress.save_pos != Vector2.ZERO:
+			pl.revive_at(Progress.save_pos, 1.0)
+		return
 	if start_level and not skip_start_level:
 		var lvl := start_level.instantiate()
 		if lvl is Room:
 			room_manager.enter_room_node(lvl, &"")
 		else:
 			add_level(lvl)
+		if not Progress.is_done("intro"):
+			_play_intro.call_deferred()
+
+
+## Вступление уровня (CutsceneManager): иллюстрированные слайды, затем — в игру.
+func _play_intro() -> void:
+	var intro := CanvasLayer.new()
+	intro.set_script(load("res://scripts/ui/intro_cutscene.gd"))
+	add_child(intro)
+	await intro.finished
+	Progress.mark_done("intro")
+
+
+## Окна: кинорежим, инвентарь, гримуар, пауза, поражение, финальный титр (GameUILayer).
+func _setup_ui() -> void:
+	cinematic = CanvasLayer.new()
+	cinematic.set_script(load("res://scripts/ui/cinematic.gd"))
+	cinematic.name = "Cinematic"
+	add_child(cinematic)
+	# этап 05: инвентарь (B), гримуар (G), пауза с архивом и настройками (Esc)
+	for n in ["inventory_ui", "grimoire_ui", "pause_menu", "shop_ui", "archive_ui", "settings_ui", "book_reader_ui"]:
+		var c := Control.new()
+		c.set_script(load("res://scripts/ui/%s.gd" % n))
+		c.name = n.to_pascal_case()
+		menu_container.add_child(c)
+	for n in ["defeat_screen", "end_screen"]:
+		menu_container.add_child(load("res://scenes/ui/%s.tscn" % n).instantiate())
 
 
 func load_level(scene: PackedScene) -> Node:

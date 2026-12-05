@@ -115,7 +115,7 @@ func _build_tileset() -> TileSet:
 	ts.set_physics_layer_collision_layer(1, 1 << 6)
 	ts.set_physics_layer_collision_mask(1, 0)
 	var full := PackedVector2Array([Vector2(-8, -8), Vector2(8, -8), Vector2(8, 8), Vector2(-8, 8)])
-	var plank := PackedVector2Array([Vector2(-8, -8), Vector2(8, -8), Vector2(8, -3), Vector2(-8, -3)])
+	var plank := PackedVector2Array([Vector2(-8, -8), Vector2(8, -8), Vector2(8, 0), Vector2(-8, 0)])  # верхняя половина тайла — как видимая доска
 	for i in TERRAIN_FILES.size():
 		var path: String = ENV + TERRAIN_FILES[i]
 		var src := TileSetAtlasSource.new()
@@ -134,6 +134,7 @@ func _build_tileset() -> TileSet:
 					td.add_collision_polygon(1)
 					td.set_collision_polygon_points(1, 0, plank)
 					td.set_collision_polygon_one_way(1, 0, true)
+					td.set_collision_polygon_one_way_margin(1, 0, 8.0)
 				else:
 					td.add_collision_polygon(0)
 					td.set_collision_polygon_points(0, 0, full)

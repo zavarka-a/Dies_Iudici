@@ -1,0 +1,112 @@
+{
+ "source": "Wizard — Gothicvania Church, ansimuz (CC0); бело-золотые ризы, ×2: Апостол Люций",
+ "cell": [
+  162,
+  132
+ ],
+ "feet": [
+  82,
+  131
+ ],
+ "anims": {
+  "idle": {
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 7,
+   "loop": true
+  },
+  "walk": {
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 11,
+   "loop": true
+  },
+  "cast": {
+   "frames": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "fps": 12,
+   "loop": false
+  },
+  "raise": {
+   "frames": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "fps": 10,
+   "loop": false
+  },
+  "strike": {
+   "frames": [
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "fps": 16,
+   "loop": false
+  },
+  "hurt": {
+   "frames": [
+    15,
+    16
+   ],
+   "fps": 8,
+   "loop": false
+  },
+  "read": {
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 3,
+   "loop": true
+  },
+  "look": {
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 4,
+   "loop": true
+  },
+  "kneel": {
+   "frames": [
+    0
+   ],
+   "fps": 2,
+   "loop": true
+  }
+ }
+}

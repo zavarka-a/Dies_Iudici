@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GrimoireData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/grimoire_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"reflected_light_grimoire"
+display_name = "Гримуар отражённого света"
+slot = 2
+rarity = 2
+icon_id = &"reflected_light_grimoire"
+description = "Белый переплёт с золотым кругом. Страницы чуть светятся, если поднести их к окну. Держит три заклинания и читает письмо с ключом-словом."
+bonus_lines = PackedStringArray("Три активных слота заклинаний", "Читает шифр Виженера (ключ-слово)", "Все шифры гримуара новичка")
+malus_lines = PackedStringArray()
+spell_slots = 3
+ciphers = PackedStringArray("caesar", "atbash", "reverse", "vigenere")
+aether_cost_mult = 1.0

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AccessoryData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/accessory_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"breath_amulet"
+display_name = "Амулет неугасимого дыхания"
+slot = 3
+rarity = 1
+icon_id = &"breath_amulet"
+description = "Внутри потрескавшегося камня заключено дыхание существа, которое никогда не знало усталости."
+modifiers = {"max_stamina_pct": 0.25, "stamina_regen_pct": 0.15}
+bonus_lines = PackedStringArray("+25% максимальной выносливости", "+15% восстановления выносливости")
+price = 220

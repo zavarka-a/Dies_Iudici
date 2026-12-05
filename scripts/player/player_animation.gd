@@ -10,6 +10,9 @@ signal action_finished(anim: StringName)
 ## Кадр, на котором шлётся событие. Подстраивается вместе с графикой.
 const EVENTS := {
 	&"attack": {3: &"attack_hit"},
+	&"attack2": {3: &"attack_hit"},
+	&"attack3": {3: &"attack_hit"},
+	&"air_attack": {2: &"attack_hit"},
 	&"cast": {2: &"cast_release"},
 	&"interact": {1: &"interact_contact"},
 	&"dodge": {3: &"dodge_end"},

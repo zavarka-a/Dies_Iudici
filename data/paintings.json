@@ -1,0 +1,491 @@
+{
+ "intro_1": {
+  "layers": [
+   {
+    "file": "res://assets/adapted/paintings/intro_1_back.png",
+    "speed": 0.2
+   },
+   {
+    "file": "res://assets/adapted/paintings/intro_1_village.png",
+    "speed": 0.45
+   },
+   {
+    "file": "res://assets/adapted/paintings/intro_1_front.png",
+    "speed": 0.8
+   },
+   {
+    "file": "res://assets/adapted/paintings/intro_1_hero.png",
+    "speed": 0.8,
+    "sway": true
+   }
+  ],
+  "glows": [
+   [
+    306,
+    136
+   ],
+   [
+    236,
+    194
+   ],
+   [
+    243,
+    194
+   ],
+   [
+    257,
+    194
+   ],
+   [
+    263,
+    194
+   ],
+   [
+    279,
+    193
+   ],
+   [
+    287,
+    193
+   ],
+   [
+    324,
+    194
+   ],
+   [
+    331,
+    194
+   ],
+   [
+    345,
+    194
+   ],
+   [
+    351,
+    194
+   ],
+   [
+    367,
+    193
+   ],
+   [
+    376,
+    193
+   ],
+   [
+    391,
+    195
+   ],
+   [
+    396,
+    195
+   ]
+  ],
+  "smoke": [
+   [
+    245,
+    172
+   ],
+   [
+    288,
+    169
+   ],
+   [
+    353,
+    175
+   ],
+   [
+    378,
+    169
+   ],
+   [
+    398,
+    176
+   ]
+  ],
+  "cloak": [
+   120,
+   236
+  ],
+  "dur": 6.5,
+  "zoom": [
+   1,
+   1.12
+  ],
+  "pan": [
+   0,
+   -10
+  ],
+  "focus": [
+   300,
+   150
+  ],
+  "clouds": true
+ },
+ "intro_2": {
+  "layers": [
+   {
+    "file": "res://assets/adapted/paintings/intro_2_room.png",
+    "speed": 0.3
+   },
+   {
+    "file": "res://assets/adapted/paintings/intro_2_figures.png",
+    "speed": 0.5
+   }
+  ],
+  "glows": [],
+  "flicker": [
+   [
+    128,
+    150
+   ]
+  ],
+  "dur": 9.5,
+  "zoom": [
+   1.06,
+   1
+  ],
+  "pan": [
+   6,
+   0
+  ],
+  "lines": [
+   [
+    "Сестра",
+    "А когда чума закончится, мы сможем просто жить, да?"
+   ],
+   [
+    "Брат",
+    "Думаю, да."
+   ],
+   [
+    "Сестра",
+    "Тогда пойдём в лес. Только без охоты."
+   ],
+   [
+    "Брат",
+    "Хорошо."
+   ],
+   [
+    "Сестра",
+    "Обещаешь?"
+   ],
+   [
+    "Брат",
+    "Обещаю."
+   ]
+  ]
+ },
+ "intro_3": {
+  "layers": [
+   {
+    "file": "res://assets/adapted/paintings/intro_3_back.png",
+    "speed": 0.3
+   },
+   {
+    "file": "res://assets/adapted/paintings/intro_3_stalls.png",
+    "speed": 0.55
+   },
+   {
+    "file": "res://assets/adapted/paintings/intro_3_cloth.png",
+    "speed": 0.55,
+    "sway": true
+   },
+   {
+    "file": "res://assets/adapted/paintings/intro_3_trees.png",
+    "speed": 0.8,
+    "sway": true
+   }
+  ],
+  "glows": [],
+  "cloth": [
+   [
+    90,
+    168
+   ],
+   [
+    230,
+    168
+   ],
+   [
+    370,
+    168
+   ]
+  ],
+  "walkers": [
+   {
+    "tex": "res://assets/adapted/paintings/intro_3_person0.png",
+    "y": 238,
+    "x0": 120,
+    "x1": 190,
+    "t": 3
+   },
+   {
+    "tex": "res://assets/adapted/paintings/intro_3_person1.png",
+    "y": 240,
+    "x0": 260,
+    "x1": 330,
+    "t": 3
+   },
+   {
+    "tex": "res://assets/adapted/paintings/intro_3_person2.png",
+    "y": 236,
+    "x0": 380,
+    "x1": 430,
+    "t": 2.2,
+    "child": true
+   },
+   {
+    "tex": "res://assets/adapted/paintings/intro_3_person3.png",
+    "y": 242,
+    "x0": 30,
+    "x1": 100,
+    "t": 3
+   }
+  ],
+  "birds": true,
+  "dur": 7,
+  "zoom": [
+   1,
+   1
+  ],
+  "pan": [
+   -40,
+   0
+  ]
+ },
+ "intro_4": {
+  "layers": [
+   {
+    "file": "res://assets/adapted/paintings/intro_4_back.png",
+    "speed": 0.25
+   },
+   {
+    "file": "res://assets/adapted/paintings/intro_4_lucius.png",
+    "speed": 0.45,
+    "sway": true
+   },
+   {
+    "file": "res://assets/adapted/paintings/intro_4_crowd.png",
+    "speed": 0.9
+   }
+  ],
+  "glows": [
+   [
+    240,
+    118
+   ]
+  ],
+  "flicker": [
+   [
+    240,
+    118
+   ],
+   [
+    122,
+    186
+   ],
+   [
+    172,
+    186
+   ],
+   [
+    312,
+    186
+   ],
+   [
+    362,
+    186
+   ]
+  ],
+  "dur": 5.5,
+  "zoom": [
+   1,
+   1.06
+  ],
+  "pan": [
+   0,
+   -6
+  ],
+  "focus": [
+   240,
+   120
+  ]
+ },
+ "intro_5": {
+  "layers": [
+   {
+    "file": "res://assets/adapted/paintings/intro_5_back.png",
+    "speed": 0.3
+   },
+   {
+    "file": "res://assets/adapted/paintings/intro_5_hero.png",
+    "speed": 0.7,
+    "sway": true
+   }
+  ],
+  "glows": [
+   [
+    160,
+    156
+   ],
+   [
+    172,
+    156
+   ],
+   [
+    199,
+    159
+   ],
+   [
+    209,
+    159
+   ],
+   [
+    280,
+    157
+   ],
+   [
+    292,
+    157
+   ],
+   [
+    318,
+    159
+   ],
+   [
+    327,
+    159
+   ]
+  ],
+  "dur": 5.5,
+  "zoom": [
+   1,
+   1.08
+  ],
+  "pan": [
+   0,
+   0
+  ],
+  "cold_blink": true,
+  "focus": [
+   240,
+   160
+  ],
+  "window_off": [
+   199,
+   159
+  ]
+ },
+ "end_1": {
+  "layers": [
+   {
+    "file": "res://assets/adapted/paintings/end_1_back.png",
+    "speed": 0.3
+   }
+  ],
+  "glows": [],
+  "dur": 6,
+  "zoom": [
+   1,
+   1.05
+  ],
+  "pan": [
+   -20,
+   0
+  ],
+  "water": [
+   190,
+   228,
+   100,
+   8
+  ]
+ },
+ "end_2": {
+  "layers": [
+   {
+    "file": "res://assets/adapted/paintings/end_2_back.png",
+    "speed": 0.3
+   },
+   {
+    "file": "res://assets/adapted/paintings/end_2_people.png",
+    "speed": 0.5
+   }
+  ],
+  "glows": [
+   [
+    345,
+    210
+   ]
+  ],
+  "flicker": [
+   [
+    345,
+    200
+   ]
+  ],
+  "dur": 6,
+  "zoom": [
+   1.04,
+   1
+  ],
+  "pan": [
+   10,
+   0
+  ]
+ },
+ "end_3": {
+  "layers": [
+   {
+    "file": "res://assets/adapted/paintings/end_3_back.png",
+    "speed": 0.3
+   },
+   {
+    "file": "res://assets/adapted/paintings/end_3_three.png",
+    "speed": 0.6
+   }
+  ],
+  "glows": [],
+  "dur": 6.5,
+  "zoom": [
+   1,
+   0.96
+  ],
+  "pan": [
+   0,
+   0
+  ],
+  "walk": [
+   30,
+   0
+  ]
+ },
+ "end_4": {
+  "layers": [
+   {
+    "file": "res://assets/adapted/paintings/end_4_back.png",
+    "speed": 0.3
+   }
+  ],
+  "glows": [],
+  "dur": 7,
+  "zoom": [
+   1,
+   1.1
+  ],
+  "pan": [
+   0,
+   -8
+  ],
+  "dawn": [
+   240,
+   150
+  ],
+  "focus": [
+   240,
+   150
+  ],
+  "clouds": true
+ },
+ "clouds": "res://assets/adapted/paintings/clouds.png"
+}

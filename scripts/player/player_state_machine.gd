@@ -4,17 +4,19 @@ extends Node
 ## контроллер спрашивает can_transition / transition и решает, что делать.
 ##
 ## Этап 02 полностью: IDLE, WALK, RUN, JUMP, FALL, LAND, INTERACT, DISABLED, DIALOGUE.
-## Заготовки для этапа 03: ATTACK, DODGE, CAST, HURT, DEFEATED (анимация + блокировка, без боя).
+## Бой: ATTACK, DODGE (на земле — уклонение, в воздухе — рывок), CAST, HURT, DEFEATED, BLOCK, PARRY.
 
 signal state_changed(previous: State, current: State)
 
-enum State { IDLE, WALK, RUN, JUMP, FALL, LAND, INTERACT, ATTACK, DODGE, CAST, HURT, DIALOGUE, DISABLED, DEFEATED }
+## Этап 06: LEDGE_HANG — вис на уступе (захват — переход в него), LEDGE_CLIMB — подтягивание.
+## Отпускание уступа — переход в FALL.
+enum State { IDLE, WALK, RUN, JUMP, FALL, LAND, INTERACT, ATTACK, DODGE, CAST, HURT, DIALOGUE, DISABLED, DEFEATED, BLOCK, PARRY, LEDGE_HANG, LEDGE_CLIMB }
 
 ## Свободное движение: читается ввод, работает физика ходьбы и прыжка.
 const FREE: Array[State] = [State.IDLE, State.WALK, State.RUN, State.JUMP, State.FALL, State.LAND]
 const GROUNDED: Array[State] = [State.IDLE, State.WALK, State.RUN, State.LAND]
 ## Короткие действия: заканчиваются вместе с анимацией.
-const ACTIONS: Array[State] = [State.INTERACT, State.ATTACK, State.DODGE, State.CAST, State.HURT]
+const ACTIONS: Array[State] = [State.INTERACT, State.ATTACK, State.DODGE, State.CAST, State.HURT, State.BLOCK, State.PARRY]
 ## Блокировки: ввод игнорируется полностью.
 const LOCKS: Array[State] = [State.DIALOGUE, State.DISABLED, State.DEFEATED]
 
@@ -35,11 +37,23 @@ func can_transition(to: State) -> bool:
 			return true
 		State.WALK, State.RUN, State.JUMP, State.FALL, State.LAND:
 			return current in FREE
-		State.INTERACT, State.CAST:
+		State.INTERACT, State.BLOCK:
 			return current in GROUNDED
+		State.CAST:
+			return current in FREE
 		State.ATTACK, State.DODGE:
 			return current in FREE
+		State.PARRY:
+			return current in FREE or current == State.BLOCK
+		State.LEDGE_HANG:
+			return current in [State.JUMP, State.FALL, State.DODGE]
+		State.LEDGE_CLIMB:
+			return current == State.LEDGE_HANG
 	return false
+
+
+func is_on_ledge() -> bool:
+	return current == State.LEDGE_HANG or current == State.LEDGE_CLIMB
 
 
 func transition(to: State) -> bool:

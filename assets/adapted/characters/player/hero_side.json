@@ -160,6 +160,31 @@
    ],
    "fps": 12,
    "loop": false
+  },
+  "air_attack": {
+   "frames": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45
+   ],
+   "fps": 16,
+   "loop": false
+  },
+  "attack3": {
+   "frames": [
+    31,
+    46,
+    47,
+    48,
+    49,
+    49,
+    31
+   ],
+   "fps": 15,
+   "loop": false
   }
  }
 }

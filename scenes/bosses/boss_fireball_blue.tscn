@@ -1,0 +1,155 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bosses/boss_fireball.gd" id="1_p8h1q"]
+[ext_resource type="Texture2D" path="res://assets/adapted/effects/boss_fireball_blue.png" id="2_epxpd"]
+[ext_resource type="Texture2D" path="res://assets/adapted/effects/magic_spark.png" id="3_5fq0t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rwrmn"]
+atlas = ExtResource("2_epxpd")
+region = Rect2(0, 0, 40, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sqa1g"]
+atlas = ExtResource("2_epxpd")
+region = Rect2(40, 0, 40, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6mom7"]
+atlas = ExtResource("2_epxpd")
+region = Rect2(80, 0, 40, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ik2jj"]
+atlas = ExtResource("2_epxpd")
+region = Rect2(120, 0, 40, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7bepc"]
+atlas = ExtResource("3_5fq0t")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f38lg"]
+atlas = ExtResource("3_5fq0t")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xx5k7"]
+atlas = ExtResource("3_5fq0t")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kmws3"]
+atlas = ExtResource("3_5fq0t")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgjrq"]
+atlas = ExtResource("3_5fq0t")
+region = Rect2(224, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cs4bw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rwrmn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sqa1g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6mom7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ik2jj")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7bepc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f38lg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xx5k7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kmws3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fgjrq")
+}],
+"loop": 0,
+"name": &"pop",
+"speed": 24.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_tpw6a"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_v54eh"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ncgsj"]
+gradient = SubResource("Gradient_v54eh")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hjqxc"]
+radius = 9.0
+
+[sub_resource type="Gradient" id="Gradient_ri7aq"]
+offsets = PackedFloat32Array(0, 1, 0.45)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0.35)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8gbqk"]
+gradient = SubResource("Gradient_ri7aq")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_vqese"]
+colors = PackedColorArray(0.8, 0.9, 1, 0.95, 0.2, 0.3, 0.9, 0)
+
+[node name="BossFireballBlue" type="Area2D" unique_id=1007889189 groups=["boss_fx"]]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("1_p8h1q")
+kind = &"fireball"
+lifetime = 4.0
+knockback = Vector2(150, -90)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1429545474]
+sprite_frames = SubResource("SpriteFrames_cs4bw")
+animation = &"fly"
+offset = Vector2(-8, 0)
+
+[node name="Halo" type="Sprite2D" parent="." unique_id=2031074041]
+modulate = Color(0.45, 0.65, 1, 0.55)
+z_index = -1
+material = SubResource("CanvasItemMaterial_tpw6a")
+scale = Vector2(0.1875, 0.1328125)
+texture = SubResource("GradientTexture2D_ncgsj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=505063716]
+shape = SubResource("CircleShape2D_hjqxc")
+
+[node name="Light" type="PointLight2D" parent="." unique_id=985988768]
+color = Color(0.45, 0.65, 1, 1)
+energy = 1.5
+texture = SubResource("GradientTexture2D_8gbqk")
+texture_scale = 0.7
+
+[node name="Trail" type="CPUParticles2D" parent="." unique_id=764987768]
+amount = 28
+lifetime = 0.5
+direction = Vector2(-1, 0)
+spread = 25.0
+gravity = Vector2(0, -40)
+initial_velocity_min = 8.0
+initial_velocity_max = 28.0
+scale_amount_min = 1.5
+scale_amount_max = 3.5
+color_ramp = SubResource("Gradient_vqese")

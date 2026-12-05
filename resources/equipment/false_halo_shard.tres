@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AccessoryData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/accessory_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"false_halo_shard"
+display_name = "Осколок ложного нимба"
+slot = 3
+rarity = 2
+icon_id = &"false_halo_shard"
+description = "Кусок нимба Апостола. Золото на сломе тёплое, как будто его только что держали в руке."
+modifiers = {"magic_damage_pct": 0.15, "max_aether_pct": 0.1, "phys_defense": -0.05}
+bonus_lines = PackedStringArray("+15% магического урона", "+10% максимального эфира")
+malus_lines = PackedStringArray("−5% физической защиты")
+price = 0

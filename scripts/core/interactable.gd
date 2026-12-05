@@ -23,11 +23,19 @@ func can_interact(_by: Node = null) -> bool:
 	return enabled
 
 
+## Этап 06: подсказка — только действие («[E] Открыть», «[E] Поговорить»).
 func get_interaction_text() -> String:
-	return "%s: %s" % [action_verb, display_name]
+	return action_verb
 
 
 ## Вызывается героем. Наследники вызывают super.interact(by) или шлют interacted сами.
 func interact(by: Node) -> void:
 	interacted.emit(by)
 	GameEvents.emit_interaction(self, by)
+
+
+## Ключ для Progress: «room_id/имя узла». Комнаты пересоздаются, ключ — нет.
+func persist_key() -> String:
+	var room := owner
+	var rid: String = String(room.get(&"room_id")) if room and &"room_id" in room else "?"
+	return "%s/%s" % [rid, name]

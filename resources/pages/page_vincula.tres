@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GrimoirePage" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/magic/grimoire_page.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"page_vincula"
+label = "Страница, перехваченная цепью"
+cipher_id = &"atbash"
+key = 0
+cipher_title = "ERMXFOZ"
+cipher_formula = "YRMW DSZG DLFOW UOVV"
+answer = "VINCULA"
+hint = "«Первая буква смотрит на последнюю. Вторая — на предпоследнюю. Продолжай, пока обе половины алфавита не встретятся.»"
+spell_id = &"vincula"
+glyph_icon = &"vincula"
+xp_reward = 110

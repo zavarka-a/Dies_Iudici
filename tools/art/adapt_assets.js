@@ -114,6 +114,9 @@ function buildHero() {
 		hurt: [H + "Gothic-hero-p2-Files/PNG/spritesheets/gothic-hero-hurt.png", 3],
 		crouch: [H + "Gothic-hero-p2-Files/PNG/spritesheets/gothic-hero-crouch.png", 3],
 		climb: [H + "Gothic-hero-p2-Files/PNG/spritesheets/gothic-hero-jump-climb.png", 7],
+		// этап 04: удары в прыжке и с присяда (добавлены в конец — номера старых кадров не меняются)
+		jumpattack: [H + "Gothic-hero-p2-Files/PNG/spritesheets/gothic-hero-jump-attack.png", 6],
+		crouchslash: [H + "Gothic-hero-p2-Files/PNG/spritesheets/gothic-hero-crouch-slash.png", 4],
 	};
 	const CW = 112, CH = 96, AX = 56, AY = 92;
 	const frames = {}, cells = [];
@@ -150,6 +153,8 @@ function buildHero() {
 		defeat: { frames: [...f.hurt, f.crouch[2]], fps: 6, loop: false, temp: "кадры урона и приседа" },
 		interact: { frames: [f.crouch[0], f.crouch[1], f.crouch[1], f.crouch[0]], fps: 8, loop: false, temp: "присед вместо отдельной анимации" },
 		climb: { frames: f.climb, fps: 12, loop: false },
+		air_attack: { frames: f.jumpattack, fps: 16, loop: false },
+		attack3: { frames: [f.crouch[1], ...f.crouchslash, f.crouchslash[3], f.crouch[1]], fps: 15, loop: false },
 	};
 	fs.writeFileSync(path.join(OUT, "characters/player/hero_side.json"), JSON.stringify({
 		source: "Gothic Hero — Gothicvania Patreon's Collection, ansimuz (CC0); перекрашен под концепт",

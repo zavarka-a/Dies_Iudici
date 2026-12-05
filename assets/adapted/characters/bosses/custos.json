@@ -1,0 +1,46 @@
+{
+ "source": "Demon — Gothicvania Patreon's Collection, ansimuz (CC0); перекрашен",
+ "cell": [
+  192,
+  176
+ ],
+ "feet": [
+  96,
+  172
+ ],
+ "anims": {
+  "idle": {
+   "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fps": 7,
+   "loop": true
+  },
+  "attack": {
+   "frames": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "fps": 10,
+   "loop": false
+  },
+  "hurt": {
+   "frames": [
+    14
+   ],
+   "fps": 10,
+   "loop": false
+  }
+ }
+}

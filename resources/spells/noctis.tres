@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SpellData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/alchemy/spell_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"noctis"
+display_name = "Noctis — Ночная оболочка"
+description = "Вокруг героя смыкается тёмная эфирная оболочка: на время она поглощает любой удар."
+kind = 2
+aether_cost = 20.0
+cooldown = 8.0
+damage = 0.0
+duration = 2.0
+color = Color(0.62, 0.52, 0.85, 1)
+icon_id = &"noctis"
+scene_path = "res://scenes/spells/noctis.tscn"

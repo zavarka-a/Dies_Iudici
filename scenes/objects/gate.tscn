@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objects/gate.gd" id="1_33swo"]
+[ext_resource type="Texture2D" path="res://assets/adapted/environment/backgrounds/castle_gate.png" id="2_sb1ok"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qkig8"]
+size = Vector2(14, 64)
+
+[node name="Gate" type="Node2D" unique_id=548788670]
+script = ExtResource("1_33swo")
+lift = 60.0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1331847119]
+modulate = Color(1.5, 1.5, 1.55, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_sb1ok")
+offset = Vector2(0, -64)
+
+[node name="Body" type="StaticBody2D" parent="." unique_id=572319350]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body" unique_id=761135152]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_qkig8")

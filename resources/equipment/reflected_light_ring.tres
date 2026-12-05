@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AccessoryData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/accessory_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"reflected_light_ring"
+display_name = "Кольцо отражённого света"
+slot = 4
+rarity = 2
+icon_id = &"reflected_light_ring"
+description = "Золотое кольцо со светлой каплей. Отражённый свет возвращается к тому, кто его отразил."
+bonus_lines = PackedStringArray("Отражённый снаряд восстанавливает 12 эфира", "Не чаще раза в 4 с")
+price = 300
+deflect_aether = 12.0
+deflect_cooldown = 4.0
